@@ -113,7 +113,7 @@ final class AdvancedThreePillarsDashboardTest extends TestCase
     }
 
     // =========================================================================
-    // PILAR 1: DASHBOARD ADMINISTRASI & HUB SERTIFIKAT KELULUSAN
+    // PILAR 1: DASHBOARD ADMINISTRASI & MONITORING OFFBOARDING
     // =========================================================================
 
     public function test_admin_dashboard_displays_sla_breached_and_upcoming_offboarding(): void

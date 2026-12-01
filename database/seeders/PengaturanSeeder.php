@@ -35,11 +35,5 @@ class PengaturanSeeder extends Seeder
                 $pengaturan
             );
         }
-
-        // Bersihkan dead keys jika masih ada
-        Pengaturan::deleteKunci('predikat_batas');
-        Pengaturan::deleteKunci('format_nomor_sertifikat');
-        Pengaturan::deleteKunci('fitur_sertifikat_aktif');
-        Pengaturan::deleteKunci('fitur_survei_aktif');
     }
 }

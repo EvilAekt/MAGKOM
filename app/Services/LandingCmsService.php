@@ -154,7 +154,7 @@ class LandingCmsService
             [
                 'nomor' => 2,
                 'judul' => 'Data yang Kami Kumpulkan',
-                'konten' => 'Untuk keperluan seleksi administrasi, penempatan bidang, dan penerbitan sertifikat resmi bertanda tangan elektronik (TTE), kami mengumpulkan data yang mencakup:',
+                'konten' => 'Untuk keperluan seleksi administrasi, penempatan bidang, dan penerbitan surat keterangan resmi magang, kami mengumpulkan data yang mencakup:',
                 'items' => [
                     'Identitas Diri: Nama lengkap, NISN/NIM, NIK, tempat & tanggal lahir, serta foto profil resmi.',
                     'Kontak: Alamat surat elektronik (email) aktif dan nomor telepon/WhatsApp.',
