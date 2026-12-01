@@ -10,7 +10,6 @@ use App\Enums\RoleEnum;
 use App\Enums\StatusPendaftaranEnum;
 use App\Enums\StatusPenempatanEnum;
 use App\Enums\SumberPenempatanEnum;
-use App\Models\AgendaBimbingan;
 use App\Models\Bidang;
 use App\Models\BulanMagang;
 use App\Models\Jurusan;
@@ -172,22 +171,10 @@ final class AdvancedThreePillarsDashboardTest extends TestCase
             'status' => StatusPenempatanEnum::Aktif,
         ]);
 
-        AgendaBimbingan::create([
-            'penempatan_id' => $penempatan->id,
-            'pembimbing_id' => $this->pembimbing1->id,
-            'judul_kegiatan' => 'Mentoring Rutin Hari Jumat',
-            'tipe' => 'tatap_muka',
-            'tgl_bimbingan' => now()->addDay()->toDateString(),
-            'jam_mulai' => '08:30',
-            'status' => 'terjadwal',
-        ]);
-
         $response = $this->actingAs($this->pembimbing1)->get(route('pembimbing.dashboard'));
 
         $response->assertOk();
         $response->assertSee('Radar Capaian Kompetensi Mentee Bidang');
-        $response->assertSee('Agenda Mentoring');
-        $response->assertSee('Mentoring Rutin Hari Jumat');
     }
 
     // =========================================================================

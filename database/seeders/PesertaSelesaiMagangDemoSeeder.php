@@ -14,7 +14,6 @@ use App\Enums\StatusPenempatanEnum;
 use App\Enums\StatusReviewProgresEnum;
 use App\Enums\StatusTugasEnum;
 use App\Enums\SumberPenempatanEnum;
-use App\Models\AgendaBimbingan;
 use App\Models\Bidang;
 use App\Models\BulanMagang;
 use App\Models\Jurusan;
@@ -40,7 +39,6 @@ class PesertaSelesaiMagangDemoSeeder extends Seeder
      * - Lengkap dengan riwayat tugas individu & kelompok yang telah selesai dikerjakan,
      * - Riwayat laporan progres (progres_log) yang disetujui beserta feedback pembimbing,
      * - Riwayat logbook mingguan (minggu 1 - 12) yang telah disetujui pembimbing,
-     * - Riwayat agenda bimbingan resmi yang telah selesai,
      * - Menunggu administrasi mengunggah surat keterangan selesai magang individual/tim.
      */
     public function run(): void
@@ -300,9 +298,6 @@ class PesertaSelesaiMagangDemoSeeder extends Seeder
 
             // 1.2 Buat Logbook Mingguan (1 - 12 Minggu)
             $this->seedLogbookMingguan($penempatan, $tglMulai, $item['logbook_kegiatan']);
-
-            // 1.3 Buat Agenda Bimbingan Resmi
-            $this->seedAgendaBimbingan($penempatan, $pembimbing, $tglMulai);
         }
 
         // =========================================================================
@@ -547,9 +542,6 @@ class PesertaSelesaiMagangDemoSeeder extends Seeder
 
             // 2.3 Logbook Mingguan (1 - 12 Minggu) Per Anggota Tim
             $this->seedLogbookMingguan($penempatanMember, $tglMulai, $member['logbook']);
-
-            // 2.4 Agenda Bimbingan Resmi Per Anggota Tim
-            $this->seedAgendaBimbingan($penempatanMember, $pembimbing, $tglMulai);
         }
 
         // 2.5 Tugas Kelompok / Project Bersama Tim (Di-assign ke seluruh anggota tim)
@@ -715,57 +707,6 @@ class PesertaSelesaiMagangDemoSeeder extends Seeder
                     'link_laporan' => 'https://kominfo.slemankab.go.id/logbook-dokumen/minggu-'.$m,
                     'status' => StatusLogbookEnum::Disetujui,
                     'catatan_pembimbing' => "Laporan kegiatan minggu ke-{$m} telah ditinjau dan terverifikasi dengan hasil memuaskan.",
-                ]
-            );
-        }
-    }
-
-    /**
-     * Helper membuat agenda bimbingan resmi (orientasi, mid-term, evaluasi penutup).
-     */
-    private function seedAgendaBimbingan(Penempatan $penempatan, User $pembimbing, Carbon $tglMulai): void
-    {
-        $sesiBimbingan = [
-            [
-                'judul_kegiatan' => 'Orientasi Peserta Magang & Pemaparan Rencana Kerja Program',
-                'tipe' => 'tatap_muka',
-                'tgl' => $tglMulai->copy()->addDays(2),
-                'jam_mulai' => '09:00',
-                'lokasi_ruang' => 'Ruang Rapat Aptika Lantai 2 Diskominfo Sleman',
-                'notulensi' => 'Pemaparan aturan kedisiplinan kerja ASN, pembagian jadwal mentoring mingguan, dan target luaran kerja magang.',
-            ],
-            [
-                'judul_kegiatan' => 'Review Tengah Magang (Mid-Term Progress Evaluation)',
-                'tipe' => 'tatap_muka',
-                'tgl' => $tglMulai->copy()->addWeeks(5)->addDays(2),
-                'jam_mulai' => '10:00',
-                'lokasi_ruang' => 'Ruang Diskusi Inovasi Diskominfo Sleman',
-                'notulensi' => 'Evaluasi capaian tugas 50% masa magang, pembahasan kendala teknis lapangan, dan penyesuaian jadwal penyelesaian.',
-            ],
-            [
-                'judul_kegiatan' => 'Evaluasi Akhir Penutupan Magang & Penyerahan Hasil Kerja',
-                'tipe' => 'tatap_muka',
-                'tgl' => $tglMulai->copy()->addWeeks(11)->addDays(3),
-                'jam_mulai' => '13:30',
-                'lokasi_ruang' => 'Ruang Rapat Utama Diskominfo Sleman',
-                'notulensi' => 'Presentasi demonstrasi produk luaran magang, serah terima kode sumber dan dokumentasi, serta evaluasi performa bimbingan.',
-            ],
-        ];
-
-        foreach ($sesiBimbingan as $sesi) {
-            AgendaBimbingan::updateOrCreate(
-                [
-                    'penempatan_id' => $penempatan->id,
-                    'judul_kegiatan' => $sesi['judul_kegiatan'],
-                ],
-                [
-                    'pembimbing_id' => $pembimbing->id,
-                    'tipe' => $sesi['tipe'],
-                    'tgl_bimbingan' => $sesi['tgl']->toDateString(),
-                    'jam_mulai' => $sesi['jam_mulai'],
-                    'lokasi_ruang' => $sesi['lokasi_ruang'],
-                    'notulensi_arahan' => $sesi['notulensi'],
-                    'status' => 'selesai',
                 ]
             );
         }

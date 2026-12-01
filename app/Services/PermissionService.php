@@ -64,7 +64,7 @@ class PermissionService
                 'nama_modul' => 'Logbook Mingguan & Manajemen Penugasan Proyek',
                 'slug' => 'bimbingan.logbook-tugas',
                 'kategori' => 'Bimbingan',
-                'deskripsi' => 'Pengisian dan verifikasi logbook kegiatan mingguan, penugasan proyek bimbingan, serta pemantauan agenda bimbingan.',
+                'deskripsi' => 'Pengisian dan verifikasi logbook kegiatan mingguan serta penugasan proyek bimbingan.',
                 'roles' => ['superadmin', 'pembimbing', 'peserta'],
                 'urutan' => 6,
             ],

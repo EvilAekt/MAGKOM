@@ -67,7 +67,7 @@ Sistem mendefinisikan 4 peran pengguna berbasis kendali akses peran (*Role-Based
 | Peran | Pengguna Riil | Tanggung Jawab Utama | Lingkup Rute |
 |---|---|---|---|
 | **Peserta Magang** | Siswa SMK dan Mahasiswa (D3/S1) | Melakukan registrasi mandiri atau kelompok, mengunggah berkas persyaratan, memantau antrean seleksi, mengisi logbook harian (maks. H-3), mengunggah laporan tugas, dan melakukan unsubmit tugas untuk revisi. | `/peserta/*` |
-| **Pembimbing Lapangan** | Pegawai ASN Diskominfo | Memantau daftar mentee aktif, menerbitkan tugas proyek individu atau serentak (*batch*), mereview dan menyetujui logbook harian, mengelola agenda bimbingan, mengunduh laporan kinerja (Excel/CSV/PDF), dan menetapkan penyelesaian magang. | `/pembimbing/*` |
+| **Pembimbing Lapangan** | Pegawai ASN Diskominfo | Memantau daftar mentee aktif, menerbitkan tugas proyek individu atau serentak (*batch*), mereview dan menyetujui logbook harian, mengunduh laporan kinerja (Excel/CSV/PDF), dan menetapkan penyelesaian magang. | `/pembimbing/*` |
 | **Admin Verifikator** | Staf Administrasi / Tata Usaha | Memeriksa kelengkapan dan validitas berkas pendaftar, memantau antrean SLA 5 hari kerja, mengalokasikan kuota formasi bulanan, melakukan plotting penempatan dua tahap, dan mengunduh berkas bundel arsip. | `/admin/*` |
 | **SuperAdmin** | Lead Architect / System Administrator | Mengelola 12 parameter operasional aplikasi, mengonfigurasi matriks perizinan dinamis (13 modul sistem), mengelola akun staf kedinasan, mengelola kuota jalur khusus kemitraan, mengoperasikan backup dan restore basis data, memantau telemetri diagnostik, dan mengelola konten landing page melalui editor visual. Bersifat *Read-Only* pada ranah tugas dan logbook mentee. | `/superadmin/*` |
 

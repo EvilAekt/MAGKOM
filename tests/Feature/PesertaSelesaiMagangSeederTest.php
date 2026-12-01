@@ -8,7 +8,6 @@ use App\Enums\StatusLogbookEnum;
 use App\Enums\StatusPenempatanEnum;
 use App\Enums\StatusReviewProgresEnum;
 use App\Enums\StatusTugasEnum;
-use App\Models\AgendaBimbingan;
 use App\Models\KelompokMagang;
 use App\Models\Logbook;
 use App\Models\Penempatan;
@@ -59,10 +58,6 @@ class PesertaSelesaiMagangSeederTest extends TestCase
             $this->assertEquals(StatusLogbookEnum::Disetujui, $lb->status);
             $this->assertNotEmpty($lb->catatan_pembimbing);
         }
-
-        // Verifikasi agenda bimbingan Rian: 3 sesi selesai
-        $agendaRian = AgendaBimbingan::where('penempatan_id', $penempatanRian->id)->get();
-        $this->assertCount(3, $agendaRian);
 
         // 2. Verifikasi Tim / Kelompok: Tim Cyber Security & CSIRT Sleman
         $kelompok = KelompokMagang::where('nama_kelompok', 'Tim Cyber Security & CSIRT Sleman')->first();
