@@ -7,10 +7,16 @@ namespace Tests\Feature;
 use App\Enums\JalurEnum;
 use App\Enums\JenjangEnum;
 use App\Enums\RoleEnum;
+use App\Enums\StatusPendaftaranEnum;
 use App\Enums\StatusPenempatanEnum;
 use App\Enums\SumberPenempatanEnum;
 use App\Models\Bidang;
+use App\Models\BulanMagang;
 use App\Models\Jurusan;
+use App\Models\KelompokAnggota;
+use App\Models\KelompokMagang;
+use App\Models\Kuota;
+use App\Models\Pendaftaran;
 use App\Models\Penempatan;
 use App\Models\PesertaProfil;
 use App\Models\User;
@@ -201,5 +207,97 @@ class PembimbingPesertaShowFotoTest extends TestCase
         $response->assertSee($fotoPath, false);
         $response->assertSee('<span class="mentee-list-avatar-initials is-hidden">FP</span>', false);
         $response->assertSee('<span class="mentee-list-avatar-initials ">RT</span>', false);
+    }
+
+    public function test_direktori_menampilkan_semua_anggota_tim_dan_profil_menampilkan_asal_tim_di_data_peserta(): void
+    {
+        $bulan = BulanMagang::create([
+            'nama_bulan' => 'Desember 2026',
+            'bulan_mulai' => now()->startOfMonth()->toDateString(),
+            'tgl_buka' => now()->subMonth()->startOfMonth()->toDateString(),
+            'tgl_tutup' => now()->subDays(5)->toDateString(),
+            'aktif' => true,
+        ]);
+
+        $kuota = Kuota::create([
+            'bulan_magang_id' => $bulan->id,
+            'jurusan_id' => $this->jurusan->id,
+            'kuota_total' => 10,
+            'kuota_terisi' => 0,
+            'aktif' => true,
+        ]);
+
+        $anggota = new User([
+            'nama' => 'Citra Anggota',
+            'email' => 'citra.anggota@magkom.test',
+            'password' => bcrypt('Password123!'),
+            'status_aktif' => true,
+            'must_change_password' => false,
+        ]);
+        $anggota->role = RoleEnum::Peserta;
+        $anggota->email_verified_at = now();
+        $anggota->save();
+
+        $kelompok = KelompokMagang::create([
+            'ketua_user_id' => $this->peserta->id,
+            'nama_kelompok' => 'Tim Inovasi Sleman',
+        ]);
+
+        KelompokAnggota::create([
+            'kelompok_magang_id' => $kelompok->id,
+            'user_id' => $anggota->id,
+            'nama' => 'Citra Anggota',
+            'nim_nisn' => '1029384799',
+            'no_hp' => '081234567899',
+            'email' => 'citra.anggota@magkom.test',
+        ]);
+
+        $pendaftaranTim = Pendaftaran::create([
+            'user_id' => $this->peserta->id,
+            'kuota_id' => $kuota->id,
+            'bulan_magang_id' => $bulan->id,
+            'kelompok_magang_id' => $kelompok->id,
+            'tipe' => 'kelompok',
+            'durasi_bulan' => 2,
+            'status' => StatusPendaftaranEnum::Diterima,
+            'diajukan_at' => now()->subDays(2),
+            'diputuskan_at' => now()->subDay(),
+        ]);
+
+        $this->penempatan->update(['pendaftaran_id' => $pendaftaranTim->id]);
+
+        $penempatanAnggota = Penempatan::create([
+            'peserta_id' => $anggota->id,
+            'pendaftaran_id' => $pendaftaranTim->id,
+            'kuota_id' => $kuota->id,
+            'bidang_id' => $this->bidang->id,
+            'pembimbing_id' => $this->pembimbing->id,
+            'tgl_mulai' => now()->subDays(5)->toDateString(),
+            'tgl_selesai' => now()->addDays(55)->toDateString(),
+            'status' => StatusPenempatanEnum::Aktif,
+            'sumber' => SumberPenempatanEnum::Online,
+            'jalur' => JalurEnum::Umum,
+        ]);
+
+        // 1. Direktori menampilkan kedua personel (Ketua & Anggota) secara individual
+        $indexRes = $this->actingAs($this->pembimbing)->get(route('pembimbing.peserta.index'));
+        $indexRes->assertOk();
+        $indexRes->assertSee('Febrian Peserta');
+        $indexRes->assertSee('Citra Anggota');
+        $indexRes->assertDontSee('Tim Inovasi Sleman');
+
+        // 2. Detail profil Ketua menampilkan TIM MAGANG + Ketua Tim
+        $showKetuaRes = $this->actingAs($this->pembimbing)->get(route('pembimbing.peserta.show', $this->penempatan));
+        $showKetuaRes->assertOk();
+        $showKetuaRes->assertSee('TIM MAGANG');
+        $showKetuaRes->assertSee('Tim Inovasi Sleman');
+        $showKetuaRes->assertSee('Ketua Tim');
+
+        // 3. Detail profil Anggota menampilkan TIM MAGANG + Anggota Tim
+        $showAnggotaRes = $this->actingAs($this->pembimbing)->get(route('pembimbing.peserta.show', $penempatanAnggota));
+        $showAnggotaRes->assertOk();
+        $showAnggotaRes->assertSee('TIM MAGANG');
+        $showAnggotaRes->assertSee('Tim Inovasi Sleman');
+        $showAnggotaRes->assertSee('Anggota Tim');
     }
 }

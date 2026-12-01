@@ -39,6 +39,9 @@
         $isSmk = $profil?->jenjang === \App\Enums\JenjangEnum::Smk;
         $fotoUrl = $pesertaUser?->foto_url;
         $initials = strtoupper(substr($pesertaUser?->nama ?? 'P', 0, 2));
+        $kelompokMagang = $penempatan->pendaftaran?->kelompokMagang;
+        $isTimPeserta = $penempatan->isKelompok() || $kelompokMagang !== null;
+        $isKetuaTim = $isTimPeserta && (int) ($kelompokMagang?->ketua_user_id ?? $penempatan->pendaftaran?->user_id) === (int) $penempatan->peserta_id;
     @endphp
     <div class="mentee-hero-card">
         <div class="mentee-hero-left">
@@ -91,10 +94,21 @@
                     <span class="data-peserta-label">{{ $isSmk ? 'NISN' : 'NIM' }}</span>
                     <span class="data-peserta-val">{{ $profil?->nim_nisn ?? '-' }}</span>
                 </div>
-                <div class="data-peserta-cell cell-full-width">
+                <div class="data-peserta-cell {{ $isTimPeserta ? '' : 'cell-full-width' }}">
                     <span class="data-peserta-label">{{ __('BIDANG') }}</span>
                     <span class="data-peserta-val">{{ $penempatan->bidang?->nama_bidang ?? 'Dinas Komunikasi dan Informatika' }}</span>
                 </div>
+                @if($isTimPeserta)
+                    <div class="data-peserta-cell">
+                        <span class="data-peserta-label">{{ __('TIM MAGANG') }}</span>
+                        <span class="data-peserta-val data-peserta-tim-wrap">
+                            <span>{{ $kelompokMagang?->nama_kelompok ?? __('Tim Magang') }}</span>
+                            <span class="data-peserta-tim-badge {{ $isKetuaTim ? 'is-ketua' : 'is-anggota' }}">
+                                {{ $isKetuaTim ? __('Ketua Tim') : __('Anggota Tim') }}
+                            </span>
+                        </span>
+                    </div>
+                @endif
             </div>
             @if($profil?->nama_pembimbing_sekolah)
                 <div class="data-peserta-dosen-note">

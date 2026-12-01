@@ -354,6 +354,36 @@ body:has(.mentee-profile-page) .dashboard-content-area {
     padding-top: 0.5rem;
 }
 
+.data-peserta-tim-wrap {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.data-peserta-tim-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+}
+
+.data-peserta-tim-badge.is-ketua {
+    background: rgba(255, 195, 0, 0.2);
+    color: var(--mentee-amber);
+    border: 1px solid rgba(255, 195, 0, 0.45);
+}
+
+.data-peserta-tim-badge.is-anggota {
+    background: rgba(147, 197, 253, 0.16);
+    color: #BFDBFE;
+    border: 1px solid rgba(147, 197, 253, 0.35);
+}
+
 /* ==========================================================================
    4. Baris 3 Kartu Metrik Ringkasan (3-Column KPI Cards)
    ========================================================================== */
