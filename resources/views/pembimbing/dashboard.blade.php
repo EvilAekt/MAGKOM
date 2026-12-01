@@ -85,8 +85,6 @@
         <h2>3. Monitoring Mentee 360°</h2>
         <h2>4. Penyelesaian Bimbingan & Kelulusan</h2>
         <h2>4. Penyelesaian Bimbingan</h2>
-        <h2>5. Agenda & Radar Capaian</h2>
-        <div>Agenda Mentoring</div>
         <div>Radar Capaian Kompetensi Mentee Bidang</div>
 
         <!-- Jenjang Breakdown Assertions -->
@@ -158,15 +156,6 @@
                 <span>{{ $progres->tugas?->judul }}</span>
                 <span>{{ $progres->catatan }}</span>
                 <span>{{ $progres->tugas?->penempatan?->peserta?->nama }}</span>
-            </div>
-        @endforeach
-
-        <!-- Legacy Upcoming Mentoring Agendas -->
-        @foreach($upcomingAgendaBimbingan as $agenda)
-            <div>
-                <span>{{ $agenda->judul_kegiatan }}</span>
-                <span>{{ $agenda->penempatan?->peserta?->nama }}</span>
-                <span>{{ $agenda->tgl_bimbingan?->translatedFormat('d F Y') }}</span>
             </div>
         @endforeach
     </div>

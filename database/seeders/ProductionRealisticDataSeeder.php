@@ -15,7 +15,6 @@ use App\Enums\StatusReviewProgresEnum;
 use App\Enums\StatusTugasEnum;
 use App\Enums\SumberPenempatanEnum;
 use App\Enums\TipeAuditEnum;
-use App\Models\AgendaBimbingan;
 use App\Models\AuditLog;
 use App\Models\Bidang;
 use App\Models\BulanMagang;
@@ -841,41 +840,7 @@ class ProductionRealisticDataSeeder extends Seeder
         );
 
         // =========================================================================
-        // 10. AGENDA BIMBINGAN TERPADU (SELESAI & TERJADWAL)
-        // =========================================================================
-        $penempatanAktif = Penempatan::where('status', StatusPenempatanEnum::Aktif)->get();
-        foreach ($penempatanAktif->take(8) as $idx => $p) {
-            // Agenda yang sudah selesai
-            AgendaBimbingan::updateOrCreate(
-                ['penempatan_id' => $p->id, 'judul_kegiatan' => 'Briefing Awal & Workplan'],
-                [
-                    'pembimbing_id' => $p->pembimbing_id,
-                    'tipe' => 'tatap_muka',
-                    'tgl_bimbingan' => Carbon::parse($p->tgl_mulai)->addDays(3)->toDateString(),
-                    'jam_mulai' => '09:00',
-                    'lokasi_ruang' => 'Ruang Bimbingan Diskominfo',
-                    'notulensi_arahan' => 'Peserta diarahkan untuk memahami SOP kedinasan, menyelesaikan modul pembelajaran internal, dan menyusun timeline mingguan.',
-                    'status' => 'selesai',
-                ]
-            );
-
-            // Agenda yang terjadwal minggu ini / depan
-            AgendaBimbingan::updateOrCreate(
-                ['penempatan_id' => $p->id, 'judul_kegiatan' => 'Evaluasi Progres Tengah Periode'],
-                [
-                    'pembimbing_id' => $p->pembimbing_id,
-                    'tipe' => 'tatap_muka',
-                    'tgl_bimbingan' => $now->copy()->addDays(rand(2, 7))->toDateString(),
-                    'jam_mulai' => '10:30',
-                    'lokasi_ruang' => 'Lab Komputer Lt. 2 Diskominfo Sleman',
-                    'notulensi_arahan' => 'Mempersiapkan demonstrasi fitur modul, catatan kendala, dan draf bab 3 laporan magang.',
-                    'status' => 'terjadwal',
-                ]
-            );
-        }
-
-        // =========================================================================
-        // 11. AUDIT LOGS REALISTIS (30 HARI TERAKHIR)
+        // 10. AUDIT LOGS REALISTIS (30 HARI TERAKHIR)
         // Mengisi 15 Channel Audit Log Stream SuperAdmin
         // =========================================================================
         $auditSamples = [
