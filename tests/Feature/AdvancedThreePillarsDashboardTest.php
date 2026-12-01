@@ -156,10 +156,10 @@ final class AdvancedThreePillarsDashboardTest extends TestCase
     // PILAR 2: DASHBOARD PEMBIMBING DENGAN RADAR CAPAIAN & MONITORING
     // =========================================================================
 
-    public function test_pembimbing_dashboard_displays_competency_radar_and_mentee_agenda(): void
+    public function test_pembimbing_dashboard_displays_active_mentoring_metrics(): void
     {
         $peserta = $this->createPeserta('Mentee Radar', 'radar@ugm.ac.id');
-        $penempatan = Penempatan::create([
+        Penempatan::create([
             'peserta_id' => $peserta->id,
             'pembimbing_id' => $this->pembimbing1->id,
             'bidang_id' => $this->bidang->id,
@@ -174,7 +174,9 @@ final class AdvancedThreePillarsDashboardTest extends TestCase
         $response = $this->actingAs($this->pembimbing1)->get(route('pembimbing.dashboard'));
 
         $response->assertOk();
-        $response->assertSee('Radar Capaian Kompetensi Mentee Bidang');
+        $response->assertSee('Beban Mentee Aktif');
+        $response->assertSee('Progres Tugas');
+        $response->assertDontSee('Radar Capaian Kompetensi Mentee Bidang');
     }
 
     // =========================================================================

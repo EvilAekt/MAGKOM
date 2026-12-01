@@ -20,7 +20,6 @@ use App\Models\Penempatan;
 use App\Models\SlotKhusus;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -78,7 +77,6 @@ class SuperAdminDashboardAndAuditLogTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         // 1. Setup Master
         $this->bidang = Bidang::create([

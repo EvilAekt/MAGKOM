@@ -22,7 +22,6 @@ use App\Models\Penempatan;
 use App\Models\PesertaProfil;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -55,7 +54,6 @@ class AdminSuperAdminPortalTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         // 1. Master Bidang & Jurusan
         $this->bidang = Bidang::create([

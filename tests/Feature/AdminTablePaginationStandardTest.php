@@ -18,7 +18,6 @@ use App\Models\Penempatan;
 use App\Models\PesertaProfil;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -45,7 +44,6 @@ class AdminTablePaginationStandardTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->admin = new User;
         $this->admin->nama = 'Admin Pengelola';

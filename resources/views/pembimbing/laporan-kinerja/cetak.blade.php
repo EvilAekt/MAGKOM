@@ -165,8 +165,6 @@
                 <th style="width: 70px;">Periode</th>
                 <th style="width: 50px;">Tugas Selesai</th>
                 <th style="width: 50px;">Logbook</th>
-                <th style="width: 50px;">Nilai Akhir</th>
-                <th style="width: 40px;">Predikat</th>
             </tr>
         </thead>
         <tbody>
@@ -186,16 +184,10 @@
                     <td style="text-align: center;">
                         {{ $p->logbooks->count() }}
                     </td>
-                    <td style="text-align: center; font-weight: bold;">
-                        {{ $p->penilaian?->nilai_akhir !== null ? number_format((float) $p->penilaian->nilai_akhir, 2) : '-' }}
-                    </td>
-                    <td style="text-align: center; font-weight: bold;">
-                        {{ $p->penilaian?->predikat ?? '-' }}
-                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="10" style="text-align: center; padding: 20px;">
+                    <td colspan="8" style="text-align: center; padding: 20px;">
                         Tidak ada data bimbingan pada periode ini.
                     </td>
                 </tr>

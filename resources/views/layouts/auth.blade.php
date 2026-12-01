@@ -49,7 +49,7 @@
                         {{ __('DINAS KOMUNIKASI DAN INFORMATIKA') }}
                     </h1>
                     <p class="visual-subtext">
-                        {{ __('Platform digital terintegrasi untuk administrasi, pemantauan, dan penilaian program magang siswa SMK dan mahasiswa di Kabupaten Sleman.') }}
+                        {{ __('Platform digital terintegrasi untuk administrasi, pemantauan, dan pelaporan program magang siswa SMK dan mahasiswa di Kabupaten Sleman.') }}
                     </p>
                 </div>
 

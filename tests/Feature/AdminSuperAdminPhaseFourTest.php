@@ -24,7 +24,6 @@ use App\Services\ExportReportService;
 use App\Services\PlacementService;
 use Carbon\Carbon;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -69,7 +68,6 @@ class AdminSuperAdminPhaseFourTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->jurusan = Jurusan::create([
             'nama_jurusan' => 'Informatika',

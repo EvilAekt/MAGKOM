@@ -24,7 +24,6 @@ use App\Models\PesertaProfil;
 use App\Models\Tugas;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
@@ -69,7 +68,6 @@ class PesertaFullPortalFeatureTest extends TestCase
         }
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->jurusan = Jurusan::create([
             'nama_jurusan' => 'Teknik Informatika',

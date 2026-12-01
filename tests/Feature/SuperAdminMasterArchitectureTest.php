@@ -10,7 +10,6 @@ use App\Models\AuditLog;
 use App\Models\User;
 use App\Services\AuditService;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -46,7 +45,6 @@ class SuperAdminMasterArchitectureTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         // 1. Setup User SuperAdmin
         $this->superAdmin = new User;

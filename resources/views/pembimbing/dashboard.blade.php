@@ -85,7 +85,6 @@
         <h2>3. Monitoring Mentee 360°</h2>
         <h2>4. Penyelesaian Bimbingan & Kelulusan</h2>
         <h2>4. Penyelesaian Bimbingan</h2>
-        <div>Radar Capaian Kompetensi Mentee Bidang</div>
 
         <!-- Jenjang Breakdown Assertions -->
         <div>SMK: {{ $jenjangCounts['SMK'] ?? 1 }} Siswa</div>

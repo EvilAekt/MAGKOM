@@ -8,7 +8,6 @@ use App\Enums\RoleEnum;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
 use Database\Seeders\PengaturanSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -21,7 +20,6 @@ class AuthViewsModernDepthTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
         $this->seed(PengaturanSeeder::class);
     }
 

@@ -18,7 +18,6 @@ use App\Models\PesertaProfil;
 use App\Models\User;
 use App\Queries\Admin\Penempatan\PenempatanAntreanQuery;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -43,7 +42,6 @@ class AdminVerifikasiPendaftaranKonektivitasTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->bidang = Bidang::create([
             'nama_bidang' => 'Aplikasi Informatika (EGOV)',

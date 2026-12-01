@@ -12,7 +12,7 @@ class EnsurePesertaDiterima
 {
     /**
      * Memastikan hanya peserta magang yang telah resmi diterima dan ditempatkan (aktif/selesai)
-     * yang dapat mengakses fitur pelaksanaan magang (Logbook, Tugas, dan Lembar Nilai).
+     * yang dapat mengakses fitur pelaksanaan magang (Logbook dan Tugas).
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -25,7 +25,7 @@ class EnsurePesertaDiterima
 
             return redirect()
                 ->route('peserta.dashboard')
-                ->with('warning', 'Fitur ini terkunci. Logbook, Tugas, dan Lembar Nilai hanya dapat diakses setelah permohonan magang Anda disetujui dan ditempatkan ke unit kerja.');
+                ->with('warning', 'Fitur ini terkunci. Logbook dan Tugas hanya dapat diakses setelah permohonan magang Anda disetujui dan ditempatkan ke unit kerja.');
         }
 
         return $next($request);

@@ -525,13 +525,13 @@ class EndToEndUatTest extends TestCase
     }
 
     /**
-     * UAT-7: Penyelesaian magang dan penerbitan sertifikat alumni.
+     * UAT-7: Penyelesaian magang dan verifikasi penempatan alumni.
      */
-    public function test_uat_7_penilaian_dan_unduh_lembar_nilai(): void
+    public function test_uat_7_penyelesaian_magang_dan_verifikasi_penempatan(): void
     {
         $peserta = new User;
-        $peserta->nama = 'Gita Nilai';
-        $peserta->email = 'gita@nilai.test';
+        $peserta->nama = 'Gita Selesai';
+        $peserta->email = 'gita.selesai@magkom.test';
         $peserta->password = 'secret123';
         $peserta->role = RoleEnum::Peserta;
         $peserta->email_verified_at = now();
@@ -567,7 +567,7 @@ class EndToEndUatTest extends TestCase
         // 2. Admin dapat memverifikasi status penempatan telah selesai di daftar penempatan
         $penempatanRes = $this->actingAs($this->admin)->get(route('admin.penempatan.index'));
         $penempatanRes->assertStatus(200);
-        $penempatanRes->assertSee('Gita Nilai');
+        $penempatanRes->assertSee('Gita Selesai');
     }
 
     /**
