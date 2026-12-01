@@ -23,7 +23,7 @@ class PesertaSelesaiMagangSeederTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_seeder_creates_complete_intern_history_and_awaits_certificate(): void
+    public function test_seeder_creates_complete_intern_history_and_awaits_completion_letter(): void
     {
         $this->seed(PesertaSelesaiMagangDemoSeeder::class);
 

@@ -513,12 +513,12 @@ class LandingCmsSiteEditorTest extends TestCase
                 ],
             ],
             [
-                'id' => 'sertifikasi',
-                'nama' => 'Sertifikat & Penilaian Akhir',
+                'id' => 'penyelesaian',
+                'nama' => 'Surat Selesai & Pelepasan Magang',
                 'items' => [
                     [
-                        'q' => 'Apakah peserta mendapatkan sertifikat resmi bertanda tangan elektronik?',
-                        'a' => 'Peserta yang menyelesaikan magang dan lulus evaluasi akhir berhak mendapatkan Sertifikat Resmi bertanda tangan digital tersertifikasi BSrE.',
+                        'q' => 'Apakah peserta mendapatkan surat selesai magang resmi?',
+                        'a' => 'Peserta yang menyelesaikan program magang berhak mendapatkan Surat Keterangan Selesai Magang resmi dari Diskominfo Sleman.',
                     ],
                 ],
             ],
@@ -546,7 +546,7 @@ class LandingCmsSiteEditorTest extends TestCase
         $publicResponse->assertSee('Apakah peserta magang wajib membawa laptop sendiri?');
         $publicResponse->assertSee('Ya, peserta disarankan membawa perangkat laptop pribadi');
         $publicResponse->assertSee('Berapa IPK minimal untuk mahasiswa pelamar magang?');
-        $publicResponse->assertSee('Sertifikat Resmi bertanda tangan digital tersertifikasi BSrE');
+        $publicResponse->assertSee('Surat Keterangan Selesai Magang resmi dari Diskominfo Sleman');
     }
 
     public function test_superadmin_can_update_and_publish_tahapan_heading_summary_and_steps(): void
@@ -574,7 +574,7 @@ class LandingCmsSiteEditorTest extends TestCase
                 'step' => '04',
                 'title' => 'Pelepasan & Kelulusan',
                 'badge' => 'KELULUSAN',
-                'desc' => 'Penetapan nilai akhir dan penyerahan e-sertifikat.',
+                'desc' => 'Penetapan selesai magang dan penerbitan surat keterangan resmi.',
             ],
         ];
 

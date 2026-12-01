@@ -615,7 +615,7 @@ async function handleSelesaikanMentee(buttonEl) {
     const url = buttonEl.getAttribute('data-url');
     if (!url) return;
 
-    const confirmed = window.confirm(`Apakah Anda yakin ingin menyelesaikan masa bimbingan magang untuk "${nama}"?\n\nPenetapan Selesai 1-Klik akan mengaktifkan masa tenggang akun (2 bulan) dan membuka akses penerbitan sertifikat.`);
+    const confirmed = window.confirm(`Apakah Anda yakin ingin menyelesaikan masa bimbingan magang untuk "${nama}"?\n\nPenetapan Selesai 1-Klik akan mengaktifkan masa tenggang akun (2 bulan) dan membuka akses unduh Surat Selesai Magang.`);
     if (!confirmed) return;
 
     const originalText = buttonEl.innerHTML;

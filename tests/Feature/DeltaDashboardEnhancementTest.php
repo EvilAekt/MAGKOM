@@ -166,7 +166,7 @@ class DeltaDashboardEnhancementTest extends TestCase
     }
 
     /**
-     * Fase 1 & 2: Index penempatan merender link Detail, dan Sidebar merender Sertifikat & Survei.
+     * Fase 1 & 2: Index penempatan dan struktur navigasi sidebar Delta.
      */
     public function test_sidebar_dan_index_merender_link_menu_delta(): void
     {
