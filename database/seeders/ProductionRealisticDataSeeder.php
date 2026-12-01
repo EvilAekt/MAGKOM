@@ -412,22 +412,22 @@ class ProductionRealisticDataSeeder extends Seeder
 
         // =========================================================================
         // 5. COHORT A: ALUMNI MAGANG LULUS (BATCH AGUSTUS - OKTOBER 2026)
-        // 10 Peserta Lulus Sempurna dengan Nilai Final, Logbook Penuh, dan Sertifikat
+        // 10 Peserta Selesai Magang dengan Logbook Penuh dan Surat Selesai
         // =========================================================================
         $alumniData = [
-            ['Anisa Rahmawati', 'anisa.rahma@gmail.com', 'Universitas Gadjah Mada', $jTI, JenjangEnum::S1, '21/478201/TK/52100', $bidangEgov, $pembimbingEgov1, 92.5, 'A'],
-            ['Bayu Setiawan', 'bayu.setiawan@gmail.com', 'Universitas Negeri Yogyakarta', $jIK, JenjangEnum::S1, '21208144012', $bidangIkp, $pembimbingIkp1, 88.0, 'A'],
-            ['Citra Dewi Permata', 'citra.dewi@gmail.com', 'UPN Veteran Yogyakarta', $jSI, JenjangEnum::S1, '123210044', $bidangEgov, $pembimbingEgov2, 90.0, 'A'],
-            ['Dicki Wahyudi', 'dicki.wahyudi@gmail.com', 'SMK Negeri 2 Depok Sleman', $jTKJ, JenjangEnum::Smk, '0065432190', $bidangIti, $pembimbingIti, 87.5, 'A'],
-            ['Erna Fatmawati', 'erna.fatmawati@gmail.com', 'Universitas Amikom Yogyakarta', $jDKV, JenjangEnum::S1, '21.11.4120', $bidangIkp, $pembimbingIkp2, 85.0, 'A'],
-            ['Fajar Ramadhan', 'fajar.ramadhan@gmail.com', 'Universitas Islam Indonesia', $jTI, JenjangEnum::S1, '21523044', $bidangEgov, $pembimbingEgov1, 94.0, 'A'],
-            ['Gita Novitasari', 'gita.novita@gmail.com', 'SMK Negeri 1 Sleman', $jAP, JenjangEnum::Smk, '0078901234', $bidangSekretariat, $pembimbingSekretariat, 86.0, 'A'],
-            ['Hasan Basri', 'hasan.basri@gmail.com', 'UIN Sunan Kalijaga', $jIK, JenjangEnum::S1, '21102040055', $bidangIkp, $pembimbingIkp1, 79.5, 'B'],
-            ['Intan Permatasari', 'intan.permata@gmail.com', 'Universitas Sanata Dharma', $jTI, JenjangEnum::S1, '215314012', $bidangIti, $pembimbingIti, 83.0, 'B'],
-            ['Joko Prasetyo', 'joko.prasetyo@gmail.com', 'UPN Veteran Yogyakarta', $jSI, JenjangEnum::S1, '123210089', $bidangEgov, $pembimbingEgov2, 89.0, 'A'],
+            ['Anisa Rahmawati', 'anisa.rahma@gmail.com', 'Universitas Gadjah Mada', $jTI, JenjangEnum::S1, '21/478201/TK/52100', $bidangEgov, $pembimbingEgov1],
+            ['Bayu Setiawan', 'bayu.setiawan@gmail.com', 'Universitas Negeri Yogyakarta', $jIK, JenjangEnum::S1, '21208144012', $bidangIkp, $pembimbingIkp1],
+            ['Citra Dewi Permata', 'citra.dewi@gmail.com', 'UPN Veteran Yogyakarta', $jSI, JenjangEnum::S1, '123210044', $bidangEgov, $pembimbingEgov2],
+            ['Dicki Wahyudi', 'dicki.wahyudi@gmail.com', 'SMK Negeri 2 Depok Sleman', $jTKJ, JenjangEnum::Smk, '0065432190', $bidangIti, $pembimbingIti],
+            ['Erna Fatmawati', 'erna.fatmawati@gmail.com', 'Universitas Amikom Yogyakarta', $jDKV, JenjangEnum::S1, '21.11.4120', $bidangIkp, $pembimbingIkp2],
+            ['Fajar Ramadhan', 'fajar.ramadhan@gmail.com', 'Universitas Islam Indonesia', $jTI, JenjangEnum::S1, '21523044', $bidangEgov, $pembimbingEgov1],
+            ['Gita Novitasari', 'gita.novita@gmail.com', 'SMK Negeri 1 Sleman', $jAP, JenjangEnum::Smk, '0078901234', $bidangSekretariat, $pembimbingSekretariat],
+            ['Hasan Basri', 'hasan.basri@gmail.com', 'UIN Sunan Kalijaga', $jIK, JenjangEnum::S1, '21102040055', $bidangIkp, $pembimbingIkp1],
+            ['Intan Permatasari', 'intan.permata@gmail.com', 'Universitas Sanata Dharma', $jTI, JenjangEnum::S1, '215314012', $bidangIti, $pembimbingIti],
+            ['Joko Prasetyo', 'joko.prasetyo@gmail.com', 'UPN Veteran Yogyakarta', $jSI, JenjangEnum::S1, '123210089', $bidangEgov, $pembimbingEgov2],
         ];
 
-        foreach ($alumniData as $idx => [$nama, $email, $kampus, $jur, $jenjang, $nim, $bidang, $pembimbing, $nilaiAkhir, $predikat]) {
+        foreach ($alumniData as $idx => [$nama, $email, $kampus, $jur, $jenjang, $nim, $bidang, $pembimbing]) {
             $user = $buatPeserta($nama, $email, $kampus, $jur, $jenjang, $nim, false);
 
             $kuotaLalu = Kuota::firstOrCreate(
@@ -854,7 +854,6 @@ class ProductionRealisticDataSeeder extends Seeder
             [TipeAuditEnum::Aksi, 'logbook', 'info', 'setujui_logbook', 'Logbook', 1, 'Pembimbing menyetujui logbook mingguan peserta.', 'POST', '/pembimbing/logbook/1/setujui', 302],
             [TipeAuditEnum::Aksi, 'penempatan-mentor', 'info', 'selesai_magang', 'Penempatan', 1, 'Pembimbing menyelesaikan masa magang peserta.', 'POST', '/penempatan/1/selesai', 302],
             [TipeAuditEnum::Aksi, 'kuota-periode', 'info', 'update_kuota', 'Kuota', 1, 'Admin memperbarui alokasi kuota jurusan Teknik Informatika periode Desember 2026.', 'PUT', '/admin/kuota/1', 200],
-            [TipeAuditEnum::Aksi, 'penilaian-kinerja', 'info', 'simpan_nilai', 'Penilaian', 1, 'Pembimbing menyimpan lembar nilai akhir magang peserta.', 'POST', '/pembimbing/penilaian', 302],
         ];
 
         for ($i = 0; $i < 40; $i++) {

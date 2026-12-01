@@ -9,7 +9,6 @@ use App\Models\User;
 use App\Support\Pengaturan as PengaturanHelper;
 use Database\Seeders\JenisDokumenSeeder;
 use Database\Seeders\PengaturanSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -26,7 +25,6 @@ class SuperAdminFeatureToggleTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
         $this->seed(PengaturanSeeder::class);
 
         $this->superAdmin = User::factory()->create([

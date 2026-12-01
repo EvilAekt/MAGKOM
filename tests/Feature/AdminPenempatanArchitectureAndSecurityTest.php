@@ -26,7 +26,6 @@ use App\Models\SlotKhusus;
 use App\Models\User;
 use App\Services\PlacementService;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -74,7 +73,6 @@ class AdminPenempatanArchitectureAndSecurityTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->admin = $this->createTestUser('Admin Pengelola', 'admin.magang@slemankab.go.id', RoleEnum::Admin);
         $this->superAdmin = $this->createTestUser('SuperAdmin Monitor', 'superadmin@slemankab.go.id', RoleEnum::SuperAdmin);

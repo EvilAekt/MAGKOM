@@ -20,7 +20,6 @@ use App\Models\Penempatan;
 use App\Models\PesertaProfil;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -41,7 +40,6 @@ class SuperAdminFigmaDesignAlignmentTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $bidang = Bidang::create([
             'nama_bidang' => 'Bidang Aplikasi Informatika',
@@ -197,7 +195,7 @@ class SuperAdminFigmaDesignAlignmentTest extends TestCase
 
         // 1. Hero Sapaan Figma
         $response->assertSee('Dashboard SuperAdmin');
-        $response->assertSee('Akses penuh: kelola pengguna, role, rubrik, audit log, konfigurasi');
+        $response->assertSee('Akses penuh: kelola pengguna, role, audit log, konfigurasi');
 
         // 2. Empat Stat Cards Utama Figma
         $response->assertSee('Total pengguna');

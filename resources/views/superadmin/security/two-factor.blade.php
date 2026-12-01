@@ -56,7 +56,7 @@
             <div style="background: #F8FAFC; border-radius: 8px; padding: 1.5rem; border: 1px dashed #CBD5E1; margin-bottom: 1.5rem;">
                 <h3 style="font-size: 1rem; font-weight: 600; color: #1E293B; margin: 0 0 0.5rem 0;">{{ __('Mengapa 2FA Sangat Penting untuk Akun Anda?') }}</h3>
                 <p style="font-size: 0.875rem; color: #475569; line-height: 1.6; margin: 0 0 1rem 0;">
-                    {{ __('Akun staf kedinasan memiliki wewenang terhadap data pendaftaran, kuota magang, penilaian mentee, dan dokumen privat peserta magang. Mengaktifkan 2FA mencegah pengambilalihan akun meskipun kata sandi Anda bocor atau ditebak.') }}
+                    {{ __('Akun staf kedinasan memiliki wewenang terhadap data pendaftaran, kuota magang, pemantauan bimbingan mentee, dan dokumen privat peserta magang. Mengaktifkan 2FA mencegah pengambilalihan akun meskipun kata sandi Anda bocor atau ditebak.') }}
                 </p>
                 <form action="{{ route('2fa.enable') }}" method="POST">
                     @csrf

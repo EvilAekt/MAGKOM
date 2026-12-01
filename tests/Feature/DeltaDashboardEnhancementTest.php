@@ -21,7 +21,6 @@ use App\Models\PesertaProfil;
 use App\Models\Tugas;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -50,7 +49,6 @@ class DeltaDashboardEnhancementTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $bidang = Bidang::create([
             'nama_bidang' => 'Bidang Aplikasi Informatika',

@@ -80,8 +80,6 @@ class DashboardMetricsServicesArchitectureTest extends TestCase
         $this->assertArrayHasKey('pendingLogbooks', $data);
         $this->assertArrayHasKey('offboardingMentees', $data);
         $this->assertArrayHasKey('menteeAktifList', $data);
-        $this->assertArrayHasKey('recentNilaiRevisions', $data);
-        $this->assertArrayHasKey('competencyRadar', $data);
         $this->assertArrayHasKey('menteeAtRiskList', $data);
         $this->assertArrayHasKey('aktivitasMingguIni', $data);
     }

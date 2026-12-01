@@ -19,7 +19,6 @@ use App\Models\Penempatan;
 use App\Models\User;
 use App\Services\DocumentStorageService;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -57,7 +56,6 @@ class SecurityDocumentVerificationAuditTest extends TestCase
         Storage::fake('private');
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->jenisKtp = JenisDokumen::firstOrFail();
 

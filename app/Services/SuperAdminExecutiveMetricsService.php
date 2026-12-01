@@ -172,7 +172,6 @@ class SuperAdminExecutiveMetricsService
         $totalLogbookPending = Logbook::where('status', StatusLogbookEnum::Terkirim)->count();
         $totalTugasAktif = Tugas::whereIn('status', [StatusTugasEnum::Belum, StatusTugasEnum::Proses])->count();
         $totalPesertaSelesai = Penempatan::where('status', StatusPenempatanEnum::Selesai)->count();
-        $totalPenilaianSelesai = $totalPesertaSelesai;
 
         // Tugas Terlambat & Mendekati Tenggat
         $totalTugasTerlambat = Tugas::whereIn('status', [StatusTugasEnum::Belum, StatusTugasEnum::Proses])
@@ -196,10 +195,8 @@ class SuperAdminExecutiveMetricsService
         $masaTenggangBulan = Pengaturan::int('masa_tenggang_bulan', 1);
         $berkasMaksMb = Pengaturan::int('berkas_maks_mb', 2);
         $slotKhususDefault = Pengaturan::int('slot_khusus_default', 3);
-        $passingGradeNilai = 0;
 
         $batasHariLogbookMundur = $logbookMaksMundurHari;
-        $masaTenggangUnduhNilaiHari = $masaTenggangBulan * 30;
 
         // 5. Demografi Jenjang & 5 Asal Kampus Teratas
         $jenjangRaw = PesertaProfil::select('jenjang', DB::raw('count(*) as total'))
@@ -270,17 +267,14 @@ class SuperAdminExecutiveMetricsService
             'pembimbingList' => $pembimbingList,
             'totalLogbookPending' => $totalLogbookPending,
             'totalTugasAktif' => $totalTugasAktif,
-            'totalPenilaianSelesai' => $totalPenilaianSelesai,
             'totalTugasTerlambat' => $totalTugasTerlambat,
             'totalTugasMendekatiDeadline' => $totalTugasMendekatiDeadline,
             'pesertaMendekatiSelesai' => $pesertaMendekatiSelesai,
             'batasHariLogbookMundur' => $batasHariLogbookMundur,
-            'masaTenggangUnduhNilaiHari' => $masaTenggangUnduhNilaiHari,
             'logbookMaksMundurHari' => $logbookMaksMundurHari,
             'masaTenggangBulan' => $masaTenggangBulan,
             'berkasMaksMb' => $berkasMaksMb,
             'slotKhususDefault' => $slotKhususDefault,
-            'passingGradeNilai' => $passingGradeNilai,
             'jenjangRaw' => $jenjangRaw,
             'topInstitusi' => $topInstitusi,
             'auditTerbaru' => $auditTerbaru,
@@ -289,8 +283,6 @@ class SuperAdminExecutiveMetricsService
             'rataRataSlaVerifikasiHari' => $kpiData['rataRataSlaVerifikasiHari'],
             'antreanMelebihiSla' => $kpiData['antreanMelebihiSla'],
             'penempatanSelesaiTotal' => $kpiData['penempatanSelesaiTotal'],
-            'penempatanSelesaiDenganNilai' => $kpiData['penempatanSelesaiDenganNilai'],
-            'kepatuhanNilaiSelesaiPersen' => $kpiData['kepatuhanNilaiSelesaiPersen'],
             'loginGagal24Jam' => $kpiData['loginGagal24Jam'],
             'insidenKeamananTerbaru' => $kpiData['insidenKeamananTerbaru'],
             'auditTipeDistribution' => $kpiData['auditTipeDistribution'],
@@ -363,8 +355,6 @@ class SuperAdminExecutiveMetricsService
             ->count();
 
         $penempatanSelesaiTotal = Penempatan::where('status', StatusPenempatanEnum::Selesai)->count();
-        $penempatanSelesaiDenganNilai = $penempatanSelesaiTotal;
-        $kepatuhanNilaiSelesaiPersen = 100;
 
         $loginGagal24Jam = AuditLog::where('tipe', TipeAuditEnum::Auth->value)
             ->where(function ($q) {
@@ -458,8 +448,6 @@ class SuperAdminExecutiveMetricsService
             'rataRataSlaVerifikasiHari' => $rataRataSlaVerifikasiHari,
             'antreanMelebihiSla' => $antreanMelebihiSla,
             'penempatanSelesaiTotal' => $penempatanSelesaiTotal,
-            'penempatanSelesaiDenganNilai' => $penempatanSelesaiDenganNilai,
-            'kepatuhanNilaiSelesaiPersen' => $kepatuhanNilaiSelesaiPersen,
             'loginGagal24Jam' => $loginGagal24Jam,
             'insidenKeamananTerbaru' => $insidenKeamananTerbaru,
             'auditTipeDistribution' => $auditTipeDistribution,

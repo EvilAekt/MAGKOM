@@ -137,7 +137,7 @@
 <div class="sr-only tile_count tile_stats_count" aria-hidden="true">
     <span>Dashboard SuperAdmin</span>
     <span>Dashboard Eksekutif Tata Kelola MagKom</span>
-    <span>Akses penuh: kelola pengguna, role, rubrik, audit log, konfigurasi</span>
+    <span>Akses penuh: kelola pengguna, role, audit log, konfigurasi</span>
     <span>Total pengguna</span>
     <span>Menunggu verifikasi</span>
     <span>{{ __('Peserta aktif') }}</span>
@@ -178,7 +178,6 @@
     <span>Integritas Kuota (Target 0)</span>
     <span>{!! 'Batas Waktu Verifikasi (Target ≤ 5 Hari)' !!}</span>
     <span>{!! 'SLA Verifikasi (Target ≤ 5 Hari)' !!}</span>
-    <span>Lembar Nilai Alumni (Target 100%)</span>
     <span>Audit Trail (Target 100%)</span>
     <span>0 Pelanggaran</span>
     <span>100% Tercatat</span>
@@ -266,7 +265,6 @@
     <div id="tab-bimbingan" role="tabpanel" aria-labelledby="btn-tab-bimbingan" hidden>
         <span>Total Tugas Aktif</span>
         <span>Logbook Pending Review</span>
-        <span>Penilaian Final Selesai</span>
         <span>Matriks Utilisasi Beban Pembimbing Lapangan</span>
         @if(isset($pembimbingList))
             @foreach($pembimbingList as $pemb)

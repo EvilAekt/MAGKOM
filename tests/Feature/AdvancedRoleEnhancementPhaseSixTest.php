@@ -25,7 +25,6 @@ use App\Models\TugasTemplate;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -58,7 +57,6 @@ class AdvancedRoleEnhancementPhaseSixTest extends TestCase
     {
         parent::setUp();
 
-        $this->seed(RubrikSeeder::class);
         $this->seed(JenisDokumenSeeder::class);
 
         $this->bidang = Bidang::create([

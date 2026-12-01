@@ -18,7 +18,6 @@ use App\Models\SlotKhusus;
 use App\Models\User;
 use App\Services\PermissionService;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -47,7 +46,6 @@ class SuperAdminPortalVisualTest extends TestCase
         app(PermissionService::class)->provisionDefaultModules();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->bidang = Bidang::create([
             'nama_bidang' => 'Bidang Aplikasi Informatika',

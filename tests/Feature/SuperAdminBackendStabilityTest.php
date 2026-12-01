@@ -11,7 +11,6 @@ use App\Models\Kuota;
 use App\Models\Pengaturan;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
@@ -33,7 +32,6 @@ class SuperAdminBackendStabilityTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->superAdmin = User::factory()->create([
             'role' => RoleEnum::SuperAdmin,

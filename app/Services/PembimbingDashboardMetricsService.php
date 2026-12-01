@@ -100,13 +100,7 @@ class PembimbingDashboardMetricsService
             return $diffDays <= 14 && $diffDays >= -7;
         })->sortBy('tgl_selesai')->values();
 
-        // 9. Riwayat Revisi Nilai Final Terbaru untuk Tab 4 (Deprecate)
-        $recentNilaiRevisions = collect();
-
-        // 10. Radar Capaian Kompetensi Mentee Bidang
-        $competencyRadar = $this->resolveCompetencyRadar($penempatanIds);
-
-        // 11. Deteksi Mentee Berisiko (Early Warning)
+        // 9. Deteksi Mentee Berisiko (Early Warning)
         $menteeAtRiskList = $this->resolveMenteeAtRiskList($menteeAktifList);
 
         // 12. Aktivitas Mentoring Minggu Ini
@@ -165,9 +159,7 @@ class PembimbingDashboardMetricsService
             'menteeAktifList' => $menteeAktifList,
             'penempatanList' => $menteeAktifList,
             'allPenempatanList' => $allPenempatanList,
-            'recentNilaiRevisions' => $recentNilaiRevisions,
             'pembimbingBidang' => $user->bidang?->nama_bidang ?? 'Dinas Kominfo Sleman',
-            'competencyRadar' => $competencyRadar,
             'menteeAtRiskList' => $menteeAtRiskList,
             'aktivitasMingguIni' => $aktivitasMingguIni,
         ];
@@ -328,14 +320,6 @@ class PembimbingDashboardMetricsService
         }
 
         return $counts;
-    }
-
-    /**
-     * @param  array<int>  $penempatanIds
-     */
-    protected function resolveCompetencyRadar(array $penempatanIds): Collection
-    {
-        return collect();
     }
 
     protected function resolveMenteeAtRiskList(Collection $menteeAktifList): Collection
