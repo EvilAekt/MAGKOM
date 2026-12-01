@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Enums\JalurEnum;
+use App\Enums\JenjangEnum;
 use App\Enums\RoleEnum;
 use App\Enums\StatusPenempatanEnum;
 use App\Models\Bidang;
 use App\Models\BulanMagang;
 use App\Models\Jurusan;
 use App\Models\Penempatan;
+use App\Models\PesertaProfil;
 use App\Models\SlotKhusus;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -264,12 +266,12 @@ class AdminPenempatanJalurKhususTest extends TestCase
             'email_verified_at' => now(),
         ]);
 
-        \App\Models\PesertaProfil::create([
+        PesertaProfil::create([
             'user_id' => $peserta->id,
             'nim_nisn' => '2200112233',
             'institusi' => 'Universitas Gadjah Mada',
             'jurusan_id' => $this->jurusan->id,
-            'jenjang' => \App\Enums\JenjangEnum::S1,
+            'jenjang' => JenjangEnum::S1,
             'no_hp' => '081234567890',
         ]);
 
