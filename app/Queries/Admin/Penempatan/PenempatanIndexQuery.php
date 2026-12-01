@@ -23,8 +23,12 @@ class PenempatanIndexQuery
             'bidang',
             'kuota.jurusan',
             'slotKhusus',
+            'pendaftaran.user.profil',
+            'pendaftaran.kelompokMagang.ketua.profil',
             'pendaftaran.kelompokMagang.anggota',
         ])->orderBy('tgl_mulai', 'desc');
+
+        $this->applyRepresentativeGroupFilter($query);
 
         if ($request->filled('status')) {
             $query->where('status', $request->input('status'));
@@ -95,7 +99,15 @@ class PenempatanIndexQuery
                     $qpb->where('nama', 'like', $search)
                         ->orWhere('email', 'like', $search);
                 })->orWhereHas('pendaftaran.kelompokMagang', function ($qk) use ($search) {
-                    $qk->where('nama_kelompok', 'like', $search);
+                    $qk->where('nama_kelompok', 'like', $search)
+                        ->orWhereHas('ketua', function ($qkt) use ($search) {
+                            $qkt->where('nama', 'like', $search)
+                                ->orWhere('email', 'like', $search);
+                        })
+                        ->orWhereHas('anggota', function ($qa) use ($search) {
+                            $qa->where('nama', 'like', $search)
+                                ->orWhere('nim_nisn', 'like', $search);
+                        });
                 });
             });
         }
@@ -141,13 +153,16 @@ class PenempatanIndexQuery
 
     /**
      * Menghitung jumlah penempatan per kategori (semua, individu, kelompok).
+     * Untuk pendaftaran kelompok, hanya dihitung 1 baris representatif per tim.
      *
      * @return array{semua: int, individu: int, kelompok: int}
      */
     public function getCategoryCounts(): array
     {
-        $semua = Penempatan::count();
-        $kelompok = Penempatan::whereHas('pendaftaran', function ($qp) {
+        $base = $this->applyRepresentativeGroupFilter(Penempatan::query());
+
+        $semua = (clone $base)->count();
+        $kelompok = (clone $base)->whereHas('pendaftaran', function ($qp) {
             $qp->where('tipe', 'kelompok')
                 ->orWhereNotNull('kelompok_magang_id');
         })->count();
@@ -157,5 +172,23 @@ class PenempatanIndexQuery
             'individu' => max(0, $semua - $kelompok),
             'kelompok' => $kelompok,
         ];
+    }
+
+    /**
+     * Memastikan pendaftaran kelompok/tim hanya menampilkan 1 baris representatif per pendaftaran_id
+     * (memprioritaskan baris milik Ketua tim, atau ID terkecil sebagai fallback).
+     */
+    protected function applyRepresentativeGroupFilter(Builder $query): Builder
+    {
+        return $query->where(function (Builder $q) {
+            $q->whereNull('penempatan.pendaftaran_id')
+                ->orWhereDoesntHave('pendaftaran', function (Builder $qp) {
+                    $qp->where('tipe', 'kelompok')
+                        ->orWhereNotNull('kelompok_magang_id');
+                })
+                ->orWhereRaw(
+                    'penempatan.id = (SELECT p_rep.id FROM penempatan AS p_rep INNER JOIN pendaftaran AS pd_rep ON pd_rep.id = p_rep.pendaftaran_id WHERE p_rep.pendaftaran_id = penempatan.pendaftaran_id ORDER BY CASE WHEN p_rep.peserta_id = pd_rep.user_id THEN 0 ELSE 1 END, p_rep.id ASC LIMIT 1)'
+                );
+        });
     }
 }

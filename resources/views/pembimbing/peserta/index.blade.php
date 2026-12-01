@@ -139,13 +139,21 @@
                             $totalHari = $tglMulai && $tglSelesai ? max(1, $tglMulai->diffInDays($tglSelesai)) : 1;
                             $hariBerjalan = $tglMulai ? max(0, \Carbon\Carbon::today()->diffInDays($tglMulai, false)) : 0;
                             $persenHari = $p->status->value === 'selesai' ? 100 : min(100, (int) round(($hariBerjalan / $totalHari) * 100));
-                            $initials = collect(explode(' ', $p->peserta?->nama ?? 'P'))->map(fn($w) => mb_substr($w, 0, 1))->take(2)->implode('');
+                            $pesertaUser = $p->peserta;
+                            $fotoUrl = $pesertaUser?->foto_url;
+                            $initials = collect(explode(' ', $pesertaUser?->nama ?? 'P'))->map(fn($w) => mb_substr($w, 0, 1))->take(2)->implode('');
                         @endphp
                         <tr>
                             <td>
                                 <div class="mentee-avatar-cell">
                                     <div class="avatar-initials-circle">
-                                        {{ strtoupper($initials) }}
+                                        @if($fotoUrl)
+                                            <img src="{{ $fotoUrl }}"
+                                                 alt="{{ __('Foto Profil :nama', ['nama' => $pesertaUser?->nama ?? __('Peserta')]) }}"
+                                                 class="mentee-list-avatar-img"
+                                                 loading="lazy">
+                                        @endif
+                                        <span class="mentee-list-avatar-initials {{ $fotoUrl ? 'is-hidden' : '' }}">{{ strtoupper($initials) }}</span>
                                     </div>
                                     <div class="mentee-name-col">
                                         <div style="display: flex; align-items: center; gap: 6px;">

@@ -136,6 +136,7 @@ body:has(.mentee-profile-page) .dashboard-content-area {
     height: 120px;
     min-width: 120px;
     border-radius: 50%;
+    overflow: hidden;
     background-color: var(--mentee-navy-darker);
     border: 4.5px solid var(--mentee-amber);
     display: flex;
@@ -147,6 +148,19 @@ body:has(.mentee-profile-page) .dashboard-content-area {
     letter-spacing: -0.02em;
     box-shadow: 0 0 24px rgba(255, 195, 0, 0.35);
     flex-shrink: 0;
+}
+
+.mentee-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.mentee-avatar-img.is-hidden,
+.mentee-avatar-initials.is-hidden {
+    display: none;
 }
 
 .mentee-hero-identity {

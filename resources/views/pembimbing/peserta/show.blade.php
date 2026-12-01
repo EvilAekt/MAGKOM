@@ -34,13 +34,21 @@
 
     {{-- 2. Hero Card Profil Mentee (Navy Blue Card #0F3875) --}}
     @php
-        $profil = $penempatan->peserta?->profil;
+        $pesertaUser = $penempatan->peserta;
+        $profil = $pesertaUser?->profil;
         $isSmk = $profil?->jenjang === \App\Enums\JenjangEnum::Smk;
+        $fotoUrl = $pesertaUser?->foto_url;
+        $initials = strtoupper(substr($pesertaUser?->nama ?? 'P', 0, 2));
     @endphp
     <div class="mentee-hero-card">
         <div class="mentee-hero-left">
             <div class="mentee-avatar-gold-ring">
-                <span>{{ strtoupper(substr($penempatan->peserta?->nama ?? 'P', 0, 2)) }}</span>
+                @if($fotoUrl)
+                    <img src="{{ $fotoUrl }}"
+                         alt="{{ __('Foto Profil :nama', ['nama' => $pesertaUser?->nama ?? __('Peserta')]) }}"
+                         class="mentee-avatar-img">
+                @endif
+                <span class="mentee-avatar-initials {{ $fotoUrl ? 'is-hidden' : '' }}">{{ $initials }}</span>
             </div>
             <div class="mentee-hero-identity">
                 <h1 class="mentee-hero-name">{{ $penempatan->peserta?->nama }}</h1>
