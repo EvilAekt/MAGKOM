@@ -138,7 +138,7 @@
             color="amber"
             trendType="warning"
             trendDirection="up"
-            :trendText="__('Presensi')"
+            :trendText="__('Logbook')"
             :subText="__('Aktivitas Terbimbing Dinas')"
             :sparkBars="[15, 30, 50, 70, 85, 95]">
             <x-slot:icon>

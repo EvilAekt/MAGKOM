@@ -41,7 +41,7 @@ erDiagram
     jenis_dokumen ||--o{ dokumen : "tipe persyaratan"
 
     penempatan ||--o{ tugas : "diberikan tugas"
-    penempatan ||--o{ logbook : "mengisi presensi harian"
+    penempatan ||--o{ logbook : "mengisi logbook harian"
     tugas ||--o{ progres_log : "dikumpulkan laporan"
 
     permissions ||--o{ role_permissions : "hak akses modul"
