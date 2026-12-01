@@ -64,6 +64,7 @@ class PendaftaranController extends Controller
         return view('peserta.pendaftaran.index', [
             'pendaftaranList' => $indexData['pendaftaranList'],
             'pendaftaranAktif' => $indexData['pendaftaranAktif'],
+            'penempatanKhusus' => $indexData['penempatanKhusus'],
             'bulanAktifList' => $indexData['bulanAktifList'],
             'profil' => $indexData['profil'],
             'kuotaList' => $indexData['kuotaList'],

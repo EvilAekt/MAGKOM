@@ -279,6 +279,72 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // 3b. Upload Foto Tim (Khusus Ketua Tim) & Live Preview
+    const teamFileInput = document.getElementById('inputFotoTim');
+    const inputHapusFotoTim = document.getElementById('inputHapusFotoTim');
+    const btnUploadTeamPhoto = document.getElementById('btnUploadTeamPhoto');
+    const btnRemoveTeamPhoto = document.getElementById('btnRemoveTeamPhoto');
+    const teamAvatarImg = document.getElementById('teamAvatarImg');
+    const teamAvatarInitial = document.getElementById('teamAvatarInitial');
+    const teamPhotoInfoText = document.getElementById('teamPhotoInfoText');
+
+    btnUploadTeamPhoto?.addEventListener('click', () => {
+        if (teamFileInput) teamFileInput.click();
+    });
+
+    teamFileInput?.addEventListener('change', function () {
+        if (this.files && this.files[0]) {
+            const file = this.files[0];
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
+
+            if (!allowedTypes.includes(file.type)) {
+                showToast('Format foto tim harus berupa JPG, JPEG, PNG, atau WEBP.', 'warning');
+                this.value = '';
+                return;
+            }
+
+            if (file.size > 2 * 1024 * 1024) {
+                showToast('Ukuran berkas foto tim melebihi batas maksimal 2 MB.', 'warning');
+                this.value = '';
+                return;
+            }
+
+            if (inputHapusFotoTim) inputHapusFotoTim.value = '0';
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                if (teamAvatarImg) {
+                    teamAvatarImg.src = e.target.result;
+                    teamAvatarImg.classList.remove('is-hidden');
+                }
+                if (teamAvatarInitial) {
+                    teamAvatarInitial.classList.add('is-hidden');
+                }
+                if (teamPhotoInfoText) {
+                    teamPhotoInfoText.textContent = `✓ ${file.name} (klik Simpan untuk menerapkan)`;
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    btnRemoveTeamPhoto?.addEventListener('click', () => {
+        if (confirm('Apakah Anda yakin ingin menghapus foto tim dan kembali ke inisial default?')) {
+            if (inputHapusFotoTim) inputHapusFotoTim.value = '1';
+            if (teamFileInput) teamFileInput.value = '';
+            if (teamAvatarImg) {
+                teamAvatarImg.src = '';
+                teamAvatarImg.classList.add('is-hidden');
+            }
+            if (teamAvatarInitial) {
+                teamAvatarInitial.classList.remove('is-hidden');
+            }
+            if (teamPhotoInfoText) {
+                teamPhotoInfoText.textContent = '(Foto tim akan dihapus saat disimpan)';
+            }
+        }
+    });
+
     // 4. Engine Real-Time Kelengkapan Biodata (5 Kategori)
     const updateChecklistItem = (id, isDone) => {
         const itemEl = document.getElementById(id);

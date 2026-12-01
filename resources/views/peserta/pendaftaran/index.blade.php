@@ -200,12 +200,103 @@
                 </div>
             </div>
         </div>
+    @elseif(!empty($penempatanKhusus))
+        @php
+            $khususBidang = $penempatanKhusus->bidang?->nama_bidang ?? __('Dinas Kominfo Sleman');
+            $khususDurasi = ($penempatanKhusus->tgl_mulai && $penempatanKhusus->tgl_selesai)
+                ? max(1, (int) round($penempatanKhusus->tgl_mulai->diffInDays($penempatanKhusus->tgl_selesai) / 30))
+                : 1;
+        @endphp
+        <div class="pendaftaran-active-card">
+            <div class="active-card-topbar">
+                <div class="active-card-meta">
+                    <div class="active-reg-badge">
+                        <span>#KHS-{{ str_pad((string)$penempatanKhusus->id, 5, '0', STR_PAD_LEFT) }} &bull; {{ __('Jalur Khusus') }}</span>
+                    </div>
+                    <h2 class="active-card-title">
+                        {{ __('Penempatan Magang Jalur Khusus Aktif') }}
+                    </h2>
+                    <p class="active-card-date">
+                        {{ __('Ditempatkan pada') }} {{ $penempatanKhusus->created_at?->translatedFormat('d F Y, H:i') }} WIB
+                    </p>
+                </div>
+
+                <div>
+                    <div class="active-badge-gold">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>{{ __('Selamat! Diterima Magang') }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="active-card-body">
+                <div class="active-grid-4">
+                    <div class="active-metric-box">
+                        <div class="metric-icon-box" aria-hidden="true">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <div class="metric-content">
+                            <span class="metric-label">{{ __('Bulan Magang') }}</span>
+                            <span class="metric-value">{{ $penempatanKhusus->tgl_mulai?->translatedFormat('F Y') ?? '-' }}</span>
+                        </div>
+                    </div>
+
+                    <div class="active-metric-box">
+                        <div class="metric-icon-box" aria-hidden="true">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-5.825-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                        </div>
+                        <div class="metric-content">
+                            <span class="metric-label">{{ __('Jurusan Terdaftar') }}</span>
+                            <span class="metric-value" title="{{ $profil?->jurusan?->nama_jurusan ?? '-' }}">
+                                {{ $profil?->jurusan?->nama_jurusan ?? '-' }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="active-metric-box">
+                        <div class="metric-icon-box" aria-hidden="true">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <div class="metric-content">
+                            <span class="metric-label">{{ __('Rencana Durasi Magang') }}</span>
+                            <span class="metric-value">{{ $khususDurasi }} {{ __('Bulan') }}</span>
+                        </div>
+                    </div>
+
+                    <div class="active-metric-box highlight-placement">
+                        <div class="metric-icon-box" aria-hidden="true">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        </div>
+                        <div class="metric-content">
+                            <span class="metric-label">{{ __('Status Penempatan') }}</span>
+                            <span class="metric-value" title="{{ $khususBidang }}">
+                                {{ $khususBidang }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="active-dashed-separator"></div>
+
+                <div class="active-card-cta-row">
+                    <a href="{{ route('peserta.dashboard') }}" class="btn-gold-action">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        <span>{{ __('Buka Dashboard Pelaksanaan') }}</span>
+                    </a>
+                </div>
+            </div>
+        </div>
     @endif
 
     {{-- ========================================================
          4. KATALOG KUOTA BULAN MAGANG (X-PANEL GENTELELLA)
          ======================================================== --}}
-    @if(!$pendaftaranAktif && $profilLengkap)
+    @if(!$pendaftaranAktif && empty($penempatanKhusus) && $profilLengkap)
         @php
             $bidangList = $profil->jurusan?->bidang;
             $namaBidang = ($bidangList && $bidangList->isNotEmpty())
@@ -304,7 +395,49 @@
         <span class="sr-only">{{ __('Buat Pengajuan Baru') }}</span>
 
         <div class="riwayat-body" id="riwayatAccordionBody">
-            @if($pendaftaranList->isEmpty())
+            @if($pendaftaranList->isEmpty() && !empty($penempatanKhusus))
+                @php
+                    $khususDurasiRiwayat = ($penempatanKhusus->tgl_mulai && $penempatanKhusus->tgl_selesai)
+                        ? max(1, (int) round($penempatanKhusus->tgl_mulai->diffInDays($penempatanKhusus->tgl_selesai) / 30))
+                        : 1;
+                @endphp
+                <div class="riwayat-stream-list">
+                    <div class="riwayat-card-row">
+                        <div class="riwayat-row-left">
+                            <div class="riwayat-navy-icon-box" aria-hidden="true">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+
+                            <div class="riwayat-row-info">
+                                <div class="riwayat-title-row">
+                                    <span class="riwayat-reg-code">#KHS-{{ str_pad((string)$penempatanKhusus->id, 5, '0', STR_PAD_LEFT) }}</span>
+                                    <a href="{{ route('peserta.dashboard') }}" class="riwayat-title-text">
+                                        {{ $penempatanKhusus->tgl_mulai?->translatedFormat('F Y') ?? '-' }} ({{ __('Jalur Khusus') }})
+                                    </a>
+                                </div>
+                                <div class="riwayat-meta-row">
+                                    <strong>{{ $profil?->jurusan?->nama_jurusan ?? '-' }}</strong>
+                                    <span class="riwayat-bullet">&bull;</span>
+                                    <span>{{ __('Rencana:') }} <strong>{{ $khususDurasiRiwayat }} {{ __('Bulan') }}</strong></span>
+                                    <span class="riwayat-bullet">&bull;</span>
+                                    <span>{{ __('Ditempatkan:') }} {{ $penempatanKhusus->created_at?->translatedFormat('d M Y, H:i') }} WIB</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="riwayat-row-right">
+                            <div>
+                                <span class="riwayat-status-pill-soft status-diterima">{{ __('Diterima') }}</span>
+                            </div>
+
+                            <a href="{{ route('peserta.dashboard') }}" class="btn-detail-outline" title="{{ __('Buka dashboard pelaksanaan') }}">
+                                <span>{{ __('Dashboard') }}</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @elseif($pendaftaranList->isEmpty())
                 <div style="text-align: center; padding: 48px 24px;">
                     <div style="width: 56px; height: 56px; margin: 0 auto 16px auto; background: rgba(2, 39, 93, 0.06); color: #02275D; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                         <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -380,7 +513,7 @@
 {{-- ========================================================
      6. MODAL INTERAKTIF PENGAJUAN MAGANG BARU
      ======================================================== --}}
-@if($profilLengkap && !$pendaftaranAktif)
+@if($profilLengkap && !$pendaftaranAktif && empty($penempatanKhusus))
 <div class="pendaftaran-modal-backdrop" id="pendaftaranModal" role="dialog" aria-modal="true" aria-labelledby="modalPendaftaranTitle">
     <div class="pendaftaran-modal-card">
         <div class="pendaftaran-modal-header">

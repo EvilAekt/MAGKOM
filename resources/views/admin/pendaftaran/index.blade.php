@@ -404,8 +404,12 @@
                                             $idLabel = $isSmk ? 'NISN' : 'NIM';
                                         @endphp
                                         <div class="adm-user-cell" style="display: flex; align-items: center; gap: 0.85rem;">
-                                            <div class="cv-avatar-sm cv-avatar-palette-{{ $paletteIdx }}" style="width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.825rem; flex-shrink: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.06);">
-                                                {{ $initials }}
+                                            <div class="cv-avatar-sm cv-avatar-palette-{{ $paletteIdx }}" style="width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.825rem; flex-shrink: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.06); overflow: hidden;">
+                                                @if($isKelompok && $item->kelompokMagang?->foto_url)
+                                                    <img src="{{ $item->kelompokMagang->foto_url }}" alt="{{ $displayName }}" class="adm-team-avatar-img">
+                                                @else
+                                                    {{ $initials }}
+                                                @endif
                                             </div>
                                             <div>
                                                 <div style="font-weight: 700; color: #0F172A; font-size: 0.875rem;">

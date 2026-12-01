@@ -477,18 +477,54 @@
                     $ketuaTim = $kelompokMagang->ketua ?? $user;
                     $ketuaProfil = $ketuaTim?->profil;
                     $isKetuaLogin = ($isKetuaTim ?? ((int) $kelompokMagang->ketua_user_id === (int) $user->id));
+                    $teamWords = preg_split('/\s+/', trim((string) $kelompokMagang->nama_kelompok)) ?: [];
+                    $teamInitials = count($teamWords) >= 2
+                        ? strtoupper(mb_substr($teamWords[0], 0, 1) . mb_substr($teamWords[1], 0, 1))
+                        : strtoupper(mb_substr((string) $kelompokMagang->nama_kelompok, 0, 2));
                 @endphp
                 <div class="profil-team-card">
                     <div class="profil-team-header">
-                        <div>
-                            <h3 class="profil-team-title">{{ __('Tim:') }} {{ $kelompokMagang->nama_kelompok }}</h3>
-                            <p style="font-size: 0.75rem; color: #64748B; margin: 2px 0 0;">
+                        <div class="profil-team-identity">
+                            <div class="profil-team-avatar" aria-hidden="true">
+                                <img id="teamAvatarImg"
+                                     src="{{ $kelompokMagang->foto_url ?? '' }}"
+                                     alt="{{ __('Foto Tim :nama', ['nama' => $kelompokMagang->nama_kelompok]) }}"
+                                     class="{{ $kelompokMagang->foto_url ? '' : 'is-hidden' }}">
+                                <span id="teamAvatarInitial" class="{{ $kelompokMagang->foto_url ? 'is-hidden' : '' }}">
+                                    {{ $teamInitials ?: 'TM' }}
+                                </span>
+                            </div>
+                            <div>
+                                <h3 class="profil-team-title">{{ __('Tim:') }} {{ $kelompokMagang->nama_kelompok }}</h3>
+                                <p class="profil-team-subtitle">
+                                    @if($isKetuaLogin)
+                                        {!! __('Anda terdaftar sebagai :role.', ['role' => '<strong>' . __('Ketua Tim / Penanggung Jawab') . '</strong>']) !!}
+                                    @else
+                                        {!! __('Anda terdaftar sebagai :role.', ['role' => '<strong>' . __('Anggota Tim') . '</strong>']) !!}
+                                    @endif
+                                </p>
                                 @if($isKetuaLogin)
-                                    {!! __('Anda terdaftar sebagai :role.', ['role' => '<strong>' . __('Ketua Tim / Penanggung Jawab') . '</strong>']) !!}
-                                @else
-                                    {!! __('Anda terdaftar sebagai :role.', ['role' => '<strong>' . __('Anggota Tim') . '</strong>']) !!}
+                                    <div class="profil-team-photo-actions">
+                                        <input type="file" id="inputFotoTim" name="foto_tim" accept="image/jpeg,image/png,image/jpg,image/webp" hidden>
+                                        <input type="hidden" id="inputHapusFotoTim" name="hapus_foto_tim" value="0">
+                                        <button type="button" id="btnUploadTeamPhoto" class="profil-team-photo-btn">
+                                            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                            </svg>
+                                            <span>{{ $kelompokMagang->foto ? __('Ganti Foto Tim') : __('Pilih Foto Tim') }}</span>
+                                        </button>
+                                        @if($kelompokMagang->foto)
+                                            <button type="button" id="btnRemoveTeamPhoto" class="profil-team-photo-remove-btn">
+                                                {{ __('Hapus Foto Tim') }}
+                                            </button>
+                                        @endif
+                                        <span id="teamPhotoInfoText" class="profil-team-photo-info"></span>
+                                    </div>
+                                    @error('foto_tim')
+                                        <span class="profil-error-text">{{ $message }}</span>
+                                    @enderror
                                 @endif
-                            </p>
+                            </div>
                         </div>
                         <span class="profil-team-badge">
                             {{ $kelompokMagang->anggota->count() + 1 }} {{ __('Peserta Terdaftar') }}

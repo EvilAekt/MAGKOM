@@ -41,4 +41,47 @@ html[data-theme="dark"] .peserta-selesai-container .peserta-selesai-hero-title {
     border-top: 3px solid #003566 !important;
 }
 
+/* Dark Mode Overrides - Selaras dengan Pill & Kartu Dark Mode MagKom */
+html[data-theme="dark"] .peserta-selesai-container > div:nth-child(2) > div {
+    border-top-color: var(--active-blue, #1E4FBF) !important;
+}
+
+html[data-theme="dark"] .peserta-selesai-container [style*="#EFF6FF"],
+html[data-theme="dark"] .peserta-selesai-container [style*="#ECFDF5"] {
+    background: rgba(30, 79, 191, 0.25) !important;
+    border-color: rgba(147, 197, 253, 0.35) !important;
+    color: #93C5FD !important;
+}
+
+html[data-theme="dark"] .peserta-selesai-container [style*="#F1F5F9"] {
+    background: rgba(148, 163, 184, 0.14) !important;
+    border-color: rgba(148, 163, 184, 0.3) !important;
+    color: var(--dm-text-muted, #9FB0CC) !important;
+}
+
+html[data-theme="dark"] .peserta-selesai-container [style*="#F0FDF4"] {
+    background: rgba(30, 79, 191, 0.2) !important;
+    border-color: rgba(147, 197, 253, 0.3) !important;
+}
+
+html[data-theme="dark"] .peserta-selesai-container [style*="#F0FDF4"] [style*="#166534"],
+html[data-theme="dark"] .peserta-selesai-container [style*="#F0FDF4"] [style*="#15803D"] {
+    color: #93C5FD !important;
+}
+
+html[data-theme="dark"] .peserta-selesai-container [style*="#FFFBEB"] {
+    background: rgba(255, 195, 0, 0.1) !important;
+    border-color: rgba(255, 195, 0, 0.3) !important;
+}
+
+html[data-theme="dark"] .peserta-selesai-container [style*="#FFFBEB"] [style*="#92400E"],
+html[data-theme="dark"] .peserta-selesai-container [style*="#FFFBEB"] [style*="#B45309"] {
+    color: #FCD34D !important;
+}
+
+html[data-theme="dark"] .peserta-selesai-container [style*="#F8FAFC"] {
+    background: var(--dm-canvas, #061630) !important;
+    border-color: var(--neutral-300, rgba(255, 255, 255, 0.12)) !important;
+}
+
 

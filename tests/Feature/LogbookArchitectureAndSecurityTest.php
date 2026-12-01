@@ -572,4 +572,64 @@ class LogbookArchitectureAndSecurityTest extends TestCase
             'minggu_ke' => $mingguDepan,
         ]);
     }
+
+    public function test_pembimbing_dapat_melihat_berkas_pdf_logbook_peserta_bimbingannya(): void
+    {
+        $path = 'logbook/test/laporan-peserta-a.pdf';
+        Storage::disk('private')->put($path, '%PDF-1.4 dummy pdf content');
+
+        $logbookA = Logbook::create([
+            'penempatan_id' => $this->penempatanA->id,
+            'minggu_ke' => 1,
+            'tanggal' => Carbon::today()->toDateString(),
+            'kegiatan' => 'Menyusun dokumentasi progres mingguan dengan lampiran PDF.',
+            'status' => StatusLogbookEnum::Terkirim,
+            'file_laporan' => $path,
+        ]);
+
+        // Pembimbing A (pembimbing peserta A) dapat mengakses berkas PDF -> 200 OK
+        $response = $this->actingAs($this->pembimbingA)->get(route('pembimbing.logbook.lampiran', $logbookA));
+        $response->assertOk();
+    }
+
+    public function test_pembimbing_lain_dan_peserta_ditolak_mengakses_lampiran_via_route_pembimbing(): void
+    {
+        $path = 'logbook/test/laporan-rahasia-a.pdf';
+        Storage::disk('private')->put($path, '%PDF-1.4 secret pdf');
+
+        $logbookA = Logbook::create([
+            'penempatan_id' => $this->penempatanA->id,
+            'minggu_ke' => 1,
+            'tanggal' => Carbon::today()->toDateString(),
+            'kegiatan' => 'Laporan mingguan dengan berkas PDF privat.',
+            'status' => StatusLogbookEnum::Terkirim,
+            'file_laporan' => $path,
+        ]);
+
+        // Pembimbing B (bukan pembimbing peserta A) -> 403 Forbidden (IDOR protection)
+        $this->actingAs($this->pembimbingB)->get(route('pembimbing.logbook.lampiran', $logbookA))->assertForbidden();
+
+        // Peserta tidak boleh mengakses route pembimbing -> 403 Forbidden
+        $this->actingAs($this->pesertaA)->get(route('pembimbing.logbook.lampiran', $logbookA))->assertForbidden();
+    }
+
+    public function test_halaman_logbook_pembimbing_menautkan_pdf_ke_route_pembimbing(): void
+    {
+        $logbookA = Logbook::create([
+            'penempatan_id' => $this->penempatanA->id,
+            'minggu_ke' => 1,
+            'tanggal' => Carbon::today()->toDateString(),
+            'kegiatan' => 'Logbook dengan lampiran PDF untuk verifikasi tautan halaman.',
+            'status' => StatusLogbookEnum::Terkirim,
+            'file_laporan' => 'logbook/test/tautan-a.pdf',
+        ]);
+
+        $response = $this->actingAs($this->pembimbingA)->get(route('pembimbing.logbook.index', [
+            'masuk' => $this->penempatanA->id,
+        ]));
+
+        $response->assertOk();
+        $response->assertSee(route('pembimbing.logbook.lampiran', $logbookA), false);
+        $response->assertDontSee(route('peserta.logbook.lampiran', $logbookA), false);
+    }
 }

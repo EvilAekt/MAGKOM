@@ -3,6 +3,8 @@
  * Modularized for Vite & Strict CSP (script-src 'self')
  */
 
+import { togglePortalThemeQuick } from './dashboard.js';
+
 export function toggleSidebarPeserta(forceState) {
     if (typeof window !== 'undefined' && !/^\/peserta($|\/)/i.test(window.location.pathname)) {
         return;
@@ -119,6 +121,13 @@ if (typeof window !== 'undefined') {
             const profileMenuBtn = e.target.closest('[data-action="toggle-profile-menu"]');
             if (profileMenuBtn) {
                 toggleProfileMenu(e);
+                return;
+            }
+
+            const themeToggleBtn = e.target.closest('[data-action="toggle-theme-quick"]');
+            if (themeToggleBtn) {
+                e.preventDefault();
+                togglePortalThemeQuick();
                 return;
             }
 

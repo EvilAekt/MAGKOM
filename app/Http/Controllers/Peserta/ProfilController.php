@@ -39,7 +39,9 @@ class ProfilController extends Controller
             validatedData: $request->validated(),
             fotoFile: $request->file('foto'),
             hapusFoto: $request->boolean('hapus_foto'),
-            persetujuanWali: $request->boolean('persetujuan_wali')
+            persetujuanWali: $request->boolean('persetujuan_wali'),
+            fotoTimFile: $request->file('foto_tim'),
+            hapusFotoTim: $request->boolean('hapus_foto_tim')
         );
 
         return redirect()->route('peserta.profil.show')
