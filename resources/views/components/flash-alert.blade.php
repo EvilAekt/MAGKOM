@@ -12,7 +12,6 @@
     $isLogbook = request()->routeIs('*logbook*');
     $isPenempatan = request()->routeIs('*penempatan*');
     $isBackup = request()->routeIs('*backup*');
-    $isHealth = request()->routeIs('*health*');
 
     $defaultSuccessTitle = 'Perubahan Berhasil Disimpan';
     if ($isSettingOrProfile) {
@@ -25,8 +24,6 @@
         $defaultSuccessTitle = 'Data Penempatan Berhasil Diperbarui';
     } elseif ($isBackup) {
         $defaultSuccessTitle = 'Operasi Cadangan Berhasil';
-    } elseif ($isHealth) {
-        $defaultSuccessTitle = 'Uji Sistem Berhasil';
     }
 
     $toastSuccessTitle = session('success_title') ?? $defaultSuccessTitle;
