@@ -36,7 +36,6 @@ class ToggleKuotaAction
                 $hasActivePendaftaran = Pendaftaran::where('kuota_id', $locked->id)
                     ->whereIn('status', [
                         StatusPendaftaranEnum::Diajukan,
-                        StatusPendaftaranEnum::WaitingList,
                         StatusPendaftaranEnum::PerluPerbaikan,
                         StatusPendaftaranEnum::BerkasBelumLengkap,
                         StatusPendaftaranEnum::Diterima,

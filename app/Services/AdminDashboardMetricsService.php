@@ -46,7 +46,6 @@ class AdminDashboardMetricsService
         // 1. Metrik Operasional Pendaftaran & Penempatan
         $pengajuanMenunggu = Pendaftaran::where('status', StatusPendaftaranEnum::Diajukan)->count();
         $perluPerbaikan = Pendaftaran::where('status', StatusPendaftaranEnum::PerluPerbaikan)->count();
-        $waitingListCount = Pendaftaran::where('status', StatusPendaftaranEnum::WaitingList)->count();
         $pendaftaranDiterimaCount = Pendaftaran::where('status', StatusPendaftaranEnum::Diterima)->count();
         $pendaftaranDitolakCount = Pendaftaran::where('status', StatusPendaftaranEnum::Ditolak)->count();
         $pesertaAktifCount = Penempatan::where('status', StatusPenempatanEnum::Aktif)->count();
@@ -115,7 +114,6 @@ class AdminDashboardMetricsService
         return [
             'pengajuanMenunggu' => $pengajuanMenunggu,
             'perluPerbaikan' => $perluPerbaikan,
-            'waitingListCount' => $waitingListCount,
             'pendaftaranDiterimaCount' => $pendaftaranDiterimaCount,
             'pendaftaranDitolakCount' => $pendaftaranDitolakCount,
             'pesertaAktifCount' => $pesertaAktifCount,

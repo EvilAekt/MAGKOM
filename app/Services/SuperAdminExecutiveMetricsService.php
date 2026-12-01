@@ -114,7 +114,6 @@ class SuperAdminExecutiveMetricsService
 
         // Antrean Pendaftaran
         $totalAntreanDiajukan = $menungguVerifikasi;
-        $totalWaitingList = Pendaftaran::where('status', StatusPendaftaranEnum::WaitingList)->count();
 
         // Antrean 5 Pendaftaran Tertunda FIFO untuk Tab Seleksi
         $pendaftaranMenunggu = Pendaftaran::with(['user.profil', 'bulanMagang', 'kuota.jurusan'])
@@ -255,7 +254,6 @@ class SuperAdminExecutiveMetricsService
             'totalPesertaJalurUmum' => $totalPesertaJalurUmum,
             'totalPesertaJalurKhusus' => $totalPesertaJalurKhusus,
             'totalAntreanDiajukan' => $totalAntreanDiajukan,
-            'totalWaitingList' => $totalWaitingList,
             'pendaftaranMenunggu' => $pendaftaranMenunggu,
             'pendaftarTertua' => $pendaftarTertua,
             'daftarBulan' => $daftarBulan,

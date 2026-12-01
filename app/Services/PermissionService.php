@@ -40,7 +40,7 @@ class PermissionService
                 'nama_modul' => 'Verifikasi Berkas & Seleksi Administratif',
                 'slug' => 'seleksi.verifikasi-berkas',
                 'kategori' => 'Seleksi',
-                'deskripsi' => 'Pemeriksaan validitas berkas, keputusan penerimaan/penolakan, penerbitan surat konfirmasi, dan antrean waiting list.',
+                'deskripsi' => 'Pemeriksaan validitas berkas, keputusan penerimaan/penolakan, serta penerbitan surat konfirmasi.',
                 'roles' => ['superadmin', 'admin'],
                 'urutan' => 3,
             ],

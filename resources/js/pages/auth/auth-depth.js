@@ -712,9 +712,9 @@ export function initCascadingEducationFields() {
       }
       if (lqcTitle) {
         if (sisa > 0 && sisa < memberCount) {
-          lqcTitle.textContent = `Sisa ${sisa} Kursi — Kelompok Masuk Waiting List`;
+          lqcTitle.textContent = `Sisa ${sisa} Kursi — Kuota Tidak Mencukupi`;
         } else {
-          lqcTitle.textContent = 'Kuota Penuh (Otomatis Masuk Waiting List)';
+          lqcTitle.textContent = 'Kuota Penuh';
         }
       }
     }

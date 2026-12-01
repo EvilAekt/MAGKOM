@@ -79,7 +79,6 @@ class BulanController extends Controller
             $hasActivePendaftaran = Pendaftaran::where('bulan_magang_id', $bulan->id)
                 ->whereIn('status', [
                     StatusPendaftaranEnum::Diajukan,
-                    StatusPendaftaranEnum::WaitingList,
                     StatusPendaftaranEnum::PerluPerbaikan,
                     StatusPendaftaranEnum::BerkasBelumLengkap,
                     StatusPendaftaranEnum::Diterima,

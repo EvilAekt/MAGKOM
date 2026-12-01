@@ -10,7 +10,7 @@
         'diterima', 'aktif', 'selesai', 'disetujui', 'lulus', 'sudah_dinilai', 'success' => 
             'bg-emerald-50 text-emerald-700 border-emerald-200 ring-emerald-500/10',
         
-        'menunggu', 'diajukan', 'waiting_list', 'terkirim', 'perlu_perbaikan', 'berkas_belum_lengkap', 'revisi', 'dalam_proses', 'draft', 'warning' => 
+        'menunggu', 'diajukan', 'terkirim', 'perlu_perbaikan', 'berkas_belum_lengkap', 'revisi', 'dalam_proses', 'draft', 'warning' => 
             'bg-amber-50 text-amber-700 border-amber-200 ring-amber-500/10',
             
         'ditolak', 'dibatalkan', 'terlambat', 'mengundurkan_diri', 'gagal', 'nonaktif', 'danger' => 
@@ -25,7 +25,7 @@
 
     $dotColor = match ($statusLower) {
         'diterima', 'aktif', 'selesai', 'disetujui', 'lulus', 'sudah_dinilai', 'success' => 'bg-emerald-500',
-        'menunggu', 'diajukan', 'waiting_list', 'terkirim', 'perlu_perbaikan', 'berkas_belum_lengkap', 'revisi', 'dalam_proses', 'draft', 'warning' => 'bg-amber-500',
+        'menunggu', 'diajukan', 'terkirim', 'perlu_perbaikan', 'berkas_belum_lengkap', 'revisi', 'dalam_proses', 'draft', 'warning' => 'bg-amber-500',
         'ditolak', 'dibatalkan', 'terlambat', 'mengundurkan_diri', 'gagal', 'nonaktif', 'danger' => 'bg-rose-500',
         'bimbingan', 'info', 'diproses', 'penempatan' => 'bg-blue-500',
         default => 'bg-slate-400',

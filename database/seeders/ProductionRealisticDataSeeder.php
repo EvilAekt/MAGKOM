@@ -716,7 +716,7 @@ class ProductionRealisticDataSeeder extends Seeder
         // =========================================================================
         // 8. COHORT C: CALON PESERTA / ANTREAN PENDAFTARAN (DESEMBER 2026 & JANUARI 2027)
         // 16 Pendaftar dengan Ragam Status Nyata (Diajukan, SLA Kritis, Perlu Perbaikan,
-        // Waiting List, Diterima, Ditolak)
+        // Diterima, Ditolak)
         // =========================================================================
         $kuotaDesTI = Kuota::where('bulan_magang_id', $bulanDesember->id)->where('jurusan_id', $jTI->id)->first();
         $kuotaDesSI = Kuota::where('bulan_magang_id', $bulanDesember->id)->where('jurusan_id', $jSI->id)->first() ?? $kuotaDesTI;
@@ -741,10 +741,10 @@ class ProductionRealisticDataSeeder extends Seeder
             ['Hesti Purwanti', 'hesti.purwanti@gmail.com', 'UPN Veteran Yogyakarta', $jSI, JenjangEnum::S1, '123230055', StatusPendaftaranEnum::PerluPerbaikan, $now->copy()->subDays(4), $now->copy()->subDays(2), 'Scan transkrip nilai akademik terpotong pada bagian IPK kumulatif. Harap unggah scan dokumen utuh beresolusi tinggi.', $kuotaDesSI],
             ['Irfan Hakim', 'irfan.hakim@gmail.com', 'UIN Sunan Kalijaga', $jIK, JenjangEnum::S1, '23102040019', StatusPendaftaranEnum::PerluPerbaikan, $now->copy()->subDays(3), $now->copy()->subDay(), 'Proposal magang belum menyertakan rencana topik atau pembagian tugas yang diharapkan. Mohon lengkapi sesuai template dinas.', $kuotaDesIK],
 
-            // 10-12. Waiting List (Antrean Cadangan karena Kuota Jurusan Terisi Penuh)
-            ['Jasmine Azzahra', 'jasmine.azzahra@gmail.com', 'Universitas Gadjah Mada', $jTI, JenjangEnum::S1, '23/502345/TK/56001', StatusPendaftaranEnum::WaitingList, $now->copy()->subDays(8), $now->copy()->subDays(5), 'Kuota umum jurusan Teknik Informatika telah terpenuhi. Anda ditempatkan pada antrean cadangan (Waiting List) prioritas #1.', $kuotaDesTI],
-            ['Kurnia Sandi', 'kurnia.sandi@gmail.com', 'Universitas Negeri Yogyakarta', $jTI, JenjangEnum::S1, '23537144050', StatusPendaftaranEnum::WaitingList, $now->copy()->subDays(7), $now->copy()->subDays(4), 'Antrean cadangan (Waiting List) prioritas #2.', $kuotaDesTI],
-            ['Lutfi Ardiansyah', 'lutfi.ardiansyah@gmail.com', 'SMK Negeri 2 Depok Sleman', $jTKJ, JenjangEnum::Smk, '0075432199', StatusPendaftaranEnum::WaitingList, $now->copy()->subDays(9), $now->copy()->subDays(6), 'Antrean cadangan (Waiting List) jurusan TKJ prioritas #1.', $kuotaDesTKJ],
+            // 10-12. Diajukan / Ditolak (Tambahan Sampel Antrean & Kuota Penuh)
+            ['Jasmine Azzahra', 'jasmine.azzahra@gmail.com', 'Universitas Gadjah Mada', $jTI, JenjangEnum::S1, '23/502345/TK/56001', StatusPendaftaranEnum::Diajukan, $now->copy()->subDays(2), null, null, $kuotaDesTI],
+            ['Kurnia Sandi', 'kurnia.sandi@gmail.com', 'Universitas Negeri Yogyakarta', $jTI, JenjangEnum::S1, '23537144050', StatusPendaftaranEnum::Diajukan, $now->copy()->subDays(1), null, null, $kuotaDesTI],
+            ['Lutfi Ardiansyah', 'lutfi.ardiansyah@gmail.com', 'SMK Negeri 2 Depok Sleman', $jTKJ, JenjangEnum::Smk, '0075432199', StatusPendaftaranEnum::Ditolak, $now->copy()->subDays(9), $now->copy()->subDays(6), 'Kuota pendaftaran jurusan TKJ pada periode ini telah terpenuhi.', $kuotaDesTKJ],
 
             // 13-14. Diterima (Lolos Seleksi Berkas, Menunggu Alokasi Penempatan Bidang oleh Admin)
             ['Mira Kartika', 'mira.kartika@gmail.com', 'UPN Veteran Yogyakarta', $jSI, JenjangEnum::S1, '123230088', StatusPendaftaranEnum::Diterima, $now->copy()->subDays(10), $now->copy()->subDays(2), 'Selamat! Berkas terverifikasi memenuhi kriteria. Menunggu penetapan bidang dan pembimbing lapangan.', $kuotaDesSI],

@@ -365,7 +365,6 @@
                                     $statusDotType = match($val) {
                                         'diterima' => 'success',
                                         'diajukan' => 'warning',
-                                        'waiting_list' => 'info',
                                         'ditolak' => 'danger',
                                         'perlu_perbaikan' => 'warning',
                                         default => 'neutral',

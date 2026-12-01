@@ -117,7 +117,6 @@ class QuotaAllocationService
                 StatusPendaftaranEnum::BerkasBelumLengkap->value,
                 StatusPendaftaranEnum::Diajukan->value,
                 StatusPendaftaranEnum::PerluPerbaikan->value,
-                StatusPendaftaranEnum::WaitingList->value,
                 StatusPendaftaranEnum::Diterima->value,
             ]);
 

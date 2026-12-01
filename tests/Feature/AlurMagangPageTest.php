@@ -89,9 +89,10 @@ class AlurMagangPageTest extends TestCase
         $response->assertSee('id="node-4"', false);
         $response->assertSee('decision-rhombus-gateway');
         $response->assertSee('Gerbang Keputusan Evaluasi Dokumen Admin');
-        $response->assertSee('id="node-waiting"', false);
+        $response->assertSee('id="node-ditolak"', false);
         $response->assertSee('id="node-diterima"', false);
         $response->assertSee('id="node-perbaikan"', false);
+        $response->assertDontSee('Waiting List');
         $response->assertSee('Loopback ke Tahap 03');
         $response->assertSee('id="node-5"', false);
         $response->assertSee('id="node-6"', false);
@@ -111,7 +112,7 @@ class AlurMagangPageTest extends TestCase
         // Aturan bisnis PRD (BR-01, BR-09, BR-10, AC-12)
         $response->assertSee('Pertanyaan Seputar Alur &amp; Aturan Magang', false);
         $response->assertSee('Aturan Anti-Monopoli BR-01');
-        $response->assertSee('First-Come First-Served (FIFO)');
+        $response->assertSee('First-Come First-Served');
         $response->assertSee('BR-09');
         $response->assertSee('Masa Tenggang Baca-Saja selama 30 Hari Kalender (BR-10)');
         $response->assertSee('Selesai Magang');

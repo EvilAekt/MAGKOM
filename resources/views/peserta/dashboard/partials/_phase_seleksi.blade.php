@@ -11,7 +11,6 @@
         $statusClass = match($status) {
             \App\Enums\StatusPendaftaranEnum::Diterima => 'saas-status-success',
             \App\Enums\StatusPendaftaranEnum::Diajukan => 'saas-status-info',
-            \App\Enums\StatusPendaftaranEnum::WaitingList => 'saas-status-warning',
             \App\Enums\StatusPendaftaranEnum::PerluPerbaikan, \App\Enums\StatusPendaftaranEnum::BerkasBelumLengkap => 'saas-status-amber',
             \App\Enums\StatusPendaftaranEnum::Ditolak, \App\Enums\StatusPendaftaranEnum::Dibatalkan => 'saas-status-danger',
             default => 'saas-status-default',

@@ -259,7 +259,7 @@ class AdminSuperAdminPhaseFourTest extends TestCase
             'bulan_magang_id' => $this->bulan->id,
             'kuota_id' => $this->kuota->id,
             'durasi_bulan' => 3,
-            'status' => StatusPendaftaranEnum::WaitingList,
+            'status' => StatusPendaftaranEnum::Diajukan,
             'diajukan_at' => now(),
         ]);
 
@@ -283,7 +283,7 @@ class AdminSuperAdminPhaseFourTest extends TestCase
             ->first();
 
         $this->assertNotNull($audit);
-        $this->assertEquals(['status' => 'waiting_list'], $audit->nilai_lama);
+        $this->assertEquals(['status' => 'diajukan'], $audit->nilai_lama);
         $this->assertEquals(['status' => 'diterima'], $audit->nilai_baru);
     }
 

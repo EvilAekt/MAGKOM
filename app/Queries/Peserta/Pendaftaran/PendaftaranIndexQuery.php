@@ -64,7 +64,6 @@ class PendaftaranIndexQuery
                 StatusPendaftaranEnum::BerkasBelumLengkap->value,
                 StatusPendaftaranEnum::Diajukan->value,
                 StatusPendaftaranEnum::PerluPerbaikan->value,
-                StatusPendaftaranEnum::WaitingList->value,
                 StatusPendaftaranEnum::Diterima->value,
             ], true);
         });

@@ -30,7 +30,6 @@
     /** @var int|null $totalAdmin */
     /** @var int|null $stafPendingGantiPassword */
     /** @var int|null $totalAntreanDiajukan */
-    /** @var int|null $totalWaitingList */
     /** @var int|null $totalPesertaAktif */
     /** @var \App\Models\BulanMagang|null $bulanAktif */
     /** @var iterable<\App\Models\BulanMagang>|null $daftarBulan */
@@ -262,7 +261,6 @@
         <a href="#" class="sa-link">Lihat Antrean Pendaftaran &rarr;</a>
         <a href="#" class="sa-link">Atur Slot Khusus Kemitraan &rarr;</a>
         <span>Utilisasi Kuota per Jurusan</span>
-        <span>Antrean Waiting List (BR-05)</span>
         <span>Slot Khusus Kemitraan Sleman</span>
     </div>
     <div id="tab-bimbingan" role="tabpanel" aria-labelledby="btn-tab-bimbingan" hidden>
@@ -430,7 +428,7 @@
                     <div class="sa-kpi-val-row">
                         <span class="sa-kpi-val" id="sa-kran-status-text">{{ $statusPublik ? (is_object($statusPublik) ? $statusPublik->label() : ucfirst((string)$statusPublik)) : 'Tutup' }}</span>
                     </div>
-                    <div class="sa-kpi-sub sa-kpi-sub--faded">Bulan {{ $bulanAktif ? $bulanAktif->nama_bulan : 'Nov 2026' }} · {{ $totalWaitingList ?? 0 }} antre</div>
+                    <div class="sa-kpi-sub sa-kpi-sub--faded">Bulan {{ $bulanAktif ? $bulanAktif->nama_bulan : 'Nov 2026' }} · {{ $totalAntreanDiajukan ?? 0 }} antre</div>
                     @php
                         $isKranTersedia = ($statusPublik instanceof \App\Enums\StatusKetersediaanEnum)
                             ? $statusPublik === \App\Enums\StatusKetersediaanEnum::Tersedia

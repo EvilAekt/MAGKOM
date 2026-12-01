@@ -205,10 +205,10 @@ class DummyDuaPuluhPesertaSeeder extends Seeder
         );
 
         // =========================================================================
-        // KELOMPOK 2: ANTREAN WAITING LIST & PENOLAKAN (KASUS 5 - 9)
+        // KELOMPOK 2: PENGAJUAN & PENOLAKAN VERIFIKASI (KASUS 5 - 9)
         // =========================================================================
 
-        // Kasus 5: Waiting List Prioritas #1 (Siap Dipromosikan)
+        // Kasus 5: Diajukan (Dalam Proses Verifikasi #1)
         $p5 = $createPeserta('Eko Prasetyo', 'eko.prasetyo@gmail.com', 'Universitas Amikom Yogyakarta', $jurusanTI, '22.11.4580');
         $reg5 = Pendaftaran::updateOrCreate(
             ['user_id' => $p5->id],
@@ -216,16 +216,16 @@ class DummyDuaPuluhPesertaSeeder extends Seeder
                 'bulan_magang_id' => $bulanSekarang->id,
                 'kuota_id' => $kuota->id,
                 'durasi_bulan' => 3,
-                'status' => StatusPendaftaranEnum::WaitingList,
-                'catatan' => 'Kuota jurusan penuh saat verifikasi, dialihkan ke antrean cadangan (Waiting List) prioritas 1.',
+                'status' => StatusPendaftaranEnum::Diajukan,
+                'catatan' => 'Berkas pengajuan lengkap, menunggu verifikasi admin.',
                 'verifikator_id' => $admin?->id,
                 'diajukan_at' => now()->subDays(10),
-                'diputuskan_at' => now()->subDays(7),
+                'diputuskan_at' => null,
             ]
         );
         $lampirkanDokumen($reg5);
 
-        // Kasus 6: Waiting List Prioritas #2
+        // Kasus 6: Diajukan (Dalam Proses Verifikasi #2)
         $p6 = $createPeserta('Fani Rahmawati', 'fani.rahma@gmail.com', 'Universitas Islam Indonesia', $jurusanTI, '22523098');
         $reg6 = Pendaftaran::updateOrCreate(
             ['user_id' => $p6->id],
@@ -233,16 +233,16 @@ class DummyDuaPuluhPesertaSeeder extends Seeder
                 'bulan_magang_id' => $bulanSekarang->id,
                 'kuota_id' => $kuota->id,
                 'durasi_bulan' => 3,
-                'status' => StatusPendaftaranEnum::WaitingList,
-                'catatan' => 'Antrean waiting list prioritas 2.',
+                'status' => StatusPendaftaranEnum::Diajukan,
+                'catatan' => 'Berkas pengajuan menunggu antrean pemeriksaan admin.',
                 'verifikator_id' => $admin?->id,
                 'diajukan_at' => now()->subDays(8),
-                'diputuskan_at' => now()->subDays(5),
+                'diputuskan_at' => null,
             ]
         );
         $lampirkanDokumen($reg6);
 
-        // Kasus 7: Waiting List Tertutup Otomatis (Awal Bulan Magang Dimulai AC-04-7)
+        // Kasus 7: Pendaftaran Ditolak (Kuota Periode Penuh)
         $p7 = $createPeserta('Gilang Ramadhan', 'gilang.ramadhan@gmail.com', 'Universitas Sanata Dharma', $jurusanTI, '225314050');
         Pendaftaran::updateOrCreate(
             ['user_id' => $p7->id],
@@ -251,7 +251,7 @@ class DummyDuaPuluhPesertaSeeder extends Seeder
                 'kuota_id' => $kuotaLalu->id,
                 'durasi_bulan' => 3,
                 'status' => StatusPendaftaranEnum::Ditolak,
-                'catatan' => 'Periode pelaksanaan magang telah dimulai. Antrean waiting list ditutup secara otomatis (AC-04-7).',
+                'catatan' => 'Kuota pendaftaran jurusan pada periode ini telah terpenuhi.',
                 'verifikator_id' => $admin?->id,
                 'diajukan_at' => now()->subMonths(3)->subDays(10),
                 'diputuskan_at' => now()->subMonths(3),
