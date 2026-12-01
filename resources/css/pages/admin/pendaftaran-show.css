@@ -117,16 +117,6 @@
     background: #F97316;
 }
 
-.adm-badge-waiting_list {
-    background: #EFF6FF;
-    color: #1E40AF;
-    border: 1px solid #BFDBFE;
-}
-
-.adm-badge-waiting_list .adm-status-dot {
-    background: #3B82F6;
-}
-
 .adm-badge-ditolak {
     background: #FEF2F2;
     color: #991B1B;

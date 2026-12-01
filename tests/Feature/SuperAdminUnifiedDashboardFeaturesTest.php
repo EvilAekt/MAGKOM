@@ -269,7 +269,6 @@ class SuperAdminUnifiedDashboardFeaturesTest extends TestCase
         $response->assertSee('Teknik Informatika');
         $response->assertSee('Tinjau & Putuskan', false);
         $response->assertSee('Utilisasi Kuota per Jurusan');
-        $response->assertSee('Antrean Waiting List (BR-05)');
         $response->assertSee('Slot Khusus Kemitraan Sleman');
     }
 

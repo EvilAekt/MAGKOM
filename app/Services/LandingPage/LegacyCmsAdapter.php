@@ -114,7 +114,6 @@ class LegacyCmsAdapter
             'legend_hampir' => $getter('landing_kuota_legend_hampir', 'Tinggal sedikit'),
             'legend_penuh' => $getter('landing_kuota_legend_penuh', 'Penuh'),
             'btn_tersedia' => $getter('landing_kuota_btn_tersedia', 'Daftar Sekarang ➔'),
-            'btn_waiting' => $getter('landing_kuota_btn_waiting', 'Daftar Waiting List ➔'),
             'btn_tutup' => $getter('landing_kuota_btn_tutup', 'Pendaftaran Ditutup'),
         ]);
 

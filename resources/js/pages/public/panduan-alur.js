@@ -82,26 +82,26 @@
                 'Melakukan konfirmasi kehadiran melalui portal peserta',
                 'Mempersiapkan seragam almamater dan perlengkapan dinas'
             ],
-            callout: '<strong>Kewajiban Konfirmasi (BR-05):</strong> Peserta yang tidak melakukan konfirmasi kehadiran berisiko digantikan oleh antrean Waiting List.',
+            callout: '<strong>Kewajiban Konfirmasi:</strong> Peserta yang dinyatakan lolos seleksi wajib segera melakukan konfirmasi kehadiran sesuai jadwal yang tertera pada SK Diterima.',
             ctaText: 'Masuk ke Dashboard Peserta',
             ctaUrl: '/login'
         },
-        'waiting': {
+        'ditolak': {
             phase: 'Fase 2: Seleksi & Penempatan',
-            phaseColor: '#1E40AF',
-            phaseBg: '#EFF6FF',
-            title: 'Hasil Seleksi: WAITING LIST (Daftar Tunggu)',
-            desc: 'Kuota formasi telah terisi penuh oleh pemohon yang mendaftar lebih awal. Anda masuk ke dalam antrean prioritas berbasis First-Come First-Served (FIFO).',
-            actor: 'Sistem Antrean Otomatis',
-            sla: 'Otomatis Promosi',
+            phaseColor: '#991B1B',
+            phaseBg: '#FEF2F2',
+            title: 'Hasil Seleksi: DITOLAK / KUOTA PENUH',
+            desc: 'Permohonan belum dapat disetujui karena kuota formasi periode berjalan telah terpenuhi atau persyaratan administrasi tidak memenuhi ketentuan.',
+            actor: 'Admin Verifikator',
+            sla: 'Keputusan Final',
             checklist: [
-                'Memantau pergerakan antrean berkala pada dashboard',
-                'Otomatis naik menjadi Diterima jika kuota dibuka kembali',
-                'Dapat memilih periode berikutnya jika kuota periode ini tertutup'
+                'Membaca catatan keputusan resmi pada halaman detail pendaftaran',
+                'Memeriksa pembukaan kuota pada periode bulan berikutnya',
+                'Mengajukan pendaftaran ulang pada periode baru yang masih tersedia'
             ],
-            callout: '<strong>Keadilan Alokasi (BR-03):</strong> Antrean bersifat otomatis tanpa intervensi manual guna menjaga transparansi penuh.',
-            ctaText: 'Cek Posisi Antrean Saya',
-            ctaUrl: '/login'
+            callout: '<strong>Transparansi Seleksi:</strong> Setiap penolakan disertai alasan tertulis dan peserta dapat mendaftar kembali pada periode bulan lain yang terbuka.',
+            ctaText: 'Cek Kuota Periode Lain',
+            ctaUrl: '/#kuota'
         },
         'perbaikan': {
             phase: 'Fase 2: Seleksi & Penempatan',
@@ -186,7 +186,7 @@
         3: { stepNum: 3, label: 'Langkah 3 dari 7: Unggah Berkas' },
         4: { stepNum: 4, label: 'Langkah 4 dari 7: Verifikasi Admin' },
         'diterima': { stepNum: 4, label: 'Keputusan: Diterima Resmi' },
-        'waiting': { stepNum: 4, label: 'Keputusan: Waiting List' },
+        'ditolak': { stepNum: 4, label: 'Keputusan: Ditolak / Kuota Penuh' },
         'perbaikan': { stepNum: 4, label: 'Keputusan: Perlu Perbaikan (Loopback)' },
         5: { stepNum: 5, label: 'Langkah 5 dari 7: Orientasi & Mentor' },
         6: { stepNum: 6, label: 'Langkah 6 dari 7: Logbook Harian' },

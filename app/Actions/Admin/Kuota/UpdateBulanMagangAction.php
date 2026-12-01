@@ -41,7 +41,6 @@ class UpdateBulanMagangAction
                     $hasActivePendaftaran = Pendaftaran::where('bulan_magang_id', $locked->id)
                         ->whereIn('status', [
                             StatusPendaftaranEnum::Diajukan,
-                            StatusPendaftaranEnum::WaitingList,
                             StatusPendaftaranEnum::PerluPerbaikan,
                             StatusPendaftaranEnum::BerkasBelumLengkap,
                             StatusPendaftaranEnum::Diterima,

@@ -31,7 +31,6 @@ class DashboardMetricsServicesArchitectureTest extends TestCase
 
         $this->assertArrayHasKey('pengajuanMenunggu', $data);
         $this->assertArrayHasKey('perluPerbaikan', $data);
-        $this->assertArrayHasKey('waitingListCount', $data);
         $this->assertArrayHasKey('pesertaAktifCount', $data);
         $this->assertArrayHasKey('pengajuanSlaKritisCount', $data);
         $this->assertArrayHasKey('daftarBulan', $data);

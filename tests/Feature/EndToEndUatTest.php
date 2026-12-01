@@ -312,9 +312,9 @@ class EndToEndUatTest extends TestCase
     }
 
     /**
-     * UAT-4: Kuota penuh: pendaftar masuk Waiting List.
+     * UAT-4: Kuota penuh: pendaftar ditolak verifikator karena formasi terpenuhi.
      */
-    public function test_uat_4_kuota_penuh_masuk_waiting_list(): void
+    public function test_uat_4_kuota_penuh_ditolak_verifikator(): void
     {
         $bulan = BulanMagang::create([
             'bulan_mulai' => '2027-05-01',
@@ -336,7 +336,7 @@ class EndToEndUatTest extends TestCase
         );
 
         $peserta = new User;
-        $peserta->nama = 'Doni Waiting';
+        $peserta->nama = 'Doni Kuota Penuh';
         $peserta->email = 'doni@sekolah.test';
         $peserta->password = 'secret123';
         $peserta->role = RoleEnum::Peserta;
@@ -375,13 +375,6 @@ class EndToEndUatTest extends TestCase
         // Ajukan berkas: status menjadi diajukan
         $ajukanRes = $this->actingAs($peserta)->post(route('peserta.pendaftaran.ajukan', $pendaftaran->id));
         $ajukanRes->assertRedirect();
-
-        // Admin mencoba opsi waiting_list yang sudah dihapus: ditolak validasi
-        $adminResInvalid = $this->actingAs($this->admin)->post(route('admin.pendaftaran.putuskan', $pendaftaran), [
-            'keputusan' => 'waiting_list',
-            'catatan' => 'Kuota untuk periode ini telah terpenuhi, masuk antrean cadangan.',
-        ]);
-        $adminResInvalid->assertSessionHasErrors(['keputusan']);
 
         // Admin memutuskan tolak karena kuota penuh
         $adminRes = $this->actingAs($this->admin)->post(route('admin.pendaftaran.putuskan', $pendaftaran), [

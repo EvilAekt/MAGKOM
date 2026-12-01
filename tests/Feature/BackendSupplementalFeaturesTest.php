@@ -207,9 +207,9 @@ class BackendSupplementalFeaturesTest extends TestCase
     }
 
     /**
-     * Uji F-04 & F-07: Pindah Pembimbing, Batalkan Penempatan (BR-07), dan Tutup Antrean Waiting List (AC-04-7).
+     * Uji F-04 & F-07: Pindah Pembimbing dan Batalkan Penempatan (BR-07).
      */
-    public function test_placement_operations_and_waiting_list_closure(): void
+    public function test_placement_operations(): void
     {
         $admin = $this->createUser('Admin Verifikator', 'admin.verif@kominfo.test', RoleEnum::Admin);
         $pembimbing1 = $this->createUser('Pembimbing Satu', 'pembimbing1@kominfo.test', RoleEnum::Pembimbing);

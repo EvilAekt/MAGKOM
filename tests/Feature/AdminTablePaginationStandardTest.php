@@ -117,7 +117,7 @@ class AdminTablePaginationStandardTest extends TestCase
             $p->bulan_magang_id = $this->bulan->id;
             $p->kuota_id = $this->kuota->id;
             $p->durasi_bulan = 3;
-            $p->status = ($i <= 3) ? StatusPendaftaranEnum::WaitingList : StatusPendaftaranEnum::Diajukan;
+            $p->status = ($i <= 3) ? StatusPendaftaranEnum::PerluPerbaikan : StatusPendaftaranEnum::Diajukan;
             $p->save();
 
             if ($i <= 2) {

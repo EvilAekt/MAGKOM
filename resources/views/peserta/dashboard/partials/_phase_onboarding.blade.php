@@ -104,10 +104,8 @@
                     $statusVal = $pendaftaran->status?->value ?? (string)$pendaftaran->status;
                     $isDiajukan = in_array($statusVal, [
                         \App\Enums\StatusPendaftaranEnum::Diajukan->value,
-                        \App\Enums\StatusPendaftaranEnum::WaitingList->value,
                         \App\Enums\StatusPendaftaranEnum::Diterima->value,
                         'diajukan',
-                        'waiting_list',
                         'diterima',
                     ], true);
                 @endphp

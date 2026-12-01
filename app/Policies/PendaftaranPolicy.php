@@ -56,7 +56,6 @@ class PendaftaranPolicy
             StatusPendaftaranEnum::BerkasBelumLengkap,
             StatusPendaftaranEnum::Diajukan,
             StatusPendaftaranEnum::PerluPerbaikan,
-            StatusPendaftaranEnum::WaitingList,
         ], true);
     }
 

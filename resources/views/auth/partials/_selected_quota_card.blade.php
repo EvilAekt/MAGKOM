@@ -99,7 +99,7 @@
     @else
       <span class="lpc-badge-waiting">
         <span class="lpc-dot-waiting" aria-hidden="true"></span>
-        <span>Waiting List</span>
+        <span>Kuota Penuh</span>
       </span>
     @endif
   </div>

@@ -72,7 +72,6 @@ class LandingController extends Controller
                 $kuota = $bulan->kuota->firstWhere('jurusan_id', $jurusan->id);
                 $status = $this->bulanStatusService->status($bulan, $kuota, $sekarang);
                 $sisaKuota = $kuota ? max(0, $kuota->jumlah - $kuota->terisi) : 0;
-                $isWaitingList = ($status === StatusKetersediaanEnum::Tersedia && $sisaKuota === 0);
 
                 $totalKuota = $kuota ? (int) $kuota->jumlah : 0;
                 $terisiKuota = $kuota ? (int) $kuota->terisi : 0;
@@ -86,7 +85,6 @@ class LandingController extends Controller
                     'persen_terisi' => $persenTerisi,
                     'status' => $status,
                     'sisa_kuota' => $sisaKuota,
-                    'is_waiting_list' => $isWaitingList,
                     'dapat_mendaftar' => ($status === StatusKetersediaanEnum::Tersedia),
                 ];
             }
