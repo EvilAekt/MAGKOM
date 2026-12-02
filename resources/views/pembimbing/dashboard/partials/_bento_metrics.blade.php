@@ -49,7 +49,7 @@
             @php
                 $filledDotsTugas = $totalTugasKumulatif > 0
                     ? max(1, (int) round(($tugasSelesaiKumulatif / max(1, $totalTugasKumulatif)) * 20))
-                    : 6;
+                    : 0;
             @endphp
             <div class="bento-dot-matrix matrix-kpi-bars matrix-indigo" aria-label="{{ $persenTugasKumulatif }}% {{ __('tugas tuntas') }}">
                 @for($i = 1; $i <= 20; $i++)

@@ -49,7 +49,7 @@ class ReviewTugasProgresAction
         });
 
         // Notifikasi SSE Real-time ke Peserta strictly SETELAH commit (AC-08-4)
-        $pesertaId = $tugas->penempatan?->peserta_id;
+        $pesertaId = $progres->user_id ?? $tugas->penempatan?->peserta_id;
         if ($pesertaId) {
             DB::afterCommit(function () use ($progres, $tugas, $pesertaId) {
                 $isRevisi = $progres->status_review === StatusReviewProgresEnum::PerluRevisi;

@@ -10,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\User;
 use App\Services\AuditService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -18,7 +19,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\View as ViewFactory;
 use Illuminate\View\View;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class AuditLogController extends Controller
 {
@@ -288,12 +289,19 @@ class AuditLogController extends Controller
     /**
      * Ekspor jejak audit sistem ke file CSV tersanitasi formula injection (AC-13-6).
      */
-    public function export(Request $request, AuditService $auditService): StreamedResponse
+    public function export(Request $request, AuditService $auditService): SymfonyResponse
     {
         $activeChannel = $request->input('channel', 'all-actions-stream');
         if ($activeChannel === 'logbook-presensi') {
             $activeChannel = 'logbook';
         }
+
+        $format = strtolower((string) $request->input('format', 'csv'));
+        if (! in_array($format, ['csv', 'ndjson', 'pdf'], true)) {
+            $format = 'csv';
+        }
+        $includeHmac = $request->boolean('include_hmac');
+        $includeDiff = $request->boolean('include_diff');
 
         // Catat jejak audit aktivitas ekspor ke sistem (AC-13-6)
         $auditService->catat(
@@ -303,7 +311,10 @@ class AuditLogController extends Controller
             nilaiLama: null,
             nilaiBaru: null,
             detail: [
-                'aksi' => "Ekspor jejak audit trail kanal [{$activeChannel}] ke CSV",
+                'aksi' => "Ekspor jejak audit trail kanal [{$activeChannel}] ke ".strtoupper($format),
+                'format' => $format,
+                'include_hmac' => $includeHmac,
+                'include_diff' => $includeDiff,
                 'filter' => array_filter($request->only(['q', 'tipe', 'severity', 'channel', 'entitas', 'request_id', 'user_id', 'dari_tanggal', 'sampai_tanggal'])),
             ],
             user: Auth::id(),
@@ -311,9 +322,90 @@ class AuditLogController extends Controller
             severity: 'info'
         );
 
-        $fileName = 'audit-trail-'.$activeChannel.'-'.Carbon::now()->format('Ymd-His').'.csv';
+        $timestamp = Carbon::now()->format('Ymd-His');
 
-        return Response::streamDownload(function () use ($request, $activeChannel) {
+        if ($format === 'ndjson') {
+            $fileName = "audit-trail-{$activeChannel}-{$timestamp}.ndjson";
+
+            return Response::streamDownload(function () use ($request, $activeChannel, $includeHmac, $includeDiff) {
+                $query = $this->buildFilterQuery($request, $activeChannel);
+                $query->chunk(250, function ($logs) use ($includeHmac, $includeDiff) {
+                    foreach ($logs as $log) {
+                        $payload = [
+                            'id' => $log->id,
+                            'waktu' => $log->waktu?->toIso8601String(),
+                            'channel' => $log->channel ?? 'system-security',
+                            'severity' => $log->severity ?? 'info',
+                            'request_id' => $log->request_id,
+                            'pengguna' => $log->user?->nama ?? 'Sistem / Anonim',
+                            'role' => $log->user?->role?->label(),
+                            'tipe' => $log->tipe?->value,
+                            'aksi' => $log->aksi,
+                            'entitas' => $log->entitas,
+                            'entitas_id' => $log->entitas_id,
+                            'ip' => $log->ip,
+                            'metode' => $log->metode,
+                            'rute' => $log->rute,
+                            'status_http' => $log->status_http,
+                            'durasi_ms' => $log->durasi_ms,
+                            'detail' => $log->detail,
+                        ];
+
+                        if ($includeDiff) {
+                            $payload['nilai_lama'] = $log->nilai_lama;
+                            $payload['nilai_baru'] = $log->nilai_baru;
+                        }
+
+                        if ($includeHmac) {
+                            $payload['hmac_sha256'] = hash_hmac(
+                                'sha256',
+                                (string) json_encode([$log->id, $log->waktu?->toIso8601String(), $log->channel, $log->aksi, $log->entitas, $log->entitas_id]),
+                                (string) config('app.key')
+                            );
+                        }
+
+                        echo json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)."\n";
+                    }
+                });
+            }, $fileName, [
+                'Content-Type' => 'application/x-ndjson; charset=UTF-8',
+                'Cache-Control' => 'no-store, no-cache, must-revalidate, post-check=0, pre-check=0',
+                'Pragma' => 'no-cache',
+            ]);
+        }
+
+        if ($format === 'pdf') {
+            $logs = $this->buildFilterQuery($request, $activeChannel)->limit(500)->get();
+            $rowsHtml = '';
+            foreach ($logs as $log) {
+                $waktu = e($log->waktu?->format('Y-m-d H:i:s') ?? '-');
+                $pengguna = e($log->user?->nama ?? 'Sistem / Anonim');
+                $aksi = e($log->aksi ?? '-');
+                $entitas = e(($log->entitas ?? '-').($log->entitas_id ? '#'.$log->entitas_id : ''));
+                $severity = e($log->severity ?? 'info');
+                $rowsHtml .= "<tr><td>{$log->id}</td><td>{$waktu}</td><td>{$severity}</td><td>{$pengguna}</td><td>{$aksi}</td><td>{$entitas}</td></tr>";
+            }
+
+            $html = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>'
+                .'body{font-family:DejaVu Sans,sans-serif;font-size:10px;color:#0f172a;}'
+                .'h2{margin:0 0 8px 0;font-size:14px;}'
+                .'table{width:100%;border-collapse:collapse;margin-top:8px;}'
+                .'th,td{border:1px solid #cbd5e1;padding:4px 6px;text-align:left;vertical-align:top;}'
+                .'th{background:#f1f5f9;font-weight:bold;}'
+                .'</style></head><body>'
+                .'<h2>Laporan Jejak Audit Trail ('.e($activeChannel).')</h2>'
+                .'<div>Dicetak: '.e(Carbon::now()->format('Y-m-d H:i:s')).' WIB (maks. 500 entri terbaru)</div>'
+                .'<table><thead><tr><th>ID</th><th>Waktu</th><th>Severity</th><th>Pengguna</th><th>Aksi</th><th>Entitas</th></tr></thead>'
+                .'<tbody>'.$rowsHtml.'</tbody></table></body></html>';
+
+            $pdf = Pdf::loadHTML($html)->setPaper('a4', 'landscape');
+
+            return $pdf->download("audit-trail-{$activeChannel}-{$timestamp}.pdf");
+        }
+
+        $fileName = "audit-trail-{$activeChannel}-{$timestamp}.csv";
+
+        return Response::streamDownload(function () use ($request, $activeChannel, $includeHmac, $includeDiff) {
             $handle = fopen('php://output', 'wb');
             if (! is_resource($handle)) {
                 return;
@@ -323,7 +415,7 @@ class AuditLogController extends Controller
             fwrite($handle, "\xEF\xBB\xBF");
 
             // Baris Header CSV
-            fputcsv($handle, [
+            $headers = [
                 'ID',
                 'Waktu (WIB)',
                 'Kanal (Channel)',
@@ -341,12 +433,20 @@ class AuditLogController extends Controller
                 'Status HTTP',
                 'Durasi (ms)',
                 'Detail / Ringkasan',
-            ]);
+            ];
+            if ($includeDiff) {
+                $headers[] = 'Nilai Lama';
+                $headers[] = 'Nilai Baru';
+            }
+            if ($includeHmac) {
+                $headers[] = 'HMAC SHA-256';
+            }
+            fputcsv($handle, $headers);
 
             $query = $this->buildFilterQuery($request, $activeChannel);
 
             // Stream dalam chunk kecil untuk menjaga penggunaan memori tetap minimal
-            $query->chunk(250, function ($logs) use ($handle) {
+            $query->chunk(250, function ($logs) use ($handle, $includeHmac, $includeDiff) {
                 foreach ($logs as $log) {
                     $detailSummary = '';
                     if (is_array($log->detail)) {
@@ -355,7 +455,7 @@ class AuditLogController extends Controller
                         $detailSummary = (string) $log->detail;
                     }
 
-                    fputcsv($handle, [
+                    $row = [
                         $this->sanitizeCsvCell($log->id),
                         $this->sanitizeCsvCell($log->waktu?->format('Y-m-d H:i:s') ?? '-'),
                         $this->sanitizeCsvCell($log->channel ?? 'system-security'),
@@ -373,7 +473,21 @@ class AuditLogController extends Controller
                         $this->sanitizeCsvCell($log->status_http ?? '-'),
                         $this->sanitizeCsvCell($log->durasi_ms ?? '-'),
                         $this->sanitizeCsvCell($detailSummary),
-                    ]);
+                    ];
+
+                    if ($includeDiff) {
+                        $row[] = $this->sanitizeCsvCell($log->nilai_lama ? json_encode($log->nilai_lama, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) : '-');
+                        $row[] = $this->sanitizeCsvCell($log->nilai_baru ? json_encode($log->nilai_baru, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) : '-');
+                    }
+                    if ($includeHmac) {
+                        $row[] = hash_hmac(
+                            'sha256',
+                            (string) json_encode([$log->id, $log->waktu?->toIso8601String(), $log->channel, $log->aksi, $log->entitas, $log->entitas_id]),
+                            (string) config('app.key')
+                        );
+                    }
+
+                    fputcsv($handle, $row);
                 }
             });
 

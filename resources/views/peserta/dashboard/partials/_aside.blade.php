@@ -78,7 +78,7 @@
                     $dateStr = sprintf('%04d-%02d-%02d', $now->year, $now->month, $d);
                     $isToday = ($d === $currentDay);
                     // Dot kuning HANYA untuk hari yang bukan hari ini
-                    $hasEvent = !$isToday && (!empty($calendarEventDates[$dateStr]) || in_array($d, [9, 13, 20]));
+                    $hasEvent = !$isToday && !empty($calendarEventDates[$dateStr]);
                 @endphp
                 <div class="saas-cal-cell {{ $isToday ? 'is-today' : '' }}" data-date="{{ $dateStr }}">
                     <span class="saas-cal-day-num">{{ $d }}</span>
@@ -116,27 +116,29 @@
     {{-- ======================================================================
        2. Widget Kartu "Perlu Perhatian" (Merah Solid - Hanya Dilihat / Statis)
        ====================================================================== --}}
-    <div class="saas-aside-card saas-urgent-alert-card saas-static-card">
-        <div class="saas-alert-card-header">
-            <span class="saas-alert-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                    <line x1="12" y1="9" x2="12" y2="13"></line>
-                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                </svg>
-            </span>
-            <span class="saas-alert-heading">{{ __('Perlu Perhatian') }}</span>
-        </div>
-        <div class="saas-alert-card-body">
-            <div class="saas-alert-count">
-                <span class="saas-alert-num">1</span>
-                <span class="saas-alert-label">{{ __('logbook') }}</span>
+    @if($isMingguAktifBelumDiisi ?? false)
+        <div class="saas-aside-card saas-urgent-alert-card saas-static-card">
+            <div class="saas-alert-card-header">
+                <span class="saas-alert-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </span>
+                <span class="saas-alert-heading">{{ __('Perlu Perhatian') }}</span>
             </div>
-            <p class="saas-alert-desc">
-                Logbook Minggu {{ $mingguAktif }} belum dikirim &ndash; batas {{ $batasLogbookMingguAktif }}
-            </p>
+            <div class="saas-alert-card-body">
+                <div class="saas-alert-count">
+                    <span class="saas-alert-num">1</span>
+                    <span class="saas-alert-label">{{ __('logbook') }}</span>
+                </div>
+                <p class="saas-alert-desc">
+                    Logbook Minggu {{ $mingguAktif }} belum dikirim &ndash; batas {{ $batasLogbookMingguAktif }}
+                </p>
+            </div>
         </div>
-    </div>
+    @endif
 
     {{-- ======================================================================
        3. Widget Kartu "Sisa Hari Magang" (Kuning Sleman Gold - Hanya Dilihat / Statis)

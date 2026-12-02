@@ -6,8 +6,11 @@ namespace App\Actions\Admin\Kuota;
 
 use App\Enums\TipeAuditEnum;
 use App\Models\Bidang;
+use App\Models\BulanMagang;
+use App\Models\Jurusan;
 use App\Models\Kuota;
 use App\Services\AuditService;
+use App\Support\Pengaturan;
 use Illuminate\Support\Facades\DB;
 
 class UpdateBidangKuotaAction
@@ -25,6 +28,13 @@ class UpdateBidangKuotaAction
     public function execute(Bidang $bidang, int $bulanMagangId, array $alokasi, string $statusBidang = 'buka'): array
     {
         return DB::transaction(function () use ($bidang, $bulanMagangId, $alokasi, $statusBidang) {
+            if (! BulanMagang::whereKey($bulanMagangId)->exists()) {
+                return [
+                    'success' => false,
+                    'message' => 'Bulan magang tidak ditemukan.',
+                ];
+            }
+
             // Jika admin memilih status tutup bidang, seluruh kuota jurusan dinolkan (kecuali yang sudah terisi peserta)
             if ($statusBidang === 'tutup') {
                 foreach ($bidang->jurusan as $j) {
@@ -60,21 +70,31 @@ class UpdateBidangKuotaAction
                 ];
             }
 
-            // Jika status buka, proses alokasi dan hitung total kapasitas
+            // Jika status buka, validasi seluruh jurusan & batas maksimum bulanan (BR-01, BR-12) sebelum menyimpan
+            $jurusanIds = array_values(array_unique(array_map('intval', array_keys($alokasi))));
+            if (! empty($jurusanIds) && Jurusan::whereIn('id', $jurusanIds)->count() !== count($jurusanIds)) {
+                return [
+                    'success' => false,
+                    'message' => 'Terdapat kejuruan yang tidak valid pada alokasi kuota.',
+                ];
+            }
+
             $totalAlokasi = 0;
+            $pendingRows = [];
             foreach ($alokasi as $jurusanId => $jumlah) {
+                $jurusanIdInt = (int) $jurusanId;
                 $jumlah = max(0, (int) $jumlah);
                 $totalAlokasi += $jumlah;
 
                 $kuota = Kuota::where('bulan_magang_id', $bulanMagangId)
-                    ->where('jurusan_id', (int) $jurusanId)
+                    ->where('jurusan_id', $jurusanIdInt)
                     ->lockForUpdate()
                     ->first();
 
                 if (! $kuota) {
                     $kuota = new Kuota([
                         'bulan_magang_id' => $bulanMagangId,
-                        'jurusan_id' => (int) $jurusanId,
+                        'jurusan_id' => $jurusanIdInt,
                     ]);
                 }
 
@@ -86,8 +106,26 @@ class UpdateBidangKuotaAction
                     ];
                 }
 
-                $kuota->jumlah = $jumlah;
-                $kuota->aktif = ($jumlah > 0);
+                $pendingRows[] = ['kuota' => $kuota, 'jumlah' => $jumlah];
+            }
+
+            // Penegakan BR-01: Total kuota seluruh jurusan dalam satu bulan <= kuota_umum_maks_per_bulan
+            $maksPerBulan = Pengaturan::int('kuota_umum_maks_per_bulan', 12);
+            $kuotaLainSum = (int) Kuota::where('bulan_magang_id', $bulanMagangId)
+                ->when(! empty($jurusanIds), fn ($q) => $q->whereNotIn('jurusan_id', $jurusanIds))
+                ->sum('jumlah');
+
+            if ($kuotaLainSum <= $maksPerBulan && ($kuotaLainSum + $totalAlokasi) > $maksPerBulan) {
+                return [
+                    'success' => false,
+                    'message' => "Total kuota bulan ini ({$kuotaLainSum} + {$totalAlokasi}) melebihi batas maksimum bulanan ({$maksPerBulan} peserta).",
+                ];
+            }
+
+            foreach ($pendingRows as $row) {
+                $kuota = $row['kuota'];
+                $kuota->jumlah = $row['jumlah'];
+                $kuota->aktif = ($row['jumlah'] > 0);
                 $kuota->save();
             }
 

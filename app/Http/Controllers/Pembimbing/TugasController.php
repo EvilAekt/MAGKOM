@@ -10,6 +10,7 @@ use App\Actions\Pembimbing\Tugas\ReviewTugasProgresAction;
 use App\Actions\Pembimbing\Tugas\UpdateTugasAction;
 use App\Enums\StatusPenempatanEnum;
 use App\Enums\StatusTugasEnum;
+use App\Enums\TipeAuditEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ReviewProgresRequest;
 use App\Http\Requests\TugasRequest;
@@ -19,12 +20,17 @@ use App\Models\ProgresLog;
 use App\Models\Tugas;
 use App\Models\TugasTemplate;
 use App\Models\User;
+use App\Rules\SafeExternalUrlRule;
+use App\Services\AuditService;
 use App\Services\Pembimbing\TugasDashboardService;
+use App\Support\SafeHtmlSanitizer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class TugasController extends Controller
@@ -282,6 +288,20 @@ class TugasController extends Controller
     }
 
     /**
+     * Mengunduh berkas lampiran hasil kerja peserta pada log progres tugas secara aman.
+     */
+    public function unduhLampiranProgres(Tugas $tugas, ProgresLog $progresLog): mixed
+    {
+        Gate::authorize('view', $tugas);
+
+        if ((int) $progresLog->tugas_id !== (int) $tugas->id || ! $progresLog->file || ! Storage::disk('private')->exists($progresLog->file)) {
+            abort(404, 'Berkas hasil kerja peserta tidak ditemukan.');
+        }
+
+        return Storage::disk('private')->download($progresLog->file, basename($progresLog->file));
+    }
+
+    /**
      * Menampilkan formulir pengubahan data penugasan (AC-08-7).
      */
     public function edit(Tugas $tugas): View|RedirectResponse
@@ -439,49 +459,68 @@ class TugasController extends Controller
         $user = $request->user();
         $this->authorizeKelompok($user, $kelompok);
 
+        $allowedMemberIds = $this->kelompokMemberIds($kelompok);
+
         $validated = $request->validate([
             'judul' => ['required', 'string', 'max:150'],
-            'deskripsi' => ['nullable', 'string'],
+            'deskripsi' => ['nullable', 'string', 'max:5000'],
             'kategori' => ['required', 'string', 'max:50'],
             'kompleksitas' => ['required', 'in:rendah,sedang,tinggi'],
-            'deadline' => ['required', 'date'],
-            'link_referensi' => ['nullable', 'string'],
+            'deadline' => ['required', 'date', 'after_or_equal:today'],
+            'link_referensi' => ['nullable', 'string', 'max:500', new SafeExternalUrlRule],
             'peserta_ids' => ['required', 'array', 'min:1'],
-            'peserta_ids.*' => ['integer'],
+            'peserta_ids.*' => ['integer', Rule::in($allowedMemberIds)],
         ], [
             'peserta_ids.required' => 'Paling sedikit satu anggota tim wajib ditugaskan ke dalam project bersama ini.',
             'peserta_ids.min' => 'Paling sedikit satu anggota tim wajib ditugaskan ke dalam project bersama ini.',
+            'peserta_ids.*.in' => 'Peserta yang dipilih bukan merupakan anggota tim ini.',
         ]);
 
-        $penempatanPerwakilan = Penempatan::where(function ($q) use ($kelompok) {
-            $q->where('peserta_id', $kelompok->ketua_user_id)
-                ->orWhereIn('peserta_id', $kelompok->anggota()->pluck('user_id'));
-        })->first();
+        $pesertaIds = array_values(array_unique(array_map('intval', $validated['peserta_ids'])));
+        $deskripsiBersih = SafeHtmlSanitizer::sanitize($validated['deskripsi'] ?? null);
 
-        $tugas = Tugas::create([
-            'penempatan_id' => $penempatanPerwakilan?->id,
-            'tipe' => 'kelompok',
-            'kelompok_magang_id' => $kelompok->id,
-            'judul' => $validated['judul'],
-            'deskripsi' => $validated['deskripsi'] ?? null,
-            'kategori' => $validated['kategori'],
-            'kompleksitas' => $validated['kompleksitas'],
-            'deadline' => $validated['deadline'],
-            'link_referensi' => $validated['link_referensi'] ?? null,
-            'status' => StatusTugasEnum::Belum,
-            'status_publikasi' => 'dipublikasikan',
-        ]);
+        $tugas = DB::transaction(function () use ($kelompok, $validated, $pesertaIds, $deskripsiBersih) {
+            $penempatanPerwakilan = Penempatan::whereIn('peserta_id', $this->kelompokMemberIds($kelompok))->first();
 
-        foreach ($validated['peserta_ids'] as $pesertaId) {
-            $penempatanPeserta = Penempatan::where('peserta_id', $pesertaId)
-                ->where('status', StatusPenempatanEnum::Aktif)
-                ->first();
-
-            $tugas->tugasPeserta()->create([
-                'penempatan_id' => $penempatanPeserta?->id,
-                'user_id' => $pesertaId,
+            $created = Tugas::create([
+                'penempatan_id' => $penempatanPerwakilan?->id,
+                'tipe' => 'kelompok',
+                'kelompok_magang_id' => $kelompok->id,
+                'judul' => $validated['judul'],
+                'deskripsi' => $deskripsiBersih,
+                'kategori' => $validated['kategori'],
+                'kompleksitas' => $validated['kompleksitas'],
+                'deadline' => $validated['deadline'],
+                'link_referensi' => $validated['link_referensi'] ?? null,
+                'status' => StatusTugasEnum::Belum,
+                'status_publikasi' => 'dipublikasikan',
             ]);
-        }
+
+            foreach ($pesertaIds as $pesertaId) {
+                $penempatanPeserta = Penempatan::where('peserta_id', $pesertaId)
+                    ->where('status', StatusPenempatanEnum::Aktif)
+                    ->first();
+
+                $created->tugasPeserta()->create([
+                    'penempatan_id' => $penempatanPeserta?->id,
+                    'user_id' => $pesertaId,
+                ]);
+            }
+
+            app(AuditService::class)->catat(
+                tipe: TipeAuditEnum::Aksi,
+                tabel: 'tugas',
+                idData: $created->id,
+                nilaiBaru: [
+                    'kelompok_magang_id' => $kelompok->id,
+                    'judul' => $created->judul,
+                    'peserta_ids' => $pesertaIds,
+                ],
+                detail: ['aksi' => 'Membuat project bersama tim']
+            );
+
+            return $created;
+        });
 
         return redirect()->route('pembimbing.tugas.kelompok.show', [
             'kelompok' => $kelompok->id,
@@ -496,27 +535,53 @@ class TugasController extends Controller
     {
         Gate::authorize('update', $tugas);
 
-        $validated = $request->validate([
-            'peserta_ids' => ['required', 'array', 'min:1'],
-            'peserta_ids.*' => ['integer'],
-        ], [
-            'peserta_ids.required' => 'Paling sedikit satu peserta wajib dilibatkan dalam project bersama.',
-        ]);
-
-        $tugas->tugasPeserta()->delete();
-
-        foreach ($validated['peserta_ids'] as $pesertaId) {
-            $penempatanPeserta = Penempatan::where('peserta_id', $pesertaId)
-                ->where('status', StatusPenempatanEnum::Aktif)
-                ->first();
-
-            $tugas->tugasPeserta()->create([
-                'penempatan_id' => $penempatanPeserta?->id,
-                'user_id' => $pesertaId,
-            ]);
+        if (! $tugas->isKelompok() || ! $tugas->kelompokMagang) {
+            abort(404, 'Project bersama tim tidak ditemukan.');
         }
 
+        $allowedMemberIds = $this->kelompokMemberIds($tugas->kelompokMagang);
+
+        $validated = $request->validate([
+            'peserta_ids' => ['required', 'array', 'min:1'],
+            'peserta_ids.*' => ['integer', Rule::in($allowedMemberIds)],
+        ], [
+            'peserta_ids.required' => 'Paling sedikit satu peserta wajib dilibatkan dalam project bersama.',
+            'peserta_ids.*.in' => 'Peserta yang dipilih bukan merupakan anggota tim ini.',
+        ]);
+
+        $pesertaIds = array_values(array_unique(array_map('intval', $validated['peserta_ids'])));
+
+        DB::transaction(function () use ($tugas, $pesertaIds) {
+            $tugas->tugasPeserta()->delete();
+
+            foreach ($pesertaIds as $pesertaId) {
+                $penempatanPeserta = Penempatan::where('peserta_id', $pesertaId)
+                    ->where('status', StatusPenempatanEnum::Aktif)
+                    ->first();
+
+                $tugas->tugasPeserta()->create([
+                    'penempatan_id' => $penempatanPeserta?->id,
+                    'user_id' => $pesertaId,
+                ]);
+            }
+        });
+
         return back()->with('success', 'Daftar penugasan anggota project bersama berhasil disesuaikan.');
+    }
+
+    /**
+     * Mengembalikan daftar user_id anggota sah (ketua + anggota) dari kelompok magang.
+     *
+     * @return array<int, int>
+     */
+    protected function kelompokMemberIds(KelompokMagang $kelompok): array
+    {
+        $ids = array_merge(
+            [(int) $kelompok->ketua_user_id],
+            $kelompok->anggota()->pluck('user_id')->map(fn ($id) => (int) $id)->all()
+        );
+
+        return array_values(array_unique(array_filter($ids)));
     }
 
     /**

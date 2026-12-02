@@ -4,9 +4,9 @@
    2. Mendekati Selesai (Amber/Olive Card #D97706 - 2/13 + Dot Matrix)
    ========================================================================== --}}
 @php
-    $totAktifDenominator = $totalMenteeAktif > 0 ? $totalMenteeAktif : 13;
-    $perluPerhatianNum = $inactiveLogbookMentees->count() > 0 ? $inactiveLogbookMentees->count() : 11;
-    $mendekatiSelesaiNum = $offboardingMentees->count() > 0 ? $offboardingMentees->count() : 2;
+    $totAktifDenominator = max(0, (int) $totalMenteeAktif);
+    $perluPerhatianNum = $inactiveLogbookMentees->count();
+    $mendekatiSelesaiNum = $offboardingMentees->count();
 @endphp
 
 <div class="bento-side-alerts">

@@ -27,7 +27,7 @@ class SuratSelesaiController extends Controller
      */
     public function index(Request $request): View
     {
-        $this->authorize('manage', Penempatan::class);
+        $this->authorize('viewAny', Penempatan::class);
 
         $activeTab = (string) $request->input('tab', 'semua');
         if (! in_array($activeTab, ['semua', 'individu', 'kelompok'], true)) {

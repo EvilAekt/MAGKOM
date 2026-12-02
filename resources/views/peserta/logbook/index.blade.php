@@ -259,7 +259,7 @@
                                         <span class="status-capsule capsule-default">{{ ucfirst($statusValue) }}</span>
                                     @endif
 
-                                    @if(!($isReadOnly ?? false))
+                                    @if(!($isReadOnly ?? false) && $statusValue !== 'disetujui')
                                         <button type="button" class="btn-logbook-edit"
                                                 data-action="open-edit-modal"
 data-log-id="{{ $log->id }}"
