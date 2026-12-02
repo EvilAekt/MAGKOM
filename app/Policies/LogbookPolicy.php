@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
+use App\Enums\StatusLogbookEnum;
 use App\Enums\StatusPenempatanEnum;
 use App\Models\Logbook;
 use App\Models\Penempatan;
@@ -41,10 +42,14 @@ class LogbookPolicy
     }
 
     /**
-     * Peserta memperbarui logbook miliknya jika penempatan aktif.
+     * Peserta memperbarui logbook miliknya jika penempatan aktif dan logbook belum disetujui.
      */
     public function update(User $user, Logbook $logbook): bool
     {
+        if ($logbook->status === StatusLogbookEnum::Disetujui) {
+            return false;
+        }
+
         $penempatan = $logbook->penempatan;
         if (! $penempatan) {
             return false;

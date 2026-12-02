@@ -151,8 +151,8 @@ class StafController extends Controller
      */
     public function update(User $staf, Request $request): RedirectResponse
     {
-        if ($staf->isSuperAdmin()) {
-            return back()->with('error', 'Akun SuperAdmin tidak dapat diubah melalui menu ini.');
+        if ($staf->isSuperAdmin() || $staf->isPeserta()) {
+            return back()->with('error', 'Hanya akun staf Admin dan Pembimbing yang dapat diubah melalui menu ini.');
         }
 
         $validated = $request->validate([
@@ -177,6 +177,16 @@ class StafController extends Controller
 
         $roleEnum = RoleEnum::from($validated['role']);
         $bidangId = ($roleEnum === RoleEnum::Admin) ? null : (! empty($validated['bidang_id']) ? (int) $validated['bidang_id'] : null);
+
+        if ($staf->role === RoleEnum::Pembimbing && $roleEnum !== RoleEnum::Pembimbing) {
+            $hasActiveMentees = Penempatan::where('pembimbing_id', $staf->id)
+                ->where('status', StatusPenempatanEnum::Aktif)
+                ->exists();
+
+            if ($hasActiveMentees) {
+                return back()->with('error', 'Perubahan role ditolak: Pembimbing masih memiliki penempatan peserta aktif. Pindahkan penempatan terlebih dahulu.');
+            }
+        }
 
         DB::transaction(function () use ($staf, $validated, $roleEnum, $bidangId, $nilaiLama, $request) {
             $staf->nama = $validated['nama'];
@@ -253,6 +263,10 @@ class StafController extends Controller
     {
         if ($staf->id === $request->user()->id) {
             return back()->with('error', 'Anda tidak dapat menonaktifkan akun Anda sendiri.');
+        }
+
+        if ($staf->isPeserta()) {
+            return back()->with('error', 'Perubahan status akun peserta dilakukan melalui modul manajemen peserta.');
         }
 
         // Penegakan SEC-16: Penjaga SuperAdmin Terakhir

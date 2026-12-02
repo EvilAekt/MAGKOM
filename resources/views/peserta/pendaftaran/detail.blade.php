@@ -182,7 +182,7 @@
                 Catatan Perbaikan Verifikator:
             </strong>
             <div class="revision-body">
-                "{{ $pendaftaran->catatan_admin ?? 'Harap perbarui dokumen yang diminta.' }}"
+                "{{ $pendaftaran->catatan ?? 'Harap perbarui dokumen yang diminta.' }}"
             </div>
         </div>
     @endif

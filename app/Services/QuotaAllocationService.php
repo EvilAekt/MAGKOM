@@ -112,13 +112,20 @@ class QuotaAllocationService
      */
     public function pastikanTidakAdaPendaftaranAktif(int $userId, ?int $abaikanPendaftaranId = null): void
     {
-        $query = Pendaftaran::where('user_id', $userId)
-            ->whereIn('status', [
-                StatusPendaftaranEnum::BerkasBelumLengkap->value,
-                StatusPendaftaranEnum::Diajukan->value,
-                StatusPendaftaranEnum::PerluPerbaikan->value,
-                StatusPendaftaranEnum::Diterima->value,
-            ]);
+        $statusAktif = [
+            StatusPendaftaranEnum::BerkasBelumLengkap->value,
+            StatusPendaftaranEnum::Diajukan->value,
+            StatusPendaftaranEnum::PerluPerbaikan->value,
+            StatusPendaftaranEnum::Diterima->value,
+        ];
+
+        $query = Pendaftaran::whereIn('status', $statusAktif)
+            ->where(function ($q) use ($userId) {
+                $q->where('user_id', $userId)
+                    ->orWhereHas('kelompokMagang.anggota', function ($anggotaQuery) use ($userId) {
+                        $anggotaQuery->where('user_id', $userId);
+                    });
+            });
 
         if ($abaikanPendaftaranId) {
             $query->where('id', '!=', $abaikanPendaftaranId);

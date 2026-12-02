@@ -249,19 +249,21 @@
                                         <span class="status-capsule capsule-default">{{ ucfirst($statusValue) }}</span>
                                     @endif
 
-                                    <button type="button" class="btn-logbook-edit"
-                                            data-action="open-edit-modal"
+                                    @if(!($isReadOnly ?? false) && $statusValue !== 'disetujui')
+                                        <button type="button" class="btn-logbook-edit"
+                                                data-action="open-edit-modal"
 data-log-id="{{ $log->id }}"
 data-minggu-ke="{{ $mingguKeTampil }}"
 data-tanggal="{{ $log->tanggal->toDateString() }}"
 data-kegiatan="{{ $log->kegiatan }}"
 data-link="{{ $log->link_laporan ?? '' }}"
 data-file="{{ $log->file_laporan ? basename($log->file_laporan) : '' }}">
-                                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
-                                        </svg>
-                                        <span>Edit</span>
-                                    </button>
+                                            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                                            </svg>
+                                            <span>Edit</span>
+                                        </button>
+                                    @endif
 
                                     <button type="button" class="btn-chevron-toggle" data-action="toggle-card" data-log-id="{{ $log->id }}" aria-label="Buka tutup rincian">
                                         <svg class="chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">

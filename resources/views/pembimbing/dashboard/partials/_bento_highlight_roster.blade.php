@@ -5,14 +5,9 @@
    - Segmented Dash 2: Alumni (3/16)
    ========================================================================== --}}
 @php
-    $totalSemuaPenempatan = max(16, $allPenempatanList->count());
+    $totalSemuaPenempatan = $allPenempatanList->count();
     $menteeAktifCount = $totalMenteeAktif;
     $alumniCount = max(0, $totalSemuaPenempatan - $menteeAktifCount);
-    if ($alumniCount === 0 && $allPenempatanList->count() <= $menteeAktifCount) {
-        $totalSemuaPenempatan = 16;
-        $alumniCount = 3;
-        $menteeAktifCount = 13;
-    }
 @endphp
 
 <div class="bento-highlight-card sc-reveal-up sc-delay-3" data-scroll-reveal>

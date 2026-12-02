@@ -229,6 +229,7 @@ Route::middleware(['auth', 'verified', 'must_change_password', 'account.active',
         Route::get('/tugas/{tugas}/edit', [PembimbingTugasController::class, 'edit'])->name('tugas.edit');
         Route::put('/tugas/{tugas}', [PembimbingTugasController::class, 'update'])->name('tugas.update');
         Route::get('/tugas/{tugas}/lampiran', [PembimbingTugasController::class, 'unduhLampiran'])->name('tugas.lampiran');
+        Route::get('/tugas/{tugas}/progres/{progresLog}/unduh', [PembimbingTugasController::class, 'unduhLampiranProgres'])->name('tugas.progres.unduh');
         Route::post('/tugas/{tugas}/selesai', [PembimbingTugasController::class, 'selesai'])->name('tugas.selesai');
         Route::post('/progres/{progres}/review', [PembimbingTugasController::class, 'reviewProgres'])->name('progres.review');
 

@@ -103,7 +103,7 @@ class PengaturanController extends Controller
     /**
      * Memproses penyimpanan preferensi tema dan bahasa portal peserta.
      */
-    public function updatePreferensi(Request $request): RedirectResponse
+    public function updatePreferensi(Request $request): RedirectResponse|JsonResponse
     {
         $validated = $request->validate([
             'bahasa' => ['nullable', 'string', 'in:id,en'],
