@@ -1,0 +1,35 @@
+name: Performance Asset Budget Gate
+
+on:
+  pull_request:
+    branches: [main, test-2]
+    paths:
+      - 'resources/css/**'
+      - 'resources/js/**'
+      - 'vite.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/check-asset-budget.mjs'
+
+jobs:
+  asset-budget:
+    name: Vite Build & Bundle Budget Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production assets
+        run: npm run build
+
+      - name: Verify Vite asset budgets
+        run: node scripts/check-asset-budget.mjs

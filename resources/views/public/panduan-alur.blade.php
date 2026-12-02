@@ -6,6 +6,8 @@
 @section('og_description', 'Pelajari alur resmi pendaftaran dan pelaksanaan magang secara visual, transparan, dan interaktif.')
 
 @push('styles')
+    <link rel="preload" as="image" href="{{ asset('images/hero_office_bg-mobile.webp') }}" media="(max-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ asset('images/hero_office_bg.webp') }}" media="(min-width: 769px)" fetchpriority="high">
     @vite(['resources/css/pages/public/panduan-alur-tokens.css'])
 @endpush
 
