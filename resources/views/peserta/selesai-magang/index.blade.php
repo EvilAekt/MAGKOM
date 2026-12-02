@@ -3,6 +3,10 @@
 @section('title', __('Selesai Magang - MagKom Sleman'))
 @section('page_title', __('Selesai Magang'))
 
+@push('styles')
+    @vite(['resources/css/pages/peserta/selesai-magang.css'])
+@endpush
+
 @section('content')
 <div class="peserta-selesai-container" style="max-width: 1040px; margin: 0 auto; padding-bottom: 2.5rem;">
     

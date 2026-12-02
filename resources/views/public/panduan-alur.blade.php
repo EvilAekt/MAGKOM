@@ -5,6 +5,9 @@
 @section('og_title', 'Peta Interaktif Alur Magang Diskominfo - MagKom')
 @section('og_description', 'Pelajari alur resmi pendaftaran dan pelaksanaan magang secara visual, transparan, dan interaktif.')
 
+@push('styles')
+    @vite(['resources/css/pages/public/panduan-alur-tokens.css'])
+@endpush
 
 @section('content')
 <div class="alur-page-wrapper">

@@ -777,5 +777,5 @@
     </div>
 </div>
 
-@vite(['resources/css/pages/admin/surat-selesai-index.css', 'resources/js/pages/admin/penempatan-show.js'])
+@vite(['resources/css/pages/admin/penempatan-detail.css', 'resources/css/pages/admin/surat-selesai-index.css', 'resources/js/pages/admin/penempatan-show.js'])
 @endsection

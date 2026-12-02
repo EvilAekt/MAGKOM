@@ -5,7 +5,7 @@
 @section('topbar_title', 'Manajemen Kuota Magang')
 
 @push('styles')
-    @vite(['resources/css/pages/admin/kuota-index.css'])
+    @vite(['resources/css/pages/admin/kuota-index.css', 'resources/css/pages/admin/kuota-draft.css'])
 @endpush
 
 @section('content')

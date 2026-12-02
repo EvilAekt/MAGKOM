@@ -4,6 +4,10 @@
 
 @section('topbar_title', __('Verifikasi Berkas Pendaftaran Peserta'))
 
+@push('styles')
+    @vite(['resources/css/pages/admin/pendaftaran-show.css'])
+@endpush
+
 @section('content')
 @php
     $user = $pendaftaran->user;

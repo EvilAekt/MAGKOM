@@ -30,7 +30,10 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard-cockpit-unified.css') }}?v={{ file_exists(public_path('css/dashboard-cockpit-unified.css')) ? (string) filemtime(public_path('css/dashboard-cockpit-unified.css')) : '1.0' }}">
 
     <!-- Vite Asset Pipeline (PRD-TASK-VITE-01) -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/layouts/dashboard-shell.css', 'resources/js/app.js'])
+    @if (request()->routeIs('superadmin.*'))
+        @vite(['resources/css/pages/superadmin/superadmin-common.css'])
+    @endif
 
     <!-- Anti-Flash Theme Script (External, CSP compliant) -->
     <script src="{{ asset('js/theme-init.js') }}"></script>

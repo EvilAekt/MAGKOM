@@ -1,0 +1,9 @@
+/* =========================================================================
+   MAGKOM PESERTA SHELL STYLESHEET (Peserta Role)
+   Extracted from app.css so public/auth/admin/pembimbing/superadmin do not download it.
+   ========================================================================= */
+
+@import './gentelella.css';
+@import './dashboard.css';
+@import './peserta-layout-tokens.css';
+@import './dashboard-cockpit.css';
