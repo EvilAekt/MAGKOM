@@ -6,6 +6,7 @@ namespace App\Actions\Peserta\Profil;
 
 use App\Enums\TipeAuditEnum;
 use App\Models\KelompokAnggota;
+use App\Models\KelompokMagang;
 use App\Models\PesertaProfil;
 use App\Models\User;
 use App\Services\AuditService;
@@ -32,10 +33,14 @@ class UpdatePesertaProfilAction
         array $validatedData,
         ?UploadedFile $fotoFile = null,
         bool $hapusFoto = false,
-        bool $persetujuanWali = false
+        bool $persetujuanWali = false,
+        ?UploadedFile $fotoTimFile = null,
+        bool $hapusFotoTim = false
     ): PesertaProfil {
         $storedNewPhotoPath = null;
+        $storedNewTeamPhotoPath = null;
         $oldPhotoToDelete = null;
+        $oldTeamPhotoToDelete = null;
 
         try {
             return DB::transaction(function () use (
@@ -44,8 +49,12 @@ class UpdatePesertaProfilAction
                 $fotoFile,
                 $hapusFoto,
                 $persetujuanWali,
+                $fotoTimFile,
+                $hapusFotoTim,
                 &$storedNewPhotoPath,
-                &$oldPhotoToDelete
+                &$storedNewTeamPhotoPath,
+                &$oldPhotoToDelete,
+                &$oldTeamPhotoToDelete
             ) {
                 // 1. Pessimistic lock pada baris pengguna induk
                 /** @var User $lockedUser */
@@ -79,7 +88,7 @@ class UpdatePesertaProfilAction
                     unset($payload['foto']);
                 }
 
-                unset($payload['hapus_foto']);
+                unset($payload['hapus_foto'], $payload['foto_tim'], $payload['hapus_foto_tim']);
 
                 // 4. Tangani persetujuan wali untuk jenjang SMK (UU PDP)
                 if ($persetujuanWali) {
@@ -115,6 +124,41 @@ class UpdatePesertaProfilAction
                     KelompokAnggota::where('user_id', $lockedUser->id)->update($anggotaSync);
                 }
 
+                // 6c. Tangani unggah / hapus foto tim (khusus Ketua Tim)
+                if ($hapusFotoTim || $fotoTimFile instanceof UploadedFile) {
+                    $kelompok = KelompokMagang::where('ketua_user_id', $lockedUser->id)
+                        ->lockForUpdate()
+                        ->first();
+
+                    if ($kelompok) {
+                        $kelompokLama = $kelompok->toArray();
+                        if ($hapusFotoTim) {
+                            if ($kelompok->foto) {
+                                $oldTeamPhotoToDelete = $kelompok->foto;
+                            }
+                            $kelompok->foto = null;
+                        } elseif ($fotoTimFile instanceof UploadedFile) {
+                            if ($kelompok->foto) {
+                                $oldTeamPhotoToDelete = $kelompok->foto;
+                            }
+                            $ext = $fotoTimFile->getClientOriginalExtension() ?: 'jpg';
+                            $timFilename = 'tim_'.$kelompok->id.'_'.time().'_'.bin2hex(random_bytes(4)).'.'.$ext;
+                            $storedNewTeamPhotoPath = $fotoTimFile->storeAs('profil-tim', $timFilename, 'public');
+                            $kelompok->foto = $storedNewTeamPhotoPath;
+                        }
+                        $kelompok->save();
+
+                        $this->auditService->catat(
+                            tipe: TipeAuditEnum::Aksi,
+                            tabel: 'kelompok_magang',
+                            idData: $kelompok->id,
+                            nilaiLama: $kelompokLama,
+                            nilaiBaru: $kelompok->toArray(),
+                            detail: ['aksi' => $hapusFotoTim ? 'Menghapus foto tim magang' : 'Memperbarui foto tim magang']
+                        );
+                    }
+                }
+
                 // 7. Catat jejak audit
                 $this->auditService->catat(
                     tipe: TipeAuditEnum::Aksi,
@@ -126,8 +170,7 @@ class UpdatePesertaProfilAction
                 );
 
                 // 8. Pasca-commit: hapus foto fisik lama secara aman jika diganti/dihapus
-                if ($oldPhotoToDelete) {
-                    $targetPath = $oldPhotoToDelete;
+                foreach (array_filter([$oldPhotoToDelete, $oldTeamPhotoToDelete]) as $targetPath) {
                     DB::afterCommit(function () use ($targetPath) {
                         if (Storage::disk('public')->exists($targetPath)) {
                             Storage::disk('public')->delete($targetPath);
@@ -139,8 +182,10 @@ class UpdatePesertaProfilAction
             });
         } catch (Throwable $e) {
             // Bersihkan file foto baru jika transaksi database gagal
-            if ($storedNewPhotoPath && Storage::disk('public')->exists($storedNewPhotoPath)) {
-                Storage::disk('public')->delete($storedNewPhotoPath);
+            foreach (array_filter([$storedNewPhotoPath, $storedNewTeamPhotoPath]) as $newPath) {
+                if (Storage::disk('public')->exists($newPath)) {
+                    Storage::disk('public')->delete($newPath);
+                }
             }
 
             throw $e;

@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Enums\JalurEnum;
+use App\Enums\JenjangEnum;
 use App\Enums\RoleEnum;
 use App\Enums\StatusPenempatanEnum;
 use App\Models\Bidang;
 use App\Models\BulanMagang;
 use App\Models\Jurusan;
 use App\Models\Penempatan;
+use App\Models\PesertaProfil;
 use App\Models\SlotKhusus;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -251,5 +253,49 @@ class AdminPenempatanJalurKhususTest extends TestCase
         ]);
 
         $response->assertSessionHasErrors(['email']);
+    }
+
+    public function test_peserta_jalur_khusus_melihat_pov_diterima_di_halaman_pendaftaran(): void
+    {
+        $peserta = User::factory()->create([
+            'nama' => 'Peserta Khusus POV',
+            'email' => 'khusus.pov@gmail.com',
+            'role' => RoleEnum::Peserta,
+            'status_aktif' => true,
+            'must_change_password' => false,
+            'email_verified_at' => now(),
+        ]);
+
+        PesertaProfil::create([
+            'user_id' => $peserta->id,
+            'nim_nisn' => '2200112233',
+            'institusi' => 'Universitas Gadjah Mada',
+            'jurusan_id' => $this->jurusan->id,
+            'jenjang' => JenjangEnum::S1,
+            'no_hp' => '081234567890',
+        ]);
+
+        Penempatan::create([
+            'pendaftaran_id' => null,
+            'peserta_id' => $peserta->id,
+            'kuota_id' => null,
+            'slot_khusus_id' => $this->slotKhusus->id,
+            'bidang_id' => $this->bidang->id,
+            'pembimbing_id' => $this->pembimbing->id,
+            'jalur' => JalurEnum::Khusus,
+            'sumber' => 'manual',
+            'tgl_mulai' => '2026-11-01',
+            'tgl_selesai' => '2027-01-31',
+            'status' => StatusPenempatanEnum::Aktif,
+        ]);
+
+        $response = $this->actingAs($peserta)->get(route('peserta.pendaftaran.index'));
+
+        $response->assertOk();
+        $response->assertSee('Selamat! Diterima Magang');
+        $response->assertSee('Penempatan Magang Jalur Khusus Aktif');
+        $response->assertSee($this->bidang->nama_bidang);
+        $response->assertDontSee('Pilihan Bulan &amp; Kuota Magang Tersedia', false);
+        $response->assertDontSee('Belum Ada Pengajuan Magang');
     }
 }

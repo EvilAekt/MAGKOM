@@ -8,6 +8,19 @@
 import { gsap } from 'gsap';
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Fallback otomatis ke inisial jika gambar foto profil gagal dimuat
+    const avatarRing = document.querySelector('.mentee-avatar-gold-ring');
+    if (avatarRing) {
+        const avatarImg = avatarRing.querySelector('.mentee-avatar-img');
+        const avatarInitials = avatarRing.querySelector('.mentee-avatar-initials');
+        if (avatarImg && avatarInitials) {
+            avatarImg.addEventListener('error', () => {
+                avatarImg.classList.add('is-hidden');
+                avatarInitials.classList.remove('is-hidden');
+            }, { once: true });
+        }
+    }
+
     // 1. Accessibility Check: Hormati preferensi reduced-motion pengguna (WCAG 2.2)
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {

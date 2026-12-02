@@ -337,6 +337,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
+    overflow: hidden;
     background: #EFF6FF;
     color: #01347C;
     border: 1px solid #BFDBFE;
@@ -346,6 +347,19 @@
     font-weight: 700;
     font-size: 0.875rem;
     flex-shrink: 0;
+}
+
+.mentee-list-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.mentee-list-avatar-img.is-hidden,
+.mentee-list-avatar-initials.is-hidden {
+    display: none;
 }
 
 .mentee-name-col {

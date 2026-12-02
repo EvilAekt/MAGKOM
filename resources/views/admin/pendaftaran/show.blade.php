@@ -64,7 +64,11 @@
     <div class="adm-identity-bar">
         <div class="adm-identity-left">
             <div class="adm-avatar-circle" aria-hidden="true">
-                {{ $namaInisial ?: 'MG' }}
+                @if($isKelompok && $pendaftaran->kelompokMagang?->foto_url)
+                    <img src="{{ $pendaftaran->kelompokMagang->foto_url }}" alt="{{ $displayHeaderName }}" class="adm-team-avatar-img">
+                @else
+                    {{ $namaInisial ?: 'MG' }}
+                @endif
             </div>
             <div style="min-width: 0;">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">

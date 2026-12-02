@@ -23,10 +23,26 @@ function initLaporanExportPopover() {
 
     let isOpen = false;
 
+    function updatePopoverAlignment() {
+        const contentArea = popover.closest('.dashboard-content-area') || document.body;
+        const containerRect = contentArea.getBoundingClientRect();
+        const btnRect = triggerBtn.getBoundingClientRect();
+        const popoverWidth = popover.offsetWidth || 320;
+        const leftBoundary = Math.max(containerRect.left, 16);
+
+        // Jika membuka ke kiri (right: 0) akan melewati batas kiri area konten/sidebar, buka ke kanan (left: 0)
+        if (btnRect.right - popoverWidth < leftBoundary) {
+            popover.classList.add('is-align-left');
+        } else {
+            popover.classList.remove('is-align-left');
+        }
+    }
+
     function togglePopover(show = null) {
         isOpen = show !== null ? show : !isOpen;
         if (isOpen) {
             popover.style.display = 'flex';
+            updatePopoverAlignment();
             if (dropdownWrap) dropdownWrap.classList.add('is-open');
             triggerBtn.setAttribute('aria-expanded', 'true');
         } else {
@@ -35,6 +51,12 @@ function initLaporanExportPopover() {
             triggerBtn.setAttribute('aria-expanded', 'false');
         }
     }
+
+    window.addEventListener('resize', () => {
+        if (isOpen) {
+            updatePopoverAlignment();
+        }
+    });
 
     // Toggle button click
     triggerBtn.addEventListener('click', (e) => {

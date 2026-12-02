@@ -233,6 +233,7 @@ Route::middleware(['auth', 'verified', 'must_change_password', 'account.active',
         Route::post('/progres/{progres}/review', [PembimbingTugasController::class, 'reviewProgres'])->name('progres.review');
 
         Route::get('/logbook', [PembimbingLogbookReviewController::class, 'index'])->name('logbook.index');
+        Route::get('/logbook/{logbook}/lampiran', [PembimbingLogbookReviewController::class, 'unduhLampiran'])->name('logbook.lampiran');
         Route::post('/logbook/bulk-review', [PembimbingLogbookReviewController::class, 'bulkReview'])->name('logbook.bulk-review');
         Route::post('/logbook/{logbook}/review', [PembimbingLogbookReviewController::class, 'review'])->name('logbook.review');
 

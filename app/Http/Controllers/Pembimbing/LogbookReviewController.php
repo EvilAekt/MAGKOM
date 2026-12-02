@@ -14,12 +14,14 @@ use App\Models\Logbook;
 use App\Queries\Pembimbing\LogbookIndexQuery;
 use App\Queries\Pembimbing\PenempatanLogbookQuery;
 use App\Services\Pembimbing\LogbookDashboardService;
+use App\Services\Peserta\LogbookAttachmentService;
 use App\Services\Shared\BulanMagangService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class LogbookReviewController extends Controller
 {
@@ -29,7 +31,8 @@ class LogbookReviewController extends Controller
         protected LogbookIndexQuery $logbookIndexQuery,
         protected PenempatanLogbookQuery $penempatanQuery,
         protected LogbookDashboardService $dashboardService,
-        protected BulanMagangService $bulanMagangService
+        protected BulanMagangService $bulanMagangService,
+        protected LogbookAttachmentService $attachmentService
     ) {}
 
     /**
@@ -129,5 +132,15 @@ class LogbookReviewController extends Controller
         }
 
         return redirect()->route('pembimbing.logbook.index')->with('success', $message);
+    }
+
+    /**
+     * Mengunduh atau menampilkan berkas PDF lampiran logbook peserta bimbingan.
+     */
+    public function unduhLampiran(Logbook $logbook): Response
+    {
+        Gate::authorize('view', $logbook);
+
+        return $this->attachmentService->downloadResponse($logbook);
     }
 }

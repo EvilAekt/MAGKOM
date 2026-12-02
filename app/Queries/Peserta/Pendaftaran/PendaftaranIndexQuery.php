@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Queries\Peserta\Pendaftaran;
 
+use App\Enums\JalurEnum;
 use App\Enums\JenjangEnum;
 use App\Enums\StatusKetersediaanEnum;
 use App\Enums\StatusPendaftaranEnum;
+use App\Enums\StatusPenempatanEnum;
 use App\Models\BulanMagang;
 use App\Models\Kuota;
 use App\Models\Pendaftaran;
+use App\Models\Penempatan;
 use App\Models\User;
 use App\Services\BulanStatusService;
 use Illuminate\Support\Collection;
@@ -28,6 +31,7 @@ class PendaftaranIndexQuery
      *     persentaseProfil: int,
      *     pendaftaranList: Collection<int, Pendaftaran>,
      *     pendaftaranAktif: ?Pendaftaran,
+     *     penempatanKhusus: ?Penempatan,
      *     bulanAktifList: Collection<int, BulanMagang>,
      *     profil: mixed,
      *     kuotaList: Collection<int, Kuota>
@@ -48,7 +52,13 @@ class PendaftaranIndexQuery
                 $q->orWhere('kelompok_magang_id', $anggotaKelompokId);
             }
         })->exists();
-        if (! $hasPendaftaran && (! $profil || ! $profil->isLengkap())) {
+
+        $hasPenempatanKhusus = Penempatan::where('peserta_id', $user->id)
+            ->where('jalur', JalurEnum::Khusus)
+            ->whereIn('status', [StatusPenempatanEnum::Aktif, StatusPenempatanEnum::Selesai])
+            ->exists();
+
+        if (! $hasPendaftaran && ! $hasPenempatanKhusus && (! $profil || ! $profil->isLengkap())) {
             $persentase = $profil ? $profil->hitungKelengkapan()['persentase'] : 0;
 
             return [
@@ -56,6 +66,7 @@ class PendaftaranIndexQuery
                 'persentaseProfil' => $persentase,
                 'pendaftaranList' => collect(),
                 'pendaftaranAktif' => null,
+                'penempatanKhusus' => null,
                 'bulanAktifList' => collect(),
                 'profil' => $profil,
                 'kuotaList' => collect(),
@@ -80,6 +91,16 @@ class PendaftaranIndexQuery
                 StatusPendaftaranEnum::Diterima->value,
             ], true);
         });
+
+        $penempatanKhusus = null;
+        if (! $pendaftaranAktif) {
+            $penempatanKhusus = Penempatan::with(['bidang', 'pembimbing', 'slotKhusus'])
+                ->where('peserta_id', $user->id)
+                ->where('jalur', JalurEnum::Khusus)
+                ->whereIn('status', [StatusPenempatanEnum::Aktif, StatusPenempatanEnum::Selesai])
+                ->latest('id')
+                ->first();
+        }
 
         $kategoriJurusan = match ($profil?->jenjang) {
             JenjangEnum::Smk => 'smk',
@@ -122,6 +143,7 @@ class PendaftaranIndexQuery
             'persentaseProfil' => 100,
             'pendaftaranList' => $pendaftaranList,
             'pendaftaranAktif' => $pendaftaranAktif,
+            'penempatanKhusus' => $penempatanKhusus,
             'bulanAktifList' => $bulanAktifList,
             'profil' => $profil,
             'kuotaList' => $kuotaList,

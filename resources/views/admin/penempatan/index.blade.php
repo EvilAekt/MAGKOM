@@ -469,10 +469,15 @@
                                             $kelompokData = $p->pendaftaran?->kelompokMagang;
                                             $isTimRow = $p->isKelompok() || $kelompokData !== null;
                                             $cleanPesertaNama = str_replace(' (Peserta Magang)', '', (string) ($p->peserta?->nama ?? '-'));
+                                            $ketuaUser = $kelompokData?->ketua ?? $p->pendaftaran?->user;
+                                            $cleanKetuaNama = str_replace(' (Peserta Magang)', '', (string) ($ketuaUser?->nama ?? $cleanPesertaNama));
                                             $displayNamaUtama = ($isTimRow && !empty($kelompokData?->nama_kelompok))
                                                 ? $kelompokData->nama_kelompok
                                                 : $cleanPesertaNama;
                                             $anggotaCount = $kelompokData?->anggota?->count() ?? 0;
+                                            $displayInstitusi = $isTimRow
+                                                ? ($ketuaUser?->profil?->institusi ?? $p->peserta?->profil?->institusi ?? '-')
+                                                : ($p->peserta?->profil?->institusi ?? '-');
                                         @endphp
                                         <div style="display: flex; align-items: center; gap: 0.85rem;">
                                             <div style="width: 38px; height: 38px; border-radius: 10px; overflow: hidden; background: linear-gradient(135deg, #0641CC 0%, #2563EB 100%); color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; flex-shrink: 0; box-shadow: 0 1px 3px rgba(6, 65, 204, 0.2);">
@@ -488,10 +493,10 @@
                                                 </div>
                                                 @if($isTimRow)
                                                     <div style="font-size: 0.75rem; color: var(--neutral-500, #64748B); margin-top: 3px;">
-                                                        Ketua: {{ $cleanPesertaNama }}{{ $anggotaCount > 0 ? ' • ' . $anggotaCount . ' Anggota' : '' }}
+                                                        Ketua: {{ $cleanKetuaNama }}{{ $anggotaCount > 0 ? ' • ' . $anggotaCount . ' Anggota' : '' }}
                                                     </div>
                                                     <small style="font-size: 0.7rem; color: var(--neutral-400, #94A3B8); margin-top: 2px; display: block;">
-                                                        {{ $p->peserta?->profil?->institusi ?? '-' }}
+                                                        {{ $displayInstitusi }}
                                                     </small>
                                                 @else
                                                     <div style="font-size: 0.75rem; color: var(--neutral-500, #64748B); margin-top: 3px;">

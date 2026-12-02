@@ -288,7 +288,7 @@
                                                     {{ \Carbon\Carbon::parse($log->tanggal)->format('d M Y') }}
                                                 </span>
                                                 @if($log->file_laporan)
-                                                    <a href="{{ route('peserta.logbook.lampiran', $log) }}" target="_blank" rel="noopener noreferrer" class="logbook-attachment-link pdf">
+                                                    <a href="{{ route('pembimbing.logbook.lampiran', $log) }}" target="_blank" rel="noopener noreferrer" class="logbook-attachment-link pdf">
                                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
                                                         <span>Berkas PDF</span>
                                                     </a>
