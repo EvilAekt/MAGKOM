@@ -311,6 +311,7 @@
             display: none;
             position: relative;
             background-image: url('/images/auth_office_bg.png');
+            background-image: image-set(url('/images/auth_office_bg.webp') type('image/webp'), url('/images/auth_office_bg.png') type('image/png'));
             background-size: cover;
             background-position: center;
             overflow: hidden;
