@@ -153,10 +153,20 @@ server {
     #     proxy_read_timeout 60s;
     # }
 
-    # Static Assets Caching (1 Tahun dengan Immutable Hash Vite)
-    location ~* \.(css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|eot)$ {
+    # Immutable Cache untuk Aset Vite Content-Hashed (/build/assets/)
+    location ^~ /build/assets/ {
         expires 1y;
-        add_header Cache-Control "public, no-transform, immutable";
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options "nosniff" always;
+        access_log off;
+        try_files $uri =404;
+    }
+
+    # Cache Aset Statis Publik Non-Hashed (30 Hari + Stale-While-Revalidate)
+    location ~* \.(?:css|js|jpg|jpeg|png|webp|avif|gif|ico|svg|woff|woff2|ttf|eot)$ {
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, stale-while-revalidate=86400";
+        add_header X-Content-Type-Options "nosniff" always;
         access_log off;
     }
 
