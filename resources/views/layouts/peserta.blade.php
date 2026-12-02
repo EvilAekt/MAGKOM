@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard-cockpit-unified.css') }}">
 
     <!-- Vite Asset Pipeline (PRD-TASK-VITE-01) -->
-    @vite(['resources/css/app.css', 'resources/css/layouts/peserta-shell.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/layouts/peserta-shell.css', 'resources/js/app.js', 'resources/js/layouts/peserta-shell.js'])
 
     <!-- Anti-Flash Theme & Sidebar State Script (External, CSP compliant) -->
     <script src="{{ asset('js/theme-init.js') }}"></script>

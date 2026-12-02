@@ -1320,5 +1320,5 @@
 @endif
 
 <script type="application/json" id="magkom-bidang-master-data">@json($bidangJsonData ?? [])</script>
-@vite(['resources/js/pages/admin/kuota-index.js'])
+@vite(['resources/js/pages/admin/kuota-index.js', 'resources/js/pages/admin/kuota-draft.js'])
 @endsection

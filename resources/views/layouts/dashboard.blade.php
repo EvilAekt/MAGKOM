@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard-cockpit-unified.css') }}?v={{ file_exists(public_path('css/dashboard-cockpit-unified.css')) ? (string) filemtime(public_path('css/dashboard-cockpit-unified.css')) : '1.0' }}">
 
     <!-- Vite Asset Pipeline (PRD-TASK-VITE-01) -->
-    @vite(['resources/css/app.css', 'resources/css/layouts/dashboard-shell.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/layouts/dashboard-shell.css', 'resources/js/app.js', 'resources/js/layouts/dashboard-shell.js'])
     @if (request()->routeIs('superadmin.*'))
         @vite(['resources/css/pages/superadmin/superadmin-common.css'])
     @endif
