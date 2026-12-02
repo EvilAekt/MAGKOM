@@ -12,9 +12,6 @@
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
 
-    <!-- Preload Aset Logo Prioritas Tinggi (Cegah Flicker / Kedipan saat Navigasi) -->
-    <link rel="preload" as="image" href="{{ asset('images/logo-sleman.png') }}" fetchpriority="high">
-
     <!-- Favicon Resmi Sleman -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 
