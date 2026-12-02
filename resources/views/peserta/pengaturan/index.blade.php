@@ -85,7 +85,7 @@
                 </div>
                 <div class="credential-row">
                     <span class="credential-label">{{ __('Instansi / Kampus') }}</span>
-                    <span class="credential-value">{{ $profil->asal_instansi ?? __('Belum diisi') }}</span>
+                    <span class="credential-value">{{ $profil->institusi ?? __('Belum diisi') }}</span>
                 </div>
                 <div class="credential-row">
                     <span class="credential-label">{{ __('Status Akun') }}</span>

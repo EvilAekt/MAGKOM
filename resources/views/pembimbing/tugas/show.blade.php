@@ -130,7 +130,7 @@
                     <span>{{ __('Link Tugas ↗') }}</span>
                 </a>
             @elseif($hasFile)
-                <a href="{{ route('berkas.download', ['dokumen' => $latestLog->file]) }}" class="review-sub-chip" title="{{ __('Unduh berkas lampiran yang diserahkan') }}">
+                <a href="{{ route('pembimbing.tugas.progres.unduh', ['tugas' => $tugas->id, 'progresLog' => $latestLog->id]) }}" class="review-sub-chip" title="{{ __('Unduh berkas lampiran yang diserahkan') }}">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                     <span>{{ __('Berkas Tugas ⬇') }}</span>
                 </a>
@@ -411,7 +411,7 @@
                                             <span class="compact-file-name" title="{{ basename($latestLog->file) }}">{{ basename($latestLog->file) }}</span>
                                         </div>
                                     </div>
-                                    <a href="{{ route('berkas.download', ['dokumen' => $latestLog->file]) }}" target="_blank" class="btn-compact-download">
+                                    <a href="{{ route('pembimbing.tugas.progres.unduh', ['tugas' => $tugas->id, 'progresLog' => $latestLog->id]) }}" target="_blank" class="btn-compact-download">
                                         <span>{{ __('Unduh') }}</span>
                                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                                     </a>

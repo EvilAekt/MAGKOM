@@ -164,7 +164,7 @@ class ExportReportService
 
         if ($format === 'xlsx') {
             $rows = [];
-            foreach ($query->latest('created_at')->cursor() as $p) {
+            foreach ($query->latest('created_at')->lazy(250) as $p) {
                 $jurusanNama = $p->kuota?->jurusan?->nama_jurusan
                     ?? ($p->user?->profil?->jurusan?->nama_jurusan ?? '-');
 
@@ -196,7 +196,7 @@ class ExportReportService
             fwrite($handle, "\xEF\xBB\xBFsep=,\r\n");
             fputcsv($handle, $headers);
 
-            foreach ($query->latest('created_at')->cursor() as $p) {
+            foreach ($query->latest('created_at')->lazy(250) as $p) {
                 $jurusanNama = $p->kuota?->jurusan?->nama_jurusan
                     ?? ($p->user?->profil?->jurusan?->nama_jurusan ?? '-');
 
@@ -321,7 +321,7 @@ class ExportReportService
 
         if ($format === 'xlsx') {
             $rows = [];
-            foreach ($query->latest('tgl_mulai')->cursor() as $pen) {
+            foreach ($query->latest('tgl_mulai')->lazy(250) as $pen) {
                 $jurusanNama = $pen->kuota?->jurusan?->nama_jurusan
                     ?? ($pen->peserta?->profil?->jurusan?->nama_jurusan ?? '-');
 
@@ -353,7 +353,7 @@ class ExportReportService
             fwrite($handle, "\xEF\xBB\xBFsep=,\r\n"); // UTF-8 BOM + sep=, directive
             fputcsv($handle, $headers);
 
-            foreach ($query->latest('tgl_mulai')->cursor() as $pen) {
+            foreach ($query->latest('tgl_mulai')->lazy(250) as $pen) {
                 $jurusanNama = $pen->kuota?->jurusan?->nama_jurusan
                     ?? ($pen->peserta?->profil?->jurusan?->nama_jurusan ?? '-');
 
