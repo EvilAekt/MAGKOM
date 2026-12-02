@@ -137,7 +137,7 @@
                             $tglMulai = $p->tgl_mulai;
                             $tglSelesai = $p->tgl_selesai;
                             $totalHari = $tglMulai && $tglSelesai ? max(1, $tglMulai->diffInDays($tglSelesai)) : 1;
-                            $hariBerjalan = $tglMulai ? max(0, \Carbon\Carbon::today()->diffInDays($tglMulai, false)) : 0;
+                            $hariBerjalan = $tglMulai ? max(0, $tglMulai->diffInDays(\Carbon\Carbon::today(), false)) : 0;
                             $persenHari = $p->status->value === 'selesai' ? 100 : min(100, (int) round(($hariBerjalan / $totalHari) * 100));
                             $initials = collect(explode(' ', $p->peserta?->nama ?? 'P'))->map(fn($w) => mb_substr($w, 0, 1))->take(2)->implode('');
                         @endphp

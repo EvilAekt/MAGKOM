@@ -78,7 +78,7 @@
                         <div class="profil-name-row">
                             <h2 class="profil-user-name">{{ $user->nama }}</h2>
                             <span class="profil-badge-role">
-                                {{ is_object($bidang ?? null) ? ($bidang->nama ?? __('BIDANG DINAS')) : ($bidang ?? $user->bidang?->nama ?? __('PEMBIMBING LAPANGAN')) }}
+                                {{ is_object($bidang ?? null) ? ($bidang->nama_bidang ?? __('BIDANG DINAS')) : ($bidang ?? $user->bidang?->nama_bidang ?? __('PEMBIMBING LAPANGAN')) }}
                             </span>
                         </div>
                         <p class="profil-user-email">{{ $user->email }}</p>
@@ -181,7 +181,7 @@
                             <span>{{ __('Bidang Penugasan Dinas') }}</span>
                             <svg class="profil-lock-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                         </label>
-                        <input type="text" class="profil-input" value="{{ is_object($bidang ?? null) ? ($bidang->nama ?? 'Aptika/IKP') : ($bidang ?? $user->bidang?->nama ?? 'Bidang Penugasan MagKom') }}" readonly disabled>
+                        <input type="text" class="profil-input" value="{{ is_object($bidang ?? null) ? ($bidang->nama_bidang ?? 'Aptika/IKP') : ($bidang ?? $user->bidang?->nama_bidang ?? 'Bidang Penugasan MagKom') }}" readonly disabled>
                     </div>
 
                     <div class="profil-form-group profil-field-col-full">

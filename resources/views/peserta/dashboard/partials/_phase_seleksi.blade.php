@@ -70,7 +70,7 @@
                 </div>
             </div>
 
-            @if($pendaftaran->catatan_revisi)
+            @if($pendaftaran->catatan)
                 <div class="saas-alert-catatan" style="margin-top: 14px; margin-bottom: 0;">
                     <span class="saas-alert-catatan-icon" aria-hidden="true">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -82,7 +82,7 @@
                     <div class="saas-alert-catatan-content">
                         <h5 class="saas-alert-catatan-title">{{ __('Catatan Verifikator Diskominfo:') }}</h5>
                         <p class="saas-alert-catatan-desc">
-                            {{ $pendaftaran->catatan_revisi }}
+                            {{ $pendaftaran->catatan }}
                         </p>
                     </div>
                 </div>

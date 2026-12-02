@@ -41,27 +41,43 @@ class CancelPenempatanAction
             $sebelumMulai = $hariIni->lt($tglMulai);
 
             if ($sebelumMulai) {
+                $pendaftaran = $p->pendaftaran_id
+                    ? Pendaftaran::with('kelompokMagang.anggota')->lockForUpdate()->find($p->pendaftaran_id)
+                    : null;
+
                 // Hitung jumlah peserta yang dialokasikan (1 individu atau 1 ketua + N anggota kelompok)
                 $jumlahPeserta = 1;
-                if ($p->pendaftaran_id) {
-                    $pendaftaran = Pendaftaran::with('kelompokMagang.anggota')->find($p->pendaftaran_id);
-                    if ($pendaftaran?->kelompok_magang_id && $pendaftaran->kelompokMagang) {
-                        $jumlahPeserta = 1 + $pendaftaran->kelompokMagang->anggota->count();
+                if ($pendaftaran?->kelompok_magang_id && $pendaftaran->kelompokMagang) {
+                    $jumlahPeserta = 1 + $pendaftaran->kelompokMagang->anggota->count();
+                }
+
+                // Sebelum tanggal mulai: kembalikan kuota sekali untuk seluruh pendaftaran & akun peserta tetap aktif
+                if (! $pendaftaran || $pendaftaran->status !== StatusPendaftaranEnum::Dibatalkan) {
+                    if ($p->kuota_id) {
+                        $this->quotaAllocationService->lepasKuotaUmum((int) $p->kuota_id, $jumlahPeserta);
+                    } elseif ($p->slot_khusus_id) {
+                        $this->quotaAllocationService->lepasKuotaKhusus((int) $p->slot_khusus_id);
                     }
                 }
 
-                // Sebelum tanggal mulai: kembalikan kuota via QuotaAllocationService & akun peserta tetap aktif
-                if ($p->kuota_id) {
-                    $this->quotaAllocationService->lepasKuotaUmum((int) $p->kuota_id, $jumlahPeserta);
-                } elseif ($p->slot_khusus_id) {
-                    $this->quotaAllocationService->lepasKuotaKhusus((int) $p->slot_khusus_id);
-                }
-
-                if ($p->pendaftaran_id) {
-                    Pendaftaran::whereKey($p->pendaftaran_id)->update([
+                if ($pendaftaran) {
+                    $pendaftaran->update([
                         'status' => StatusPendaftaranEnum::Dibatalkan,
                         'catatan' => $alasan,
                     ]);
+
+                    // Batalkan seluruh penempatan aktif dalam kelompok/pendaftaran yang sama agar tidak ada penempatan yatim
+                    $siblingIds = Penempatan::where('pendaftaran_id', $pendaftaran->id)
+                        ->where('id', '!=', $p->id)
+                        ->where('status', StatusPenempatanEnum::Aktif)
+                        ->lockForUpdate()
+                        ->pluck('id');
+
+                    if ($siblingIds->isNotEmpty()) {
+                        Penempatan::whereIn('id', $siblingIds)->update([
+                            'status' => StatusPenempatanEnum::MengundurkanDiri->value,
+                        ]);
+                    }
                 }
             } else {
                 // Sejak tanggal mulai: kuota hangus (tidak dikembalikan), akun peserta dinonaktifkan

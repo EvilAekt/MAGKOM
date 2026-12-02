@@ -73,7 +73,7 @@
                         {{ $mentorNama }} &bull; {{ \Carbon\Carbon::parse($tugas->created_at)->translatedFormat('j M Y') }}
                     </div>
                     <div class="classroom-assignment-meta-due">
-                        Tenggat {{ $deadline->translatedFormat('j M Y, H.i') }} WIB
+                        {{ $deadline ? 'Tenggat ' . $deadline->translatedFormat('j M Y, H.i') . ' WIB' : __('Tanpa tenggat waktu') }}
                         <span class="sr-only">Kompleksitas: {{ $kompleksitasNama }}</span>
                     </div>
                 </div>
