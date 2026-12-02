@@ -73,10 +73,10 @@ Sebelum adopsi MAGKOM, permohonan magang diajukan melalui penyerahan surat fisik
 - **Bahasa Pemrograman**: PHP 8.3 dengan penegakan tipe data ketat (`declare(strict_types=1);`).
 - **Framework Backend**: Laravel 10.x menerapkan pola *Modular Actions & Specialized Queries* (`app/Actions/`, `app/Queries/`, `app/Services/`).
 - **Basis Data**: MySQL 8.0+ / MariaDB (InnoDB Storage Engine) mengelola 25 tabel domain aplikasi dan 5 tabel framework Laravel.
-- **Frontend & Bundler**: Laravel Blade Templates dengan Vite 6.x mengelola 91 entri aset (39 stylesheet CSS dan 52 modul JavaScript ES Modules).
+- **Frontend & Bundler**: Laravel Blade Templates dengan Vite 6.x mengelola 103 entri aset (46 stylesheet CSS dan 57 modul JavaScript ES Modules).
 - **Keamanan HTTP**: Penegakan Content Security Policy (CSP) ketat `script-src 'self'` tanpa `unsafe-inline`, dengan kepatuhan 0 skrip inline di seluruh 187 Blade view.
 - **Pustaka Animasi**: GSAP 3.15 untuk transisi splash preloader Sleman dan mikro-interaksi dashboard tanpa layout thrashing.
-- **Pengujian Otomatis**: PHPUnit 10.x dengan 190 berkas pengujian terverifikasi yang dieksekusi di atas SQLite `:memory:`.
+- **Pengujian Otomatis**: PHPUnit 10.x dengan 198 berkas pengujian terverifikasi (1.305 kasus uji) yang dieksekusi di atas SQLite `:memory:`.
 
 ---
 

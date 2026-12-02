@@ -29,9 +29,9 @@ Kepatuhan ini diverifikasi secara otomatis oleh suite pengujian `Tests\Feature\S
 MAGKOM menggunakan **Vite 6.x** bersama **Laravel Vite Plugin 1.3.x** untuk mengelola seluruh aset frontend.
 
 ### 2.1 Struktur Entri Aset
-Berdasarkan `vite.config.js`, sistem mendaftarkan **91 aset entri mandiri** yang terdiri dari:
-- **39 Stylesheet CSS**: Terbagi atas Master Bundle (`app.css`), Design Tokens Layout (`app-layout-tokens.css`, `auth-layout-tokens.css`), dan Stylesheet Scoped per halaman (Admin, Pembimbing, Peserta, SuperAdmin, dan Publik).
-- **52 Modul JavaScript**: Terbagi atas Core Engine (`app.js`, `bootstrap.js`), Layanan Realtime SSE (`realtime.js`), dan Skrip Interaktivitas Halaman (seperti Site Editor, Bento Dashboard, Laporan Kinerja, dan Modal Controller).
+Berdasarkan `vite.config.js`, sistem mendaftarkan **103 aset entri mandiri** yang terdiri dari:
+- **46 Stylesheet CSS**: Terbagi atas Core Bundle (`app.css`), Role Shells (`dashboard-shell.css`, `peserta-shell.css`), Design Tokens Layout (`app-layout-tokens.css`, `auth-layout-tokens.css`), dan Stylesheet Scoped per halaman (Admin, Pembimbing, Peserta, SuperAdmin, dan Publik).
+- **57 Modul JavaScript**: Terbagi atas Core Engine (`app.js`, `bootstrap.js`), Role Shells (`dashboard-shell.js`, `peserta-shell.js`), Layanan Realtime SSE (`realtime.js`), dan Skrip Interaktivitas Halaman (seperti Site Editor, Bento Dashboard, Laporan Kinerja, dan Modal Controller).
 
 ### 2.2 Struktur Direktori `resources/`
 ```text
