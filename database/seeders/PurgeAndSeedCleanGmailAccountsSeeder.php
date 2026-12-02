@@ -196,9 +196,6 @@ class PurgeAndSeedCleanGmailAccountsSeeder extends Seeder
                 // Relink audit_log
                 DB::table('audit_log')->whereIn('user_id', $nonGmailUserIds)->update(['user_id' => $superAdminMain->id]);
 
-                // Relink agenda_bimbingan
-                DB::table('agenda_bimbingan')->whereIn('pembimbing_id', $nonGmailUserIds)->update(['pembimbing_id' => $pembimbingEgov->id]);
-
                 // Relink tugas_template
                 DB::table('tugas_template')->whereIn('pembimbing_id', $nonGmailUserIds)->update(['pembimbing_id' => $pembimbingEgov->id]);
 
@@ -221,7 +218,6 @@ class PurgeAndSeedCleanGmailAccountsSeeder extends Seeder
                 // Bersihkan penempatan milik peserta non-gmail beserta relasi anaknya
                 $pesertaNonGmailPenempatanIds = DB::table('penempatan')->whereIn('peserta_id', $nonGmailUserIds)->pluck('id')->toArray();
                 if (! empty($pesertaNonGmailPenempatanIds)) {
-                    DB::table('agenda_bimbingan')->whereIn('penempatan_id', $pesertaNonGmailPenempatanIds)->delete();
                     DB::table('dokumen_verifikasi')->whereIn('penempatan_id', $pesertaNonGmailPenempatanIds)->delete();
                     DB::table('tugas')->whereIn('penempatan_id', $pesertaNonGmailPenempatanIds)->delete();
                     DB::table('logbook')->whereIn('penempatan_id', $pesertaNonGmailPenempatanIds)->delete();
@@ -458,7 +454,6 @@ class PurgeAndSeedCleanGmailAccountsSeeder extends Seeder
                 // Bersihkan penempatan surplus
                 $surplusPenempatanIds = DB::table('penempatan')->whereIn('peserta_id', $surplusUserIds)->pluck('id')->toArray();
                 if (! empty($surplusPenempatanIds)) {
-                    DB::table('agenda_bimbingan')->whereIn('penempatan_id', $surplusPenempatanIds)->delete();
                     DB::table('dokumen_verifikasi')->whereIn('penempatan_id', $surplusPenempatanIds)->delete();
                     DB::table('tugas')->whereIn('penempatan_id', $surplusPenempatanIds)->delete();
                     DB::table('logbook')->whereIn('penempatan_id', $surplusPenempatanIds)->delete();

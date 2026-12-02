@@ -8,7 +8,6 @@ use App\Enums\StatusLogbookEnum;
 use App\Enums\StatusPenempatanEnum;
 use App\Enums\StatusReviewProgresEnum;
 use App\Enums\StatusTugasEnum;
-use App\Models\AgendaBimbingan;
 use App\Models\Logbook;
 use App\Models\Penempatan;
 use App\Models\Pengaturan;
@@ -101,29 +100,11 @@ class PembimbingDashboardMetricsService
             return $diffDays <= 14 && $diffDays >= -7;
         })->sortBy('tgl_selesai')->values();
 
-        // 9. Riwayat Revisi Nilai Final Terbaru untuk Tab 4 (Deprecate)
-        $recentNilaiRevisions = collect();
-
-        // 10. Radar Capaian Kompetensi Mentee Bidang
-        $competencyRadar = $this->resolveCompetencyRadar($penempatanIds);
-
-        // 11. Deteksi Mentee Berisiko (Early Warning)
+        // 9. Deteksi Mentee Berisiko (Early Warning)
         $menteeAtRiskList = $this->resolveMenteeAtRiskList($menteeAktifList);
 
-        // 12. Agenda Penjadwalan Mentoring Mendatang
-        $agendaQuery = AgendaBimbingan::with(['penempatan.peserta.profil'])
-            ->where('tgl_bimbingan', '>=', Carbon::today()->toDateString())
-            ->where('status', '!=', 'dibatalkan');
-        if (! $user->isAdmin() && ! $user->isSuperAdmin()) {
-            $agendaQuery->where('pembimbing_id', $user->id);
-        }
-        $upcomingAgendaBimbingan = $agendaQuery->orderBy('tgl_bimbingan', 'asc')
-            ->orderBy('jam_mulai', 'asc')
-            ->take(5)
-            ->get();
-
-        // 13. Aktivitas Mentoring Minggu Ini
-        $aktivitasMingguIni = $this->resolveAktivitasMingguIni($allPendingLogbooks, $allPendingProgresLogs, $upcomingAgendaBimbingan);
+        // 12. Aktivitas Mentoring Minggu Ini
+        $aktivitasMingguIni = $this->resolveAktivitasMingguIni($allPendingLogbooks, $allPendingProgresLogs);
 
         // 14. Aktivitas Logbook Mingguan (7 Hari: Sen - Min) untuk Zenius Bar Chart (1 Single Query)
         $startOfWeek = Carbon::today()->startOfWeek();
@@ -178,11 +159,8 @@ class PembimbingDashboardMetricsService
             'menteeAktifList' => $menteeAktifList,
             'penempatanList' => $menteeAktifList,
             'allPenempatanList' => $allPenempatanList,
-            'recentNilaiRevisions' => $recentNilaiRevisions,
             'pembimbingBidang' => $user->bidang?->nama_bidang ?? 'Dinas Kominfo Sleman',
-            'competencyRadar' => $competencyRadar,
             'menteeAtRiskList' => $menteeAtRiskList,
-            'upcomingAgendaBimbingan' => $upcomingAgendaBimbingan,
             'aktivitasMingguIni' => $aktivitasMingguIni,
         ];
     }
@@ -344,14 +322,6 @@ class PembimbingDashboardMetricsService
         return $counts;
     }
 
-    /**
-     * @param  array<int>  $penempatanIds
-     */
-    protected function resolveCompetencyRadar(array $penempatanIds): Collection
-    {
-        return collect();
-    }
-
     protected function resolveMenteeAtRiskList(Collection $menteeAktifList): Collection
     {
         $atRisk = collect();
@@ -380,7 +350,7 @@ class PembimbingDashboardMetricsService
         return $atRisk->sortByDesc(fn ($item) => $item['risk_level'] === 'Tinggi' ? 2 : 1)->values();
     }
 
-    protected function resolveAktivitasMingguIni(Collection $allPendingLogbooks, Collection $allPendingProgresLogs, Collection $upcomingAgendaBimbingan): Collection
+    protected function resolveAktivitasMingguIni(Collection $allPendingLogbooks, Collection $allPendingProgresLogs): Collection
     {
         $aktivitas = collect();
 
@@ -405,18 +375,6 @@ class PembimbingDashboardMetricsService
                 'badge' => 'Tugas',
                 'badge_color' => '#2563EB',
                 'badge_bg' => '#EFF6FF',
-            ]);
-        }
-
-        foreach ($upcomingAgendaBimbingan->take(3) as $ag) {
-            $aktivitas->push([
-                'tipe' => 'agenda',
-                'judul' => 'Agenda Mentoring: '.($ag->topik ?? 'Bimbingan Lapangan'),
-                'keterangan' => ($ag->penempatan?->peserta?->nama ?? 'Peserta').' • Jam '.($ag->jam_mulai ?? '09:00').' WIB',
-                'waktu' => $ag->created_at ?? now(),
-                'badge' => 'Agenda',
-                'badge_color' => '#059669',
-                'badge_bg' => '#ECFDF5',
             ]);
         }
 

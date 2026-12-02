@@ -19,7 +19,6 @@ use App\Models\Penempatan;
 use App\Models\PesertaProfil;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -50,7 +49,6 @@ class AdminAdministrasiExportFeatureTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->bidang = Bidang::create([
             'nama_bidang' => 'Aplikasi Informatika (EGOV)',

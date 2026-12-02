@@ -20,7 +20,6 @@ use App\Models\PesertaProfil;
 use App\Models\Tugas;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -59,7 +58,6 @@ class AdminArsipPesertaKonektivitasEndToEndTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->admin = User::factory()->create([
             'nama' => 'Admin Verifikator Sleman',

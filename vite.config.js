@@ -61,7 +61,6 @@ export default defineConfig({
                 'resources/js/pages/superadmin/staf-index.js',
                 'resources/js/pages/superadmin/pengaturan.js',
                 'resources/js/pages/superadmin/backup-index.js',
-                'resources/js/pages/superadmin/cms-builder.js',
                 'resources/js/pages/superadmin/site-editor/editor-app.js',
                 'resources/js/pages/superadmin/role-index.js',
                 'resources/js/pages/superadmin/slot-khusus.js',

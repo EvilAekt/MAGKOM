@@ -112,11 +112,6 @@
                             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                             <span>{{ __('Menunggu Verifikasi Admin') }}</span>
                         </div>
-                    @elseif($valStatus === 'waiting_list')
-                        <div class="active-badge-gold" style="background: #EFF6FF; color: #1E40AF;">
-                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                            <span>{{ __('Waiting List (Antrean)') }}</span>
-                        </div>
                     @elseif($valStatus === 'perlu_perbaikan')
                         <div class="active-badge-gold" style="background: #FEF2F2; color: #B91C1C;">
                             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
@@ -236,7 +231,7 @@
                             <div class="kuota-card-info">
                                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
                                     <x-gentelella.badge variant="{{ $sisaKursi > 0 ? 'success' : 'warning' }}" style="font-size: 0.6875rem;">
-                                        {{ $sisaKursi > 0 ? __('✓ Kuota Tersedia') : __('Penuh (Waiting List)') }}
+                                        {{ $sisaKursi > 0 ? __('✓ Kuota Tersedia') : __('Kuota Penuh') }}
                                     </x-gentelella.badge>
                                     <div style="display: inline-flex; align-items: center; gap: 5px; font-size: 0.6875rem; font-weight: 700; color: #02275D; background: rgba(2, 39, 93, 0.06); border: 1px solid rgba(2, 39, 93, 0.18); padding: 2px 8px; border-radius: 6px;">
                                         <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
@@ -349,7 +344,7 @@
                                 <div>
                                     @if($val === 'diterima')
                                         <span class="riwayat-status-pill-soft status-diterima">{{ __('Diterima') }}</span>
-                                    @elseif(in_array($val, ['diajukan', 'waiting_list']))
+                                    @elseif($val === 'diajukan')
                                         <span class="riwayat-status-pill-soft status-diajukan">{{ __('Menunggu Verifikasi') }}</span>
                                     @elseif($val === 'perlu_perbaikan')
                                         <span class="riwayat-status-pill-soft status-perbaikan">{{ __('Perlu Perbaikan') }}</span>
@@ -447,7 +442,7 @@
                                     data-bulan-mulai="{{ $bulanMulaiIso }}"
                                     {{ old('kuota_id', $preselectedKuotaId ?? request('kuota')) == $kuota->id ? 'selected' : '' }}>
                                 {{ $kuota->bulanMagang?->bulan_mulai?->translatedFormat('F Y') }}
-                                ({{ $sisa > 0 ? "Tersisa {$sisa} kursi" : __('Penuh (Waiting List)') }})
+                                ({{ $sisa > 0 ? "Tersisa {$sisa} kursi" : __('Kuota Penuh') }})
                             </option>
                         @endforeach
                     </select>

@@ -10,7 +10,6 @@ use App\Enums\RoleEnum;
 use App\Enums\StatusPendaftaranEnum;
 use App\Enums\StatusPenempatanEnum;
 use App\Enums\SumberPenempatanEnum;
-use App\Models\AgendaBimbingan;
 use App\Models\Bidang;
 use App\Models\BulanMagang;
 use App\Models\Jurusan;
@@ -114,7 +113,7 @@ final class AdvancedThreePillarsDashboardTest extends TestCase
     }
 
     // =========================================================================
-    // PILAR 1: DASHBOARD ADMINISTRASI & HUB SERTIFIKAT KELULUSAN
+    // PILAR 1: DASHBOARD ADMINISTRASI & MONITORING OFFBOARDING
     // =========================================================================
 
     public function test_admin_dashboard_displays_sla_breached_and_upcoming_offboarding(): void
@@ -157,10 +156,10 @@ final class AdvancedThreePillarsDashboardTest extends TestCase
     // PILAR 2: DASHBOARD PEMBIMBING DENGAN RADAR CAPAIAN & MONITORING
     // =========================================================================
 
-    public function test_pembimbing_dashboard_displays_competency_radar_and_mentee_agenda(): void
+    public function test_pembimbing_dashboard_displays_active_mentoring_metrics(): void
     {
         $peserta = $this->createPeserta('Mentee Radar', 'radar@ugm.ac.id');
-        $penempatan = Penempatan::create([
+        Penempatan::create([
             'peserta_id' => $peserta->id,
             'pembimbing_id' => $this->pembimbing1->id,
             'bidang_id' => $this->bidang->id,
@@ -172,22 +171,12 @@ final class AdvancedThreePillarsDashboardTest extends TestCase
             'status' => StatusPenempatanEnum::Aktif,
         ]);
 
-        AgendaBimbingan::create([
-            'penempatan_id' => $penempatan->id,
-            'pembimbing_id' => $this->pembimbing1->id,
-            'judul_kegiatan' => 'Mentoring Rutin Hari Jumat',
-            'tipe' => 'tatap_muka',
-            'tgl_bimbingan' => now()->addDay()->toDateString(),
-            'jam_mulai' => '08:30',
-            'status' => 'terjadwal',
-        ]);
-
         $response = $this->actingAs($this->pembimbing1)->get(route('pembimbing.dashboard'));
 
         $response->assertOk();
-        $response->assertSee('Radar Capaian Kompetensi Mentee Bidang');
-        $response->assertSee('Agenda Mentoring');
-        $response->assertSee('Mentoring Rutin Hari Jumat');
+        $response->assertSee('Beban Mentee Aktif');
+        $response->assertSee('Progres Tugas');
+        $response->assertDontSee('Radar Capaian Kompetensi Mentee Bidang');
     }
 
     // =========================================================================

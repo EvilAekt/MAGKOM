@@ -17,7 +17,6 @@ use App\Models\User;
 use App\Queries\Admin\Pendaftaran\PendaftaranIndexQuery;
 use Carbon\CarbonInterface;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -38,7 +37,6 @@ class AdminSlaWorkingDaysTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->jurusan = Jurusan::create([
             'nama_jurusan' => 'Teknik Informatika',

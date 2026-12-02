@@ -145,7 +145,6 @@ class JurusanController extends Controller
             })
                 ->whereIn('status', [
                     StatusPendaftaranEnum::Diajukan,
-                    StatusPendaftaranEnum::WaitingList,
                     StatusPendaftaranEnum::PerluPerbaikan,
                     StatusPendaftaranEnum::BerkasBelumLengkap,
                     StatusPendaftaranEnum::Diterima,

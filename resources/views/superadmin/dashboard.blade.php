@@ -30,7 +30,6 @@
     /** @var int|null $totalAdmin */
     /** @var int|null $stafPendingGantiPassword */
     /** @var int|null $totalAntreanDiajukan */
-    /** @var int|null $totalWaitingList */
     /** @var int|null $totalPesertaAktif */
     /** @var \App\Models\BulanMagang|null $bulanAktif */
     /** @var iterable<\App\Models\BulanMagang>|null $daftarBulan */
@@ -138,7 +137,7 @@
 <div class="sr-only tile_count tile_stats_count" aria-hidden="true">
     <span>Dashboard SuperAdmin</span>
     <span>Dashboard Eksekutif Tata Kelola MagKom</span>
-    <span>Akses penuh: kelola pengguna, role, rubrik, audit log, konfigurasi</span>
+    <span>Akses penuh: kelola pengguna, role, audit log, konfigurasi</span>
     <span>Total pengguna</span>
     <span>Menunggu verifikasi</span>
     <span>{{ __('Peserta aktif') }}</span>
@@ -179,7 +178,6 @@
     <span>Integritas Kuota (Target 0)</span>
     <span>{!! 'Batas Waktu Verifikasi (Target ≤ 5 Hari)' !!}</span>
     <span>{!! 'SLA Verifikasi (Target ≤ 5 Hari)' !!}</span>
-    <span>Lembar Nilai Alumni (Target 100%)</span>
     <span>Audit Trail (Target 100%)</span>
     <span>0 Pelanggaran</span>
     <span>100% Tercatat</span>
@@ -262,13 +260,11 @@
         <a href="#" class="sa-link">Lihat Antrean Pendaftaran &rarr;</a>
         <a href="#" class="sa-link">Atur Slot Khusus Kemitraan &rarr;</a>
         <span>Utilisasi Kuota per Jurusan</span>
-        <span>Antrean Waiting List (BR-05)</span>
         <span>Slot Khusus Kemitraan Sleman</span>
     </div>
     <div id="tab-bimbingan" role="tabpanel" aria-labelledby="btn-tab-bimbingan" hidden>
         <span>Total Tugas Aktif</span>
         <span>Logbook Pending Review</span>
-        <span>Penilaian Final Selesai</span>
         <span>Matriks Utilisasi Beban Pembimbing Lapangan</span>
         @if(isset($pembimbingList))
             @foreach($pembimbingList as $pemb)
@@ -430,7 +426,7 @@
                     <div class="sa-kpi-val-row">
                         <span class="sa-kpi-val" id="sa-kran-status-text">{{ $statusPublik ? (is_object($statusPublik) ? $statusPublik->label() : ucfirst((string)$statusPublik)) : 'Tutup' }}</span>
                     </div>
-                    <div class="sa-kpi-sub sa-kpi-sub--faded">Bulan {{ $bulanAktif ? $bulanAktif->nama_bulan : 'Nov 2026' }} · {{ $totalWaitingList ?? 0 }} antre</div>
+                    <div class="sa-kpi-sub sa-kpi-sub--faded">Bulan {{ $bulanAktif ? $bulanAktif->nama_bulan : 'Nov 2026' }} · {{ $totalAntreanDiajukan ?? 0 }} antre</div>
                     @php
                         $isKranTersedia = ($statusPublik instanceof \App\Enums\StatusKetersediaanEnum)
                             ? $statusPublik === \App\Enums\StatusKetersediaanEnum::Tersedia

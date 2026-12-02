@@ -54,7 +54,7 @@ class PeriodeKuotaSeeder extends Seeder
                 ],
                 [
                     'jumlah' => 5,
-                    'terisi' => str_contains($jurusan->nama_jurusan, 'TKJ') ? 5 : 2, // TKJ dibuat penuh untuk menguji kondisi Waiting List
+                    'terisi' => str_contains($jurusan->nama_jurusan, 'TKJ') ? 5 : 2, // TKJ dibuat penuh untuk simulasi kuota penuh
                     'aktif' => true,
                 ]
             );

@@ -15,7 +15,6 @@ use App\Enums\StatusReviewProgresEnum;
 use App\Enums\StatusTugasEnum;
 use App\Enums\SumberPenempatanEnum;
 use App\Enums\TipeAuditEnum;
-use App\Models\AgendaBimbingan;
 use App\Models\AuditLog;
 use App\Models\Bidang;
 use App\Models\BulanMagang;
@@ -413,22 +412,22 @@ class ProductionRealisticDataSeeder extends Seeder
 
         // =========================================================================
         // 5. COHORT A: ALUMNI MAGANG LULUS (BATCH AGUSTUS - OKTOBER 2026)
-        // 10 Peserta Lulus Sempurna dengan Nilai Final, Logbook Penuh, dan Sertifikat
+        // 10 Peserta Selesai Magang dengan Logbook Penuh dan Surat Selesai
         // =========================================================================
         $alumniData = [
-            ['Anisa Rahmawati', 'anisa.rahma@gmail.com', 'Universitas Gadjah Mada', $jTI, JenjangEnum::S1, '21/478201/TK/52100', $bidangEgov, $pembimbingEgov1, 92.5, 'A'],
-            ['Bayu Setiawan', 'bayu.setiawan@gmail.com', 'Universitas Negeri Yogyakarta', $jIK, JenjangEnum::S1, '21208144012', $bidangIkp, $pembimbingIkp1, 88.0, 'A'],
-            ['Citra Dewi Permata', 'citra.dewi@gmail.com', 'UPN Veteran Yogyakarta', $jSI, JenjangEnum::S1, '123210044', $bidangEgov, $pembimbingEgov2, 90.0, 'A'],
-            ['Dicki Wahyudi', 'dicki.wahyudi@gmail.com', 'SMK Negeri 2 Depok Sleman', $jTKJ, JenjangEnum::Smk, '0065432190', $bidangIti, $pembimbingIti, 87.5, 'A'],
-            ['Erna Fatmawati', 'erna.fatmawati@gmail.com', 'Universitas Amikom Yogyakarta', $jDKV, JenjangEnum::S1, '21.11.4120', $bidangIkp, $pembimbingIkp2, 85.0, 'A'],
-            ['Fajar Ramadhan', 'fajar.ramadhan@gmail.com', 'Universitas Islam Indonesia', $jTI, JenjangEnum::S1, '21523044', $bidangEgov, $pembimbingEgov1, 94.0, 'A'],
-            ['Gita Novitasari', 'gita.novita@gmail.com', 'SMK Negeri 1 Sleman', $jAP, JenjangEnum::Smk, '0078901234', $bidangSekretariat, $pembimbingSekretariat, 86.0, 'A'],
-            ['Hasan Basri', 'hasan.basri@gmail.com', 'UIN Sunan Kalijaga', $jIK, JenjangEnum::S1, '21102040055', $bidangIkp, $pembimbingIkp1, 79.5, 'B'],
-            ['Intan Permatasari', 'intan.permata@gmail.com', 'Universitas Sanata Dharma', $jTI, JenjangEnum::S1, '215314012', $bidangIti, $pembimbingIti, 83.0, 'B'],
-            ['Joko Prasetyo', 'joko.prasetyo@gmail.com', 'UPN Veteran Yogyakarta', $jSI, JenjangEnum::S1, '123210089', $bidangEgov, $pembimbingEgov2, 89.0, 'A'],
+            ['Anisa Rahmawati', 'anisa.rahma@gmail.com', 'Universitas Gadjah Mada', $jTI, JenjangEnum::S1, '21/478201/TK/52100', $bidangEgov, $pembimbingEgov1],
+            ['Bayu Setiawan', 'bayu.setiawan@gmail.com', 'Universitas Negeri Yogyakarta', $jIK, JenjangEnum::S1, '21208144012', $bidangIkp, $pembimbingIkp1],
+            ['Citra Dewi Permata', 'citra.dewi@gmail.com', 'UPN Veteran Yogyakarta', $jSI, JenjangEnum::S1, '123210044', $bidangEgov, $pembimbingEgov2],
+            ['Dicki Wahyudi', 'dicki.wahyudi@gmail.com', 'SMK Negeri 2 Depok Sleman', $jTKJ, JenjangEnum::Smk, '0065432190', $bidangIti, $pembimbingIti],
+            ['Erna Fatmawati', 'erna.fatmawati@gmail.com', 'Universitas Amikom Yogyakarta', $jDKV, JenjangEnum::S1, '21.11.4120', $bidangIkp, $pembimbingIkp2],
+            ['Fajar Ramadhan', 'fajar.ramadhan@gmail.com', 'Universitas Islam Indonesia', $jTI, JenjangEnum::S1, '21523044', $bidangEgov, $pembimbingEgov1],
+            ['Gita Novitasari', 'gita.novita@gmail.com', 'SMK Negeri 1 Sleman', $jAP, JenjangEnum::Smk, '0078901234', $bidangSekretariat, $pembimbingSekretariat],
+            ['Hasan Basri', 'hasan.basri@gmail.com', 'UIN Sunan Kalijaga', $jIK, JenjangEnum::S1, '21102040055', $bidangIkp, $pembimbingIkp1],
+            ['Intan Permatasari', 'intan.permata@gmail.com', 'Universitas Sanata Dharma', $jTI, JenjangEnum::S1, '215314012', $bidangIti, $pembimbingIti],
+            ['Joko Prasetyo', 'joko.prasetyo@gmail.com', 'UPN Veteran Yogyakarta', $jSI, JenjangEnum::S1, '123210089', $bidangEgov, $pembimbingEgov2],
         ];
 
-        foreach ($alumniData as $idx => [$nama, $email, $kampus, $jur, $jenjang, $nim, $bidang, $pembimbing, $nilaiAkhir, $predikat]) {
+        foreach ($alumniData as $idx => [$nama, $email, $kampus, $jur, $jenjang, $nim, $bidang, $pembimbing]) {
             $user = $buatPeserta($nama, $email, $kampus, $jur, $jenjang, $nim, false);
 
             $kuotaLalu = Kuota::firstOrCreate(
@@ -717,7 +716,7 @@ class ProductionRealisticDataSeeder extends Seeder
         // =========================================================================
         // 8. COHORT C: CALON PESERTA / ANTREAN PENDAFTARAN (DESEMBER 2026 & JANUARI 2027)
         // 16 Pendaftar dengan Ragam Status Nyata (Diajukan, SLA Kritis, Perlu Perbaikan,
-        // Waiting List, Diterima, Ditolak)
+        // Diterima, Ditolak)
         // =========================================================================
         $kuotaDesTI = Kuota::where('bulan_magang_id', $bulanDesember->id)->where('jurusan_id', $jTI->id)->first();
         $kuotaDesSI = Kuota::where('bulan_magang_id', $bulanDesember->id)->where('jurusan_id', $jSI->id)->first() ?? $kuotaDesTI;
@@ -742,10 +741,10 @@ class ProductionRealisticDataSeeder extends Seeder
             ['Hesti Purwanti', 'hesti.purwanti@gmail.com', 'UPN Veteran Yogyakarta', $jSI, JenjangEnum::S1, '123230055', StatusPendaftaranEnum::PerluPerbaikan, $now->copy()->subDays(4), $now->copy()->subDays(2), 'Scan transkrip nilai akademik terpotong pada bagian IPK kumulatif. Harap unggah scan dokumen utuh beresolusi tinggi.', $kuotaDesSI],
             ['Irfan Hakim', 'irfan.hakim@gmail.com', 'UIN Sunan Kalijaga', $jIK, JenjangEnum::S1, '23102040019', StatusPendaftaranEnum::PerluPerbaikan, $now->copy()->subDays(3), $now->copy()->subDay(), 'Proposal magang belum menyertakan rencana topik atau pembagian tugas yang diharapkan. Mohon lengkapi sesuai template dinas.', $kuotaDesIK],
 
-            // 10-12. Waiting List (Antrean Cadangan karena Kuota Jurusan Terisi Penuh)
-            ['Jasmine Azzahra', 'jasmine.azzahra@gmail.com', 'Universitas Gadjah Mada', $jTI, JenjangEnum::S1, '23/502345/TK/56001', StatusPendaftaranEnum::WaitingList, $now->copy()->subDays(8), $now->copy()->subDays(5), 'Kuota umum jurusan Teknik Informatika telah terpenuhi. Anda ditempatkan pada antrean cadangan (Waiting List) prioritas #1.', $kuotaDesTI],
-            ['Kurnia Sandi', 'kurnia.sandi@gmail.com', 'Universitas Negeri Yogyakarta', $jTI, JenjangEnum::S1, '23537144050', StatusPendaftaranEnum::WaitingList, $now->copy()->subDays(7), $now->copy()->subDays(4), 'Antrean cadangan (Waiting List) prioritas #2.', $kuotaDesTI],
-            ['Lutfi Ardiansyah', 'lutfi.ardiansyah@gmail.com', 'SMK Negeri 2 Depok Sleman', $jTKJ, JenjangEnum::Smk, '0075432199', StatusPendaftaranEnum::WaitingList, $now->copy()->subDays(9), $now->copy()->subDays(6), 'Antrean cadangan (Waiting List) jurusan TKJ prioritas #1.', $kuotaDesTKJ],
+            // 10-12. Diajukan / Ditolak (Tambahan Sampel Antrean & Kuota Penuh)
+            ['Jasmine Azzahra', 'jasmine.azzahra@gmail.com', 'Universitas Gadjah Mada', $jTI, JenjangEnum::S1, '23/502345/TK/56001', StatusPendaftaranEnum::Diajukan, $now->copy()->subDays(2), null, null, $kuotaDesTI],
+            ['Kurnia Sandi', 'kurnia.sandi@gmail.com', 'Universitas Negeri Yogyakarta', $jTI, JenjangEnum::S1, '23537144050', StatusPendaftaranEnum::Diajukan, $now->copy()->subDays(1), null, null, $kuotaDesTI],
+            ['Lutfi Ardiansyah', 'lutfi.ardiansyah@gmail.com', 'SMK Negeri 2 Depok Sleman', $jTKJ, JenjangEnum::Smk, '0075432199', StatusPendaftaranEnum::Ditolak, $now->copy()->subDays(9), $now->copy()->subDays(6), 'Kuota pendaftaran jurusan TKJ pada periode ini telah terpenuhi.', $kuotaDesTKJ],
 
             // 13-14. Diterima (Lolos Seleksi Berkas, Menunggu Alokasi Penempatan Bidang oleh Admin)
             ['Mira Kartika', 'mira.kartika@gmail.com', 'UPN Veteran Yogyakarta', $jSI, JenjangEnum::S1, '123230088', StatusPendaftaranEnum::Diterima, $now->copy()->subDays(10), $now->copy()->subDays(2), 'Selamat! Berkas terverifikasi memenuhi kriteria. Menunggu penetapan bidang dan pembimbing lapangan.', $kuotaDesSI],
@@ -841,41 +840,7 @@ class ProductionRealisticDataSeeder extends Seeder
         );
 
         // =========================================================================
-        // 10. AGENDA BIMBINGAN TERPADU (SELESAI & TERJADWAL)
-        // =========================================================================
-        $penempatanAktif = Penempatan::where('status', StatusPenempatanEnum::Aktif)->get();
-        foreach ($penempatanAktif->take(8) as $idx => $p) {
-            // Agenda yang sudah selesai
-            AgendaBimbingan::updateOrCreate(
-                ['penempatan_id' => $p->id, 'judul_kegiatan' => 'Briefing Awal & Workplan'],
-                [
-                    'pembimbing_id' => $p->pembimbing_id,
-                    'tipe' => 'tatap_muka',
-                    'tgl_bimbingan' => Carbon::parse($p->tgl_mulai)->addDays(3)->toDateString(),
-                    'jam_mulai' => '09:00',
-                    'lokasi_ruang' => 'Ruang Bimbingan Diskominfo',
-                    'notulensi_arahan' => 'Peserta diarahkan untuk memahami SOP kedinasan, menyelesaikan modul pembelajaran internal, dan menyusun timeline mingguan.',
-                    'status' => 'selesai',
-                ]
-            );
-
-            // Agenda yang terjadwal minggu ini / depan
-            AgendaBimbingan::updateOrCreate(
-                ['penempatan_id' => $p->id, 'judul_kegiatan' => 'Evaluasi Progres Tengah Periode'],
-                [
-                    'pembimbing_id' => $p->pembimbing_id,
-                    'tipe' => 'tatap_muka',
-                    'tgl_bimbingan' => $now->copy()->addDays(rand(2, 7))->toDateString(),
-                    'jam_mulai' => '10:30',
-                    'lokasi_ruang' => 'Lab Komputer Lt. 2 Diskominfo Sleman',
-                    'notulensi_arahan' => 'Mempersiapkan demonstrasi fitur modul, catatan kendala, dan draf bab 3 laporan magang.',
-                    'status' => 'terjadwal',
-                ]
-            );
-        }
-
-        // =========================================================================
-        // 11. AUDIT LOGS REALISTIS (30 HARI TERAKHIR)
+        // 10. AUDIT LOGS REALISTIS (30 HARI TERAKHIR)
         // Mengisi 15 Channel Audit Log Stream SuperAdmin
         // =========================================================================
         $auditSamples = [
@@ -889,7 +854,6 @@ class ProductionRealisticDataSeeder extends Seeder
             [TipeAuditEnum::Aksi, 'logbook', 'info', 'setujui_logbook', 'Logbook', 1, 'Pembimbing menyetujui logbook mingguan peserta.', 'POST', '/pembimbing/logbook/1/setujui', 302],
             [TipeAuditEnum::Aksi, 'penempatan-mentor', 'info', 'selesai_magang', 'Penempatan', 1, 'Pembimbing menyelesaikan masa magang peserta.', 'POST', '/penempatan/1/selesai', 302],
             [TipeAuditEnum::Aksi, 'kuota-periode', 'info', 'update_kuota', 'Kuota', 1, 'Admin memperbarui alokasi kuota jurusan Teknik Informatika periode Desember 2026.', 'PUT', '/admin/kuota/1', 200],
-            [TipeAuditEnum::Aksi, 'penilaian-kinerja', 'info', 'simpan_nilai', 'Penilaian', 1, 'Pembimbing menyimpan lembar nilai akhir magang peserta.', 'POST', '/pembimbing/penilaian', 302],
         ];
 
         for ($i = 0; $i < 40; $i++) {

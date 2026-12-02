@@ -32,8 +32,7 @@ Dokumen ini mendefinisikan spesifikasi kebutuhan fungsional dan aturan bisnis re
 2. **US-PBD-02 (Penerbitan Tugas Mandiri & Batch)**: Sebagai pembimbing, saya ingin menerbitkan tugas proyek bimbingan kepada satu mentee atau secara serentak ke beberapa mentee binaan sekaligus (*batch assignment*) dengan instruksi dan tenggat waktu seragam.
 3. **US-PBD-03 (Review & Validasi Logbook)**: Sebagai pembimbing, saya ingin meninjau isi logbook kegiatan harian mentee dan memberikan status Disetujui atau Perlu Revisi, baik secara individual maupun massal (*bulk review*).
 4. **US-PBD-04 (Penilaian Tugas & Umpan Balik)**: Sebagai pembimbing, saya ingin mengoreksi laporan hasil tugas mentee, memberikan catatan umpan balik, dan menandai status tugas selesai.
-5. **US-PBD-05 (Pengelolaan Agenda Bimbingan)**: Sebagai pembimbing, saya ingin mencatat jadwal pertemuan bimbingan tatap muka atau daring beserta notulensi arahan teknis.
-6. **US-PBD-06 (Ekspor Kinerja & Penyelesaian Magang)**: Sebagai pembimbing, saya ingin mengunduh rekapitulasi laporan kinerja pembimbingan (format Excel, CSV, atau PDF) dan menetapkan kelulusan selesai magang mentee binaan setelah target kerja terpenuhi.
+5. **US-PBD-06 (Ekspor Kinerja & Penyelesaian Magang)**: Sebagai pembimbing, saya ingin mengunduh rekapitulasi laporan kinerja pembimbingan (format Excel, CSV, atau PDF) dan menetapkan kelulusan selesai magang mentee binaan setelah target kerja terpenuhi.
 
 ### 2.3 Admin Verifikator (Administrasi Kominfo)
 1. **US-ADM-01 (Pengawasan Antrean SLA)**: Sebagai admin, saya ingin melihat antrean berkas pendaftaran yang diurutkan berdasarkan kedekatan dengan target batas SLA (5 hari kerja), sehingga berkas tidak terlambat diproses.

@@ -31,7 +31,6 @@ class DashboardMetricsServicesArchitectureTest extends TestCase
 
         $this->assertArrayHasKey('pengajuanMenunggu', $data);
         $this->assertArrayHasKey('perluPerbaikan', $data);
-        $this->assertArrayHasKey('waitingListCount', $data);
         $this->assertArrayHasKey('pesertaAktifCount', $data);
         $this->assertArrayHasKey('pengajuanSlaKritisCount', $data);
         $this->assertArrayHasKey('daftarBulan', $data);
@@ -81,10 +80,7 @@ class DashboardMetricsServicesArchitectureTest extends TestCase
         $this->assertArrayHasKey('pendingLogbooks', $data);
         $this->assertArrayHasKey('offboardingMentees', $data);
         $this->assertArrayHasKey('menteeAktifList', $data);
-        $this->assertArrayHasKey('recentNilaiRevisions', $data);
-        $this->assertArrayHasKey('competencyRadar', $data);
         $this->assertArrayHasKey('menteeAtRiskList', $data);
-        $this->assertArrayHasKey('upcomingAgendaBimbingan', $data);
         $this->assertArrayHasKey('aktivitasMingguIni', $data);
     }
 

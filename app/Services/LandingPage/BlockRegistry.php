@@ -142,7 +142,6 @@ class BlockRegistry
                     'legend_hampir' => 'Tinggal sedikit',
                     'legend_penuh' => 'Penuh',
                     'btn_tersedia' => 'Daftar Sekarang ➔',
-                    'btn_waiting' => 'Daftar Waiting List ➔',
                     'btn_tutup' => 'Pendaftaran Ditutup',
                 ],
                 defaultStyles: [

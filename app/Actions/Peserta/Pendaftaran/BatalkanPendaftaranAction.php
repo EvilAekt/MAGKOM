@@ -35,7 +35,6 @@ class BatalkanPendaftaranAction
                 StatusPendaftaranEnum::BerkasBelumLengkap,
                 StatusPendaftaranEnum::Diajukan,
                 StatusPendaftaranEnum::PerluPerbaikan,
-                StatusPendaftaranEnum::WaitingList,
             ], true)) {
                 throw new DomainException("Pengajuan dengan status {$lockedPendaftaran->status->label()} tidak dapat dibatalkan secara mandiri.");
             }

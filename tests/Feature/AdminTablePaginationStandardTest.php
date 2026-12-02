@@ -18,7 +18,6 @@ use App\Models\Penempatan;
 use App\Models\PesertaProfil;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -45,7 +44,6 @@ class AdminTablePaginationStandardTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->admin = new User;
         $this->admin->nama = 'Admin Pengelola';
@@ -117,7 +115,7 @@ class AdminTablePaginationStandardTest extends TestCase
             $p->bulan_magang_id = $this->bulan->id;
             $p->kuota_id = $this->kuota->id;
             $p->durasi_bulan = 3;
-            $p->status = ($i <= 3) ? StatusPendaftaranEnum::WaitingList : StatusPendaftaranEnum::Diajukan;
+            $p->status = ($i <= 3) ? StatusPendaftaranEnum::PerluPerbaikan : StatusPendaftaranEnum::Diajukan;
             $p->save();
 
             if ($i <= 2) {

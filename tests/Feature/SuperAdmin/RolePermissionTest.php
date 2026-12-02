@@ -87,10 +87,10 @@ class RolePermissionTest extends TestCase
     public function test_superadmin_can_store_new_custom_permission(): void
     {
         $payload = [
-            'nama_modul' => 'Manajemen Sertifikat Elektronik',
-            'slug' => 'sertifikat.elektronik',
-            'kategori' => 'Penilaian',
-            'deskripsi' => 'Pengelolaan penerbitan dan penandatanganan sertifikat kelulusan digital.',
+            'nama_modul' => 'Manajemen Arsip Digital',
+            'slug' => 'arsip.digital',
+            'kategori' => 'Administrasi',
+            'deskripsi' => 'Pengelolaan arsip dokumen dan surat keterangan selesai magang.',
             'roles' => ['superadmin', 'admin'],
         ];
 
@@ -101,12 +101,12 @@ class RolePermissionTest extends TestCase
         $response->assertSessionHas('success');
 
         $this->assertDatabaseHas('permissions', [
-            'nama_modul' => 'Manajemen Sertifikat Elektronik',
-            'slug' => 'sertifikat.elektronik',
+            'nama_modul' => 'Manajemen Arsip Digital',
+            'slug' => 'arsip.digital',
             'is_system' => false,
         ]);
 
-        $permission = Permission::where('slug', 'sertifikat.elektronik')->firstOrFail();
+        $permission = Permission::where('slug', 'arsip.digital')->firstOrFail();
 
         $this->assertDatabaseHas('role_permissions', [
             'role' => 'superadmin',

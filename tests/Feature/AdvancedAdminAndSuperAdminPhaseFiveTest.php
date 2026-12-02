@@ -23,7 +23,6 @@ use App\Models\User;
 use App\Services\DocumentVerificationService;
 use Carbon\Carbon;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -70,7 +69,6 @@ class AdvancedAdminAndSuperAdminPhaseFiveTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->jurusan = Jurusan::create([
             'nama_jurusan' => 'Teknologi Informasi',

@@ -10,10 +10,8 @@
     $isSettingOrProfile = request()->routeIs('*.profil.*') || request()->routeIs('*.pengaturan.*') || request()->routeIs('*.akun.*');
     $isTugas = request()->routeIs('*tugas*');
     $isLogbook = request()->routeIs('*logbook*');
-    $isPenilaian = request()->routeIs('*penilaian*');
     $isPenempatan = request()->routeIs('*penempatan*');
     $isBackup = request()->routeIs('*backup*');
-    $isHealth = request()->routeIs('*health*');
 
     $defaultSuccessTitle = 'Perubahan Berhasil Disimpan';
     if ($isSettingOrProfile) {
@@ -22,14 +20,10 @@
         $defaultSuccessTitle = 'Data Tugas Berhasil Disimpan';
     } elseif ($isLogbook) {
         $defaultSuccessTitle = 'Logbook Berhasil Diperbarui';
-    } elseif ($isPenilaian) {
-        $defaultSuccessTitle = 'Penilaian Magang Tersimpan';
     } elseif ($isPenempatan) {
         $defaultSuccessTitle = 'Data Penempatan Berhasil Diperbarui';
     } elseif ($isBackup) {
         $defaultSuccessTitle = 'Operasi Cadangan Berhasil';
-    } elseif ($isHealth) {
-        $defaultSuccessTitle = 'Uji Sistem Berhasil';
     }
 
     $toastSuccessTitle = session('success_title') ?? $defaultSuccessTitle;

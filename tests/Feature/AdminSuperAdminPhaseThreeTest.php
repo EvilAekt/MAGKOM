@@ -20,7 +20,6 @@ use App\Models\PesertaProfil;
 use App\Models\SlotKhusus;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -47,7 +46,6 @@ class AdminSuperAdminPhaseThreeTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $this->jurusan = Jurusan::create([
             'nama_jurusan' => 'Teknik Komputer dan Jaringan',
@@ -122,9 +120,9 @@ class AdminSuperAdminPhaseThreeTest extends TestCase
     }
 
     /**
-     * AC-04-4 & BR-03: Keputusan verifikasi berkas hanya 'terima' dan 'tolak'; opsi waiting_list ditolak oleh validasi.
+     * AC-04-4 & BR-03: Keputusan verifikasi berkas hanya menerima 'terima' dan 'tolak'; opsi lain ditolak oleh validasi.
      */
-    public function test_admin_cannot_assign_waiting_list_if_quota_available(): void
+    public function test_admin_cannot_assign_invalid_keputusan_status(): void
     {
         $pendaftaran = Pendaftaran::create([
             'user_id' => $this->peserta->id,
@@ -138,8 +136,8 @@ class AdminSuperAdminPhaseThreeTest extends TestCase
 
         $response = $this->actingAs($this->admin)
             ->post(route('admin.pendaftaran.putuskan', $pendaftaran), [
-                'keputusan' => 'waiting_list',
-                'catatan' => 'Pendaftaran dimasukkan ke antrean cadangan.',
+                'keputusan' => 'cadangan',
+                'catatan' => 'Pendaftaran tidak dapat menggunakan status di luar ketentuan.',
             ]);
 
         $response->assertSessionHasErrors(['keputusan']);
@@ -147,9 +145,9 @@ class AdminSuperAdminPhaseThreeTest extends TestCase
     }
 
     /**
-     * AC-04-4 & BR-03: Pada kuota penuh, verifikasi berkas admin hanya mendukung 'tolak' atau 'terima'; opsi waiting_list ditolak validasi.
+     * AC-04-4 & BR-03: Pada kuota penuh, verifikasi berkas admin hanya mendukung 'tolak' atau 'terima'.
      */
-    public function test_admin_can_assign_waiting_list_when_quota_full(): void
+    public function test_admin_can_reject_registration_when_quota_full(): void
     {
         // Penuhkan kuota (5 dari 5)
         $this->kuota->update([
@@ -166,14 +164,6 @@ class AdminSuperAdminPhaseThreeTest extends TestCase
             'status' => StatusPendaftaranEnum::Diajukan,
             'waktu_submit' => now(),
         ]);
-
-        // Input opsi waiting_list ditolak validasi
-        $responseInvalid = $this->actingAs($this->admin)
-            ->post(route('admin.pendaftaran.putuskan', $pendaftaran), [
-                'keputusan' => 'waiting_list',
-                'catatan' => 'Pendaftaran dialihkan ke antrean tunggu karena kuota penuh.',
-            ]);
-        $responseInvalid->assertSessionHasErrors(['keputusan']);
 
         // Admin menolak pendaftaran saat kuota penuh
         $responseTolak = $this->actingAs($this->admin)

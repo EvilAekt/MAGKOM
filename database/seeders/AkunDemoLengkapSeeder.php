@@ -181,7 +181,6 @@ class AkunDemoLengkapSeeder extends Seeder
                 DB::table('pendaftaran')->whereIn('verifikator_id', $otherStaffIds)->update(['verifikator_id' => $admin->id]);
                 DB::table('penempatan')->whereIn('dibuat_oleh', $otherStaffIds)->update(['dibuat_oleh' => $admin->id]);
                 DB::table('penempatan')->whereIn('pembimbing_id', $otherStaffIds)->update(['pembimbing_id' => $pembimbing->id]);
-                DB::table('agenda_bimbingan')->whereIn('pembimbing_id', $otherStaffIds)->update(['pembimbing_id' => $pembimbing->id]);
                 DB::table('tugas_template')->whereIn('pembimbing_id', $otherStaffIds)->update(['pembimbing_id' => $pembimbing->id]);
 
                 // Bersihkan event realtime staf lama
@@ -216,7 +215,6 @@ class AkunDemoLengkapSeeder extends Seeder
 
                 $obsoletePenempatanIds = DB::table('penempatan')->whereIn('peserta_id', $obsoleteUserIds)->pluck('id')->toArray();
                 if (! empty($obsoletePenempatanIds)) {
-                    DB::table('agenda_bimbingan')->whereIn('penempatan_id', $obsoletePenempatanIds)->delete();
                     DB::table('dokumen_verifikasi')->whereIn('penempatan_id', $obsoletePenempatanIds)->delete();
                     DB::table('tugas')->whereIn('penempatan_id', $obsoletePenempatanIds)->delete();
                     DB::table('logbook')->whereIn('penempatan_id', $obsoletePenempatanIds)->delete();

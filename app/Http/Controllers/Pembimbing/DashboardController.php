@@ -22,7 +22,6 @@ class DashboardController extends Controller
      * - Tab 1: Ringkasan Utama (Figma Default Node 560-41611)
      * - Tab 2: Pusat Antrean Reviu Cepat (Action Hub)
      * - Tab 3: Monitoring Mentee 360° & Progres Magang
-     * - Tab 4: Evaluasi Rubrik & Capaian Magang (Masa Tenggang BR-11)
      */
     public function index(Request $request): View|JsonResponse
     {

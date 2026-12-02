@@ -27,7 +27,6 @@ use App\Models\SlotKhusus;
 use App\Models\Tugas;
 use App\Models\User;
 use Database\Seeders\JenisDokumenSeeder;
-use Database\Seeders\RubrikSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -57,7 +56,6 @@ class SuperAdminUnifiedDashboardFeaturesTest extends TestCase
         parent::setUp();
 
         $this->seed(JenisDokumenSeeder::class);
-        $this->seed(RubrikSeeder::class);
 
         $bidang = Bidang::create([
             'nama_bidang' => 'Bidang Aplikasi Informatika',
@@ -269,7 +267,6 @@ class SuperAdminUnifiedDashboardFeaturesTest extends TestCase
         $response->assertSee('Teknik Informatika');
         $response->assertSee('Tinjau & Putuskan', false);
         $response->assertSee('Utilisasi Kuota per Jurusan');
-        $response->assertSee('Antrean Waiting List (BR-05)');
         $response->assertSee('Slot Khusus Kemitraan Sleman');
     }
 
@@ -283,7 +280,7 @@ class SuperAdminUnifiedDashboardFeaturesTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Total Tugas Aktif');
         $response->assertSee('Logbook Pending Review');
-        $response->assertSee('Penilaian Final Selesai');
+        $response->assertDontSee('Penilaian Final Selesai');
         $response->assertSee('Matriks Utilisasi Beban Pembimbing Lapangan');
         $response->assertSee('Pembimbing Lapangan Utama');
         $response->assertSee('1 Mentee');
@@ -419,7 +416,7 @@ class SuperAdminUnifiedDashboardFeaturesTest extends TestCase
         $response->assertSee('PRD Bab 2.3');
         $response->assertSee('Integritas Kuota (Target 0)');
         $response->assertSee('SLA Verifikasi (Target ≤ 5 Hari)', false);
-        $response->assertSee('Lembar Nilai Alumni (Target 100%)');
+        $response->assertDontSee('Lembar Nilai Alumni (Target 100%)');
         $response->assertSee('Audit Trail (Target 100%)');
         $response->assertSee('0 Pelanggaran');
         $response->assertSee('100% Tercatat');

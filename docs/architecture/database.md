@@ -25,7 +25,6 @@ erDiagram
     users ||--o| peserta_profil : "memiliki profil"
     users ||--o{ penempatan : "dibimbing / membimbing"
     users ||--o{ audit_log : "memicu mutasi"
-    users ||--o{ agenda_bimbingan : "membimbing"
 
     bulan_magang ||--o{ kuota : "alokasi periode"
     jurusan ||--o{ kuota : "alokasi kejuruan"
@@ -42,8 +41,7 @@ erDiagram
     jenis_dokumen ||--o{ dokumen : "tipe persyaratan"
 
     penempatan ||--o{ tugas : "diberikan tugas"
-    penempatan ||--o{ logbook : "mengisi presensi harian"
-    penempatan ||--o{ agenda_bimbingan : "jadwal pertemuan"
+    penempatan ||--o{ logbook : "mengisi logbook harian"
     tugas ||--o{ progres_log : "dikumpulkan laporan"
 
     permissions ||--o{ role_permissions : "hak akses modul"
@@ -222,20 +220,6 @@ Penetapan penempatan peserta aktif ke bidang dinas dan pembimbing ASN.
 - `catatan` (TEXT, Nullable)
 - `created_at`, `updated_at` (TIMESTAMP)
 
-### 16. `agenda_bimbingan`
-Jadwal pertemuan dan agenda asistensi teknis antara pembimbing dan mentee.
-- `id` (BIGINT UNSIGNED, PK, Auto Increment)
-- `penempatan_id` (BIGINT UNSIGNED, FK `penempatan.id`, Cascade)
-- `pembimbing_id` (BIGINT UNSIGNED, FK `users.id`, Cascade)
-- `judul_kegiatan` (VARCHAR 150)
-- `tipe` (VARCHAR 20, Default: `tatap_muka`): `tatap_muka`, `daring`.
-- `tgl_bimbingan` (DATE)
-- `jam_mulai` (VARCHAR 10, Default: `09:00`)
-- `lokasi_ruang` (VARCHAR 150, Nullable)
-- `notulensi_arahan` (TEXT, Nullable)
-- `status` (VARCHAR 20, Default: `terjadwal`): `terjadwal`, `terlaksana`, `batal`.
-- `created_at`, `updated_at` (TIMESTAMP)
-
 ### 17. `tugas`
 Instruksi tugas proyek bimbingan terstruktur ber-deadline (individu maupun tim).
 - `id` (BIGINT UNSIGNED, PK, Auto Increment)
@@ -380,3 +364,4 @@ Penyimpanan token API Laravel Sanctum (`id`, `tokenable_type`, `tokenable_id`, `
 | **2026-11-23** | `upgrade_kelompok_tugas_and_penempatan_tables` | Menambahkan `kelompok_anggota.user_id`, `tugas.tipe`, `tugas.kelompok_magang_id`, tabel `tugas_peserta`, serta kolom `file_surat_selesai` dan `tgl_upload_surat_selesai` pada `penempatan`. |
 | **2026-11-23** | `allow_multiple_penempatan_per_pendaftaran_kelompok` | Mengubah unique constraint `penempatan` menjadi composite unique (`pendaftaran_id`, `peserta_id`) agar 1 pendaftaran kelompok menaungi banyak penempatan anggota. |
 | **2026-11-25** | `add_user_id_to_progres_log_and_nullable_penempatan_on_tugas` | Menambahkan `progres_log.user_id` untuk identifikasi pengirim tugas tim dan menjadikan `tugas.penempatan_id` nullable untuk tugas tim murni. |
+| **2026-12-01** | `drop_agenda_bimbingan_table` | Menghapus permanen tabel `agenda_bimbingan` yang telah didecommission. |

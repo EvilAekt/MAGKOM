@@ -223,8 +223,8 @@
                                 <path id="edge-4-diterima" d="M 638 157 V 80 H 735" class="flow-edge-track active" marker-end="url(#arrow-green)" />
                                 <path id="edge-4-diterima-pulse" d="M 638 157 V 80 H 735" class="flow-edge-pulse" />
 
-                                <!-- Branch 2 (Tengah): Kuota Penuh -> Waiting List (X:735, Y:185) -->
-                                <path id="edge-4-waiting" d="M 666 185 H 735" class="flow-edge-track" marker-end="url(#arrow-default)" />
+                                <!-- Branch 2 (Tengah): Kuota Penuh -> Ditolak (X:735, Y:185) -->
+                                <path id="edge-4-ditolak" d="M 666 185 H 735" class="flow-edge-track" marker-end="url(#arrow-default)" />
 
                                 <!-- Branch 3 (Bawah): Berkas Kurang -> Perlu Perbaikan (X:735, Y:290) -->
                                 <path id="edge-4-perbaikan" d="M 638 213 V 290 H 735" class="flow-edge-track" marker-end="url(#arrow-loopback)" />
@@ -343,14 +343,14 @@
                                 </div>
                             </div>
 
-                            <!-- Outcome Branch 2: Waiting List (Pill Biru) -->
-                            <div id="node-waiting" class="flow-node-item flow-node-pill waiting svg-node-group" style="left: 735px; top: 160px; width: 130px;" data-node="waiting" tabindex="0" role="button" aria-label="Keputusan: Waiting List">
+                            <!-- Outcome Branch 2: Ditolak (Pill Biru) -->
+                            <div id="node-ditolak" class="flow-node-item flow-node-pill ditolak svg-node-group" style="left: 735px; top: 160px; width: 130px;" data-node="ditolak" tabindex="0" role="button" aria-label="Keputusan: Ditolak">
                                 <div class="selection-handle tl"></div><div class="selection-handle tr"></div><div class="selection-handle bl"></div><div class="selection-handle br"></div>
                                 <div class="port-anchor" style="left: -4px; top: 50%; transform: translateY(-50%); background:#3B82F6;"></div>
-                                <svg class="flow-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                <svg class="flow-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
                                 <div>
-                                    <div class="flow-pill-text">Waiting List</div>
-                                    <div class="flow-pill-sub">Antrean FIFO</div>
+                                    <div class="flow-pill-text">Ditolak</div>
+                                    <div class="flow-pill-sub">Kuota Penuh</div>
                                 </div>
                             </div>
 
@@ -547,10 +547,10 @@
                     </div>
                     <div class="timeline-step-card" style="border-left: 4px solid #3B82F6;">
                         <div class="timeline-step-top">
-                            <span class="timeline-step-badge" style="background:#EFF6FF;color:#1E40AF;">Status: Waiting List</span>
+                            <span class="timeline-step-badge" style="background:#EFF6FF;color:#1E40AF;">Status: Ditolak</span>
                         </div>
-                        <h4>Antrean Prioritas FIFO</h4>
-                        <p>Jika kuota penuh, peserta masuk antrean dan otomatis naik status jika ada pembatalan.</p>
+                        <h4>Kuota Periode Penuh</h4>
+                        <p>Jika kuota periode berjalan penuh, permohonan ditutup dengan catatan alasan dan peserta dapat memilih periode berikutnya.</p>
                     </div>
                     <div class="timeline-step-card" style="border-left: 4px solid #DC2626;">
                         <div class="timeline-step-top">
@@ -635,11 +635,11 @@
 
                 <div class="faq-item">
                     <button type="button" class="faq-question-btn" data-toggle="faq">
-                        <span>Bagaimana mekanisme antrean Waiting List jika kuota penuh?</span>
+                        <span>Bagaimana jika kuota pendaftaran pada periode yang dipilih sudah penuh?</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="faq-answer">
-                        Sistem menggunakan prinsip <strong>First-Come First-Served (FIFO)</strong>. Jika kuota utama terisi penuh, pengajuan Anda akan dimasukkan ke antrean cadangan. Bila ada peserta yang mengundurkan diri atau ditolak verifikasinya, antrean teratas otomatis naik menjadi penerima kuota.
+                        Kuota tiap jurusan dikunci secara otomatis sesuai pagu periode berjalan (<strong>First-Come First-Served</strong>). Jika kuota suatu periode sudah penuh, Anda dapat memilih periode bulan berikutnya yang masih tersedia atau memantau pembukaan kuota terbaru di halaman utama.
                     </div>
                 </div>
 

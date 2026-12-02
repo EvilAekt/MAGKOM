@@ -97,8 +97,6 @@ class LaporanKinerjaService
             ? round(($totalTugasSelesai / $totalTugasDiberikan) * 100, 1)
             : 0.0;
 
-        $rataRataNilai = 0.0;
-
         // 2. Format rekapitulasi per mentee dengan paginasi server-side
         $perPage = $request->integer('per_page', 5);
         if (! in_array($perPage, [5, 10, 25], true)) {
@@ -125,8 +123,6 @@ class LaporanKinerjaService
                     'total_logbook' => $totalLogbook,
                     'logbook_reviewed' => $logbookReviewed,
                     'durasi_hari' => $durasiHari,
-                    'nilai_akhir' => null,
-                    'predikat' => null,
                     'status' => $p->status,
                 ];
             });
@@ -155,7 +151,6 @@ class LaporanKinerjaService
             'totalTugasDiberikan' => $totalTugasDiberikan,
             'totalTugasSelesai' => $totalTugasSelesai,
             'rasioTugasSelesai' => $rasioTugasSelesai,
-            'rataRataNilai' => $rataRataNilai,
             'rekapMentees' => $rekapMentees,
             'pembimbingUser' => $user,
             'penempatanOptions' => $penempatanOptions,

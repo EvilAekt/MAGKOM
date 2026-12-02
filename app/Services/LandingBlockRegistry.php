@@ -117,7 +117,7 @@ class LandingBlockRegistry
                 'id' => 'pattern-features-trio',
                 'name' => 'Tiga Kartu Keunggulan Program',
                 'category' => 'Konten',
-                'description' => 'Tiga kartu sorotan fasilitas magang: mentor ASN, fasilitas kantor, sertifikat resmi.',
+                'description' => 'Tiga kartu sorotan fasilitas magang: mentor ASN, fasilitas kantor, dan surat keterangan resmi.',
                 'blocks' => [
                     [
                         'type' => 'features',

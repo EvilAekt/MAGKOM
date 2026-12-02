@@ -177,7 +177,6 @@
                         'diterima' => 'badge-diterima',
                         'diajukan' => 'badge-diajukan',
                         'perlu_perbaikan' => 'badge-perbaikan',
-                        'waiting_list' => 'badge-waiting',
                         'ditolak' => 'badge-ditolak',
                         'dibatalkan' => 'badge-dibatalkan',
                         default => 'badge-diajukan',

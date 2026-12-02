@@ -12,7 +12,7 @@
 
     @php
         $val = $pendaftaran->status->value ?? (string)$pendaftaran->status;
-        $bisaBatal = in_array($val, ['berkas_belum_lengkap', 'diajukan', 'perlu_perbaikan', 'waiting_list']);
+        $bisaBatal = in_array($val, ['berkas_belum_lengkap', 'diajukan', 'perlu_perbaikan']);
         $bisaUnggah = in_array($val, ['berkas_belum_lengkap', 'perlu_perbaikan']);
 
         $isKelompok = ($pendaftaran->tipe === 'kelompok' || $pendaftaran->kelompok_magang_id !== null);
@@ -132,7 +132,7 @@
 
             <div class="stepper-line {{ !in_array($val, ['berkas_belum_lengkap']) ? 'completed' : '' }}" aria-hidden="true"></div>
 
-            <div class="stepper-step-modern {{ in_array($val, ['diajukan', 'waiting_list']) ? 'active' : (in_array($val, ['perlu_perbaikan', 'diterima', 'ditolak']) ? 'completed' : '') }}">
+            <div class="stepper-step-modern {{ $val === 'diajukan' ? 'active' : (in_array($val, ['perlu_perbaikan', 'diterima', 'ditolak']) ? 'completed' : '') }}">
                 <div class="stepper-circle-modern">
                     @if(in_array($val, ['perlu_perbaikan', 'diterima', 'ditolak']))
                         <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>

@@ -20,7 +20,6 @@
     $peserta = $penempatan->peserta;
     $profil = $peserta?->profil;
     $pembimbing = $penempatan->pembimbing;
-    $penilaian = $penempatan->penilaian;
     $namaPeserta = $peserta?->nama ?? __('Alumni');
     $initials = collect(explode(' ', $namaPeserta))->take(2)->map(fn($w) => strtoupper(substr($w, 0, 1)))->join('');
     $pembimbingInitials = collect(explode(' ', $pembimbing?->nama ?? __('Pembimbing')))->take(2)->map(fn($w) => strtoupper(substr($w, 0, 1)))->join('');
@@ -139,7 +138,7 @@
             color="amber"
             trendType="warning"
             trendDirection="up"
-            :trendText="__('Presensi')"
+            :trendText="__('Logbook')"
             :subText="__('Aktivitas Terbimbing Dinas')"
             :sparkBars="[15, 30, 50, 70, 85, 95]">
             <x-slot:icon>
