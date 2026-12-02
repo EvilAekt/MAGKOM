@@ -22,10 +22,7 @@
     <!-- Gentelella Theme CSS -->
     <link rel="stylesheet" href="{{ asset('css/gentelella-theme.css') }}?v={{ file_exists(public_path('css/gentelella-theme.css')) ? (string) filemtime(public_path('css/gentelella-theme.css')) : '1.0' }}">
 
-    <!-- Dashboard Cockpit Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('css/dashboard-cockpit-unified.css') }}">
-
-    <!-- Vite Asset Pipeline (PRD-TASK-VITE-01) -->
+    <!-- Vite Asset Pipeline (PRD-TASK-VITE-01; dashboard-cockpit-unified.css consolidated into peserta-shell.css) -->
     @vite(['resources/css/app.css', 'resources/css/layouts/peserta-shell.css', 'resources/js/app.js', 'resources/js/layouts/peserta-shell.js'])
 
     <!-- Anti-Flash Theme & Sidebar State Script (External, CSP compliant) -->

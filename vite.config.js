@@ -74,6 +74,7 @@ export default defineConfig({
                 'resources/js/pages/superadmin/site-editor/editor-app.js',
                 'resources/js/pages/superadmin/role-index.js',
                 'resources/js/pages/superadmin/slot-khusus.js',
+                'resources/js/pages/admin/dashboard.js',
                 'resources/js/pages/admin/profil-show.js',
                 'resources/js/pages/admin/kuota-index.js',
                 'resources/js/pages/admin/kuota-draft.js',

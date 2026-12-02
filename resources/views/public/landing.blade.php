@@ -38,8 +38,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family={{ str_replace(' ', '+', $fontDisplay) }}:wght@400;500;600;700&family={{ str_replace(' ', '+', $fontBody) }}:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Stylesheet Scoped Modern Landing -->
-    <link rel="stylesheet" href="{{ asset('css/landing-modern.css') }}?v={{ filemtime(public_path('css/landing-modern.css')) }}">
+    <!-- Stylesheet Scoped Modern Landing (landing-modern.css consolidated into Vite landing.css) -->
     <link rel="stylesheet" href="{{ asset('css/landing-faq-redesign.css') }}?v={{ filemtime(public_path('css/landing-faq-redesign.css')) }}">
 
     <!-- WordPress Site Editor Dynamic Dimension Tokens -->

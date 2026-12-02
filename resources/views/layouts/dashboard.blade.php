@@ -26,10 +26,7 @@
     <!-- Gentelella Theme CSS -->
     <link rel="stylesheet" href="{{ asset('css/gentelella-theme.css') }}?v={{ file_exists(public_path('css/gentelella-theme.css')) ? (string) filemtime(public_path('css/gentelella-theme.css')) : '1.0' }}">
 
-    <!-- Dashboard Cockpit Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('css/dashboard-cockpit-unified.css') }}?v={{ file_exists(public_path('css/dashboard-cockpit-unified.css')) ? (string) filemtime(public_path('css/dashboard-cockpit-unified.css')) : '1.0' }}">
-
-    <!-- Vite Asset Pipeline (PRD-TASK-VITE-01) -->
+    <!-- Vite Asset Pipeline (PRD-TASK-VITE-01; dashboard-cockpit-unified.css consolidated into dashboard-shell.css) -->
     @vite(['resources/css/app.css', 'resources/css/layouts/dashboard-shell.css', 'resources/js/app.js', 'resources/js/layouts/dashboard-shell.js'])
     @if (request()->routeIs('superadmin.*'))
         @vite(['resources/css/pages/superadmin/superadmin-common.css'])
