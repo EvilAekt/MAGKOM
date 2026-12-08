@@ -81,16 +81,20 @@ class PesertaController extends Controller
 
         if ($request->filled('q')) {
             $search = '%'.$request->input('q').'%';
-            $query->whereHas('peserta', function ($q) use ($search) {
-                $q->where('nama', 'like', $search)
-                    ->orWhere('email', 'like', $search)
-                    ->orWhereHas('profil', function ($qp) use ($search) {
-                        $qp->where('institusi', 'like', $search)
-                            ->orWhere('nim_nisn', 'like', $search)
-                            ->orWhereHas('jurusan', function ($qj) use ($search) {
-                                $qj->where('nama_jurusan', 'like', $search);
-                            });
-                    });
+            $query->where(function ($qMain) use ($search) {
+                $qMain->whereHas('peserta', function ($q) use ($search) {
+                    $q->where('nama', 'like', $search)
+                        ->orWhere('email', 'like', $search)
+                        ->orWhereHas('profil', function ($qp) use ($search) {
+                            $qp->where('institusi', 'like', $search)
+                                ->orWhere('nim_nisn', 'like', $search)
+                                ->orWhereHas('jurusan', function ($qj) use ($search) {
+                                    $qj->where('nama_jurusan', 'like', $search);
+                                });
+                        });
+                })->orWhereHas('pendaftaran.kelompokMagang', function ($qk) use ($search) {
+                    $qk->where('nama_kelompok', 'like', $search);
+                });
             });
         }
 
@@ -151,7 +155,7 @@ class PesertaController extends Controller
             'peserta.profil.jurusan',
             'bidang',
             'pembimbing',
-            'pendaftaran',
+            'pendaftaran.kelompokMagang',
             'tugas.progresLogs',
             'logbooks',
         ]);

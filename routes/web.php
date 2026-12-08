@@ -234,6 +234,7 @@ Route::middleware(['auth', 'verified', 'must_change_password', 'account.active',
         Route::post('/progres/{progres}/review', [PembimbingTugasController::class, 'reviewProgres'])->name('progres.review');
 
         Route::get('/logbook', [PembimbingLogbookReviewController::class, 'index'])->name('logbook.index');
+        Route::get('/logbook/{logbook}/lampiran', [PembimbingLogbookReviewController::class, 'unduhLampiran'])->name('logbook.lampiran');
         Route::post('/logbook/bulk-review', [PembimbingLogbookReviewController::class, 'bulkReview'])->name('logbook.bulk-review');
         Route::post('/logbook/{logbook}/review', [PembimbingLogbookReviewController::class, 'review'])->name('logbook.review');
 
@@ -317,6 +318,7 @@ Route::middleware(['auth', 'verified', 'must_change_password', 'account.active',
         Route::get('/penempatan/ekspor-surat-diterima', [AdminPenempatanController::class, 'exportRekapSuratDiterima'])->name('penempatan.ekspor-surat-diterima');
         Route::post('/penempatan/manual', [AdminPenempatanController::class, 'storeManual'])->name('penempatan.manual');
         Route::post('/penempatan/bulk-reassign', [AdminPenempatanController::class, 'bulkReassignPembimbing'])->name('penempatan.bulk-reassign');
+        Route::get('/penempatan/antrean/{pendaftaran}', [AdminPenempatanController::class, 'showAntrean'])->name('penempatan.antrean.show');
         Route::get('/penempatan/{penempatan}', [AdminPenempatanController::class, 'show'])->name('penempatan.show');
         Route::get('/penempatan/{penempatan}/surat-diterima', [AdminPenempatanController::class, 'unduhSuratDiterima'])->name('penempatan.surat-diterima');
         Route::get('/penempatan/{penempatan}/surat-diterima/pratinjau', [AdminPenempatanController::class, 'pratinjauSuratDiterima'])->name('penempatan.surat-diterima.pratinjau');

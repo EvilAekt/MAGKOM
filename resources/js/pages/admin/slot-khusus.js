@@ -13,6 +13,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initSlotModalHandlers() {
+    const modalTambahAuto = document.getElementById('modalTambahSlot');
+    if (modalTambahAuto && modalTambahAuto.dataset.autoOpen === '1') {
+        modalTambahAuto.style.display = 'flex';
+    }
+
     document.addEventListener('click', (event) => {
         // 1. Pemicu Buka Modal Tambah Slot
         const triggerTambah = event.target.closest('#btnOpenTambahSlot') || event.target.closest('.btn-trigger-tambah-slot');

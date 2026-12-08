@@ -54,6 +54,8 @@ class PesertaProfilRequest extends FormRequest
             ],
             'foto' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
             'hapus_foto' => ['nullable', 'boolean'],
+            'foto_tim' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'hapus_foto_tim' => ['nullable', 'boolean'],
             'nama_kontak_darurat' => ['nullable', 'string', 'max:100'],
             'no_kontak_darurat' => ['nullable', 'string', 'max:20', 'regex:/^[0-9\+\-\s]+$/'],
             'hubungan_kontak_darurat' => ['nullable', 'string', 'max:50'],

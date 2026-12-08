@@ -10,7 +10,7 @@ use App\Models\User;
 class PenempatanPolicy
 {
     /**
-     * Menentukan apakah pengguna boleh melihat daftar penempatan / surat selesai (Admin dan SuperAdmin read-only).
+     * Menentukan apakah pengguna boleh melihat daftar penempatan, detail antrean penempatan, atau surat selesai (Admin dan SuperAdmin read-only).
      */
     public function viewAny(User $user): bool
     {

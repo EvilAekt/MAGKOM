@@ -3,9 +3,9 @@
 | Informasi | Keterangan |
 |---|---|
 | Status | Verified |
-| Terakhir Diverifikasi | 2026-11-15 |
+| Terakhir Diverifikasi | 2026-12-08 |
 | Cakupan | Deployment Nginx, PHP-FPM 8.3, build aset, optimasi cache, cron scheduler |
-| Referensi Implementasi | `docs/operations/nginx-performance-optimization.conf`, `run.bat` |
+| Referensi Implementasi | `docs/operations/nginx-performance-optimization.conf`, `docs/operations/performance-release-checklist.md`, `run.bat` |
 
 ---
 
@@ -50,11 +50,12 @@ composer install --no-dev --optimize-autoloader --no-interaction
 ```
 
 ### Langkah 4: Pemasangan Dependensi Frontend & Kompilasi Aset
-Kompilasi seluruh 87 aset entri Vite ke direktori `public/build/`:
+Kompilasi seluruh 103 aset entri Vite ke direktori `public/build/` dan verifikasi batas ukuran bundel aset:
 
 ```bash
 npm ci
 npm run build
+node scripts/check-asset-budget.mjs
 ```
 
 ### Langkah 5: Konfigurasi Berkas Lingkungan (.env)
@@ -95,7 +96,7 @@ php artisan migrate --force --seed
 ```
 
 > [!IMPORTANT]
-> Flag `--force` wajib disertakan pada environment `production`. Seeder otomatis hanya menjalankan data master resmi (`JurusanSeeder`, `BidangSeeder`, `PengaturanSeeder`, `PermissionSeeder`). Seluruh data pengujian dummy otomatis dibatalkan.
+> Flag `--force` wajib disertakan pada environment `production`. Pastikan backup database sudah dibuat sebelum menjalankan `php artisan migrate --force` pada setiap pembaruan rilis (termasuk migrasi aditif `2026_12_01_180000_add_foto_to_kelompok_magang_table`). Seeder otomatis hanya menjalankan data master resmi (`JurusanSeeder`, `BidangSeeder`, `PengaturanSeeder`, `PermissionSeeder`). Seluruh data pengujian dummy otomatis dibatalkan.
 
 ### Langkah 7: Tautkan Direktori Penyimpanan (Storage Link)
 ```bash
@@ -153,10 +154,20 @@ server {
     #     proxy_read_timeout 60s;
     # }
 
-    # Static Assets Caching (1 Tahun dengan Immutable Hash Vite)
-    location ~* \.(css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|eot)$ {
+    # Immutable Cache untuk Aset Vite Content-Hashed (/build/assets/)
+    location ^~ /build/assets/ {
         expires 1y;
-        add_header Cache-Control "public, no-transform, immutable";
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options "nosniff" always;
+        access_log off;
+        try_files $uri =404;
+    }
+
+    # Cache Aset Statis Publik Non-Hashed (30 Hari + Stale-While-Revalidate)
+    location ~* \.(?:css|js|jpg|jpeg|png|webp|avif|gif|ico|svg|woff|woff2|ttf|eot)$ {
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, stale-while-revalidate=86400";
+        add_header X-Content-Type-Options "nosniff" always;
         access_log off;
     }
 

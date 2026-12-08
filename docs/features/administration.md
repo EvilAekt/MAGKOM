@@ -3,7 +3,7 @@
 | Informasi | Keterangan |
 |---|---|
 | Status | Verified |
-| Terakhir Diverifikasi | 2026-11-25 |
+| Terakhir Diverifikasi | 2026-12-08 |
 | Modul Sistem | `seleksi.verifikasi-berkas`, `kuota.manajemen`, `laporan.rekapitulasi`, `master.data`, `arsip.peserta` |
 | Rute Terkait | `/admin/dashboard`, `/admin/pendaftaran/*`, `/admin/kuota/*`, `/admin/penempatan/*`, `/admin/bidang/*`, `/admin/bulan/*`, `/admin/jurusan/*`, `/admin/slot-khusus/*`, `/admin/peserta-khusus/*`, `/admin/surat-selesai`, `/admin/arsip-peserta/*`, `/admin/laporan/*` |
 | Referensi Implementasi | `app/Http/Controllers/Admin/`, `app/Actions/Admin/`, `app/Queries/Admin/`, `app/Services/Admin/` |
@@ -83,7 +83,7 @@ flowchart TD
   - `Admin\BidangController`, `Admin\BulanController`, `Admin\JurusanController`: Mengelola master data bidang teknis, periode bulan, dan jurusan (direlokasi dari SuperAdmin ke Administrasi).
   - `Admin\SlotKhususController` & `Admin\PesertaJalurKhususController`: Mengelola alokasi slot khusus kemitraan dan registrasi peserta jalur khusus.
   - `Admin\PenempatanController`: Mengelola antrean penempatan dua tahap serta unggah/hapus/unduh Surat Selesai Magang per penempatan.
-  - `Admin\SuratSelesaiController`: Mengelola distribusi **Surat Selesai Magang** untuk peserta Individu & Kelompok secara terfokus.
+  - `Admin\SuratSelesaiController`: Mengelola distribusi **Surat Selesai Magang** untuk peserta Individu & Tim secara terfokus.
   - `Admin\ArsipPesertaController`: Mengelola arsip permanen peserta yang telah menyelesaikan magang (`ArsipPesertaService`).
   - `Admin\LaporanController`: Menyediakan antarmuka rekapitulasi data pendaftaran dan mengalirkan unduhan file ekspor yang telah disanitasi.
 - **Action Classes**:

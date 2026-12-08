@@ -3,7 +3,7 @@
 | Informasi | Keterangan |
 |---|---|
 | Status | Verified |
-| Terakhir Diverifikasi | 2026-11-25 |
+| Terakhir Diverifikasi | 2026-12-08 |
 | Cakupan | Blade templating, Vite bundler, Dark Mode Engine, Multi-Bahasa, CSS Tokens, ES Modules, GSAP, Kepatuhan CSP |
 | Referensi Implementasi | `resources/views/`, `resources/css/`, `resources/js/`, `public/js/theme-init.js`, `vite.config.js` |
 
@@ -20,7 +20,7 @@ Sistem menolak penggunaan Single Page Application (SPA) monolitik yang berlebiha
 2. **Zero Inline JavaScript**: Tidak boleh ada tag `<script>` atau atribut event handler inline (`onclick`, `onchange`, `onsubmit`, dll.) di dalam seluruh berkas Blade.
 3. **Kepatuhan Mutlak CSP (`script-src 'self'`)**: Seluruh interaktivitas JavaScript dan presentasi visual wajib dikompilasi melalui Vite dan dimuat sebagai modul eksternal terisolasi.
 
-Kepatuhan ini diverifikasi secara otomatis oleh suite pengujian `Tests\Feature\SecurityHeadersProductionTest` pada seluruh **187 file Blade view** di dalam proyek.
+Kepatuhan ini diverifikasi secara otomatis oleh suite pengujian `Tests\Feature\SecurityHeadersProductionTest` pada seluruh **160 file Blade view** di dalam proyek.
 
 ---
 
@@ -29,9 +29,9 @@ Kepatuhan ini diverifikasi secara otomatis oleh suite pengujian `Tests\Feature\S
 MAGKOM menggunakan **Vite 6.x** bersama **Laravel Vite Plugin 1.3.x** untuk mengelola seluruh aset frontend.
 
 ### 2.1 Struktur Entri Aset
-Berdasarkan `vite.config.js`, sistem mendaftarkan **91 aset entri mandiri** yang terdiri dari:
-- **39 Stylesheet CSS**: Terbagi atas Master Bundle (`app.css`), Design Tokens Layout (`app-layout-tokens.css`, `auth-layout-tokens.css`), dan Stylesheet Scoped per halaman (Admin, Pembimbing, Peserta, SuperAdmin, dan Publik).
-- **52 Modul JavaScript**: Terbagi atas Core Engine (`app.js`, `bootstrap.js`), Layanan Realtime SSE (`realtime.js`), dan Skrip Interaktivitas Halaman (seperti Site Editor, Bento Dashboard, Laporan Kinerja, dan Modal Controller).
+Berdasarkan `vite.config.js`, sistem mendaftarkan **103 aset entri mandiri** yang terdiri dari:
+- **46 Stylesheet CSS**: Terbagi atas Core Bundle (`app.css`), Role Shells (`dashboard-shell.css`, `peserta-shell.css`), Design Tokens Layout (`app-layout-tokens.css`, `auth-layout-tokens.css`), dan Stylesheet Scoped per halaman (Admin, Pembimbing, Peserta, SuperAdmin, dan Publik).
+- **57 Modul JavaScript**: Terbagi atas Core Engine (`app.js`, `bootstrap.js`), Role Shells (`dashboard-shell.js`, `peserta-shell.js`), Layanan Realtime SSE (`realtime.js`), dan Skrip Interaktivitas Halaman (seperti Site Editor, Bento Dashboard, Laporan Kinerja, dan Modal Controller).
 
 ### 2.2 Struktur Direktori `resources/`
 ```text
@@ -50,9 +50,11 @@ resources/
 │   ├── layouts/                        # Kerangka layout utama
 │   │   ├── app-layout-tokens.css       # Token styling layout publik
 │   │   ├── auth-layout-tokens.css      # Token styling halaman login/register
-│   │   ├── dashboard.css               # Shell dashboard dan navigasi sidebar
+│   │   ├── dashboard-shell.css         # Role shell dashboard (admin, pembimbing, superadmin)
+│   │   ├── peserta-shell.css           # Role shell portal peserta
+│   │   ├── dashboard.css               # Layout dashboard dan navigasi sidebar
 │   │   ├── gentelella.css              # Adaptasi modern layout Gentelella
-│   │   └── peserta.css                 # Shell portal peserta
+│   │   └── peserta.css                 # Gaya dasar portal peserta
 │   └── pages/                          # Stylesheet khusus per halaman (Vite entry)
 │       ├── public/                     # landing.css, panduan-alur.css
 │       ├── superadmin/                 # dashboard.css, audit-log.css, site-editor.css, role-index.css
@@ -67,6 +69,9 @@ resources/
 │   │   ├── toast.js                    # Modul notifikasi toast anti-XSS
 │   │   └── modal.js                    # Modul pengontrol dialog modal konfirmasi
 │   ├── layouts/
+│   │   ├── app-layout.js               # Script shell halaman publik
+│   │   ├── dashboard-shell.js          # Role shell JS (admin, pembimbing, superadmin)
+│   │   ├── peserta-shell.js            # Role shell JS portal peserta
 │   │   ├── dashboard.js                # Interaktivitas sidebar drawer & nav group
 │   │   └── gentelella.js               # Pengendali mini-sidebar floating flyout
 │   ├── services/
@@ -79,7 +84,7 @@ resources/
 │       ├── pembimbing/                 # dashboard.js, tugas-create.js, logbook-index.js
 │       └── peserta/                    # dashboard.js, tugas-detail.js, logbook-index.js
 │
-└── views/                              # Template Blade (187 berkas)
+└── views/                              # Template Blade (160 berkas)
     ├── layouts/                        # Master shell: app, dashboard, peserta, auth
     ├── components/                     # Blade components reusable: navbar, sidebar, alert
     ├── public/                         # Halaman beranda publik, panduan alur, verifikasi berkas
@@ -274,10 +279,18 @@ Modul Canvas Editor SuperAdmin (`/superadmin/site-editor`) menerapkan pola koord
 2. **Alur Interaksi Click-to-Edit Terintegrasi**:
    - Ketika elemen mana pun di dalam kanvas diklik, event click dipetakan ke section terdekat beratribut `data-block-id`.
    - Runtime mengirimkan payload pesan `BLOCK_SELECTED` ke parent frame.
-   - Parent frame menerima sinyal, mengaktifkan status visual terpilih, dan secara otomatis menampilkan panel Inspector sisi kanan (`#wp-inspector`) dengan tab pengaturan (General, Style, Advanced) yang relevan langsung terfokus.
+   - Parent frame menerima sinyal, mengaktifkan status visual terpilih, dan secara otomatis menampilkan panel Inspector sisi kanan (`#wp-inspector`) selebar `540px` dengan tipografi yang diperbesar dan tab pengaturan (General, Style, Advanced) yang langsung terfokus.
    - Drawer Inserter blok dan tombol `+` dihilangkan sepenuhnya, membebaskan DOM dari 15 KB kode mati dan menyederhanakan alur kerja pengguna.
 
 ### 5.5 Formulir Registrasi Tim Dinamis & Penguncian Kuota (`auth-depth.js`)
 Formulir pendaftaran akun peserta (`resources/js/pages/auth/auth-depth.js`) menghadirkan interaktivitas reaktif di sisi klien:
 1. **Dynamic Team Roster Cards**: Ketika peserta memilih jalur `kelompok`, skrip merender kartu input dinamis untuk anggota tim (maksimal 4 orang: 1 ketua + 3 anggota) dengan validasi real-time terhadap NISN/NIM, nama lengkap, dan email agar tidak terjadi data duplikat dalam satu rombongan.
 2. **Preselected Quota Locking**: Skrip mengevaluasi parameter query URL (`?bulan=...&jurusan=...`), mengunci dropdown pilihan formasi dan tipe pendaftaran agar konsisten dengan pilihan peserta di Landing Page, serta menampilkan kartu ringkasan status formasi secara elegan.
+
+---
+
+## 6. Optimasi Gambar, LCP & Budget Aset CI
+
+- **Varian Gambar WebP & Mobile**: Gambar latar hero dan autentikasi pada `public/images/` menyediakan varian `.webp` dan `-mobile.webp` dengan fallback PNG untuk efisiensi transfer awal.
+- **Prioritas LCP**: Preload logo PNG `385 KB` telah dihapus; prioritas pemuatan diarahkan ke slide hero pertama pada beranda dan aset LCP halaman `/panduan-alur`.
+- **Gerbang Budget Aset CI**: Skrip `scripts/check-asset-budget.mjs` dijalankan pada workflow `.github/workflows/performance-budget.yml` setelah `npm run build` untuk memverifikasi batas ukuran gzip core bundle dan role shell (`app.css`, `dashboard-shell.css`, `peserta-shell.css`, `app.js`, `app-layout.js`, `dashboard-shell.js`, `peserta-shell.js`).

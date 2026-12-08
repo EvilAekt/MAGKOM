@@ -373,52 +373,89 @@
 <!-- =====================================================================
      MODAL TAMBAH SLOT KHUSUS
      ===================================================================== -->
-<div id="modalTambahSlot" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 1.5rem;">
-    <div style="background: var(--neutral-0); border-radius: 16px; width: 100%; max-width: 500px; padding: 2rem; box-shadow: var(--shadow-modal); position: relative; border: 1px solid var(--neutral-400);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--neutral-200); padding-bottom: 0.875rem;">
-            <div style="display: flex; align-items: center; gap: 0.625rem;">
-                <div style="width: 36px; height: 36px; border-radius: 8px; background: var(--blue-tint); color: var(--blue-700); display: flex; align-items: center; justify-content: center;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+<div id="modalTambahSlot"
+     class="sk-modal-backdrop"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="modalTambahSlotTitle"
+     data-auto-open="{{ ($errors->has('bulan_mulai') || $errors->has('jumlah')) ? '1' : '0' }}">
+    <div class="sk-modal-card">
+        <div class="sk-modal-header">
+            <div class="sk-modal-header-main">
+                <div class="sk-modal-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
                 </div>
-                <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--neutral-900); margin: 0;">{{ __('Tambah Slot Khusus Internal') }}</h3>
+                <div>
+                    <h3 id="modalTambahSlotTitle" class="sk-modal-title">{{ __('Tambah Slot Khusus Internal') }}</h3>
+                    <p class="sk-modal-subtitle">{{ __('Tetapkan alokasi kuota jalur khusus untuk satu periode bulan magang.') }}</p>
+                </div>
             </div>
-            <button type="button" data-modal-dismiss="modalTambahSlot" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--neutral-500); line-height: 1; padding: 0.25rem;">&times;</button>
+            <button type="button" class="sk-modal-close" data-modal-dismiss="modalTambahSlot" aria-label="{{ __('Tutup modal') }}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
         </div>
 
-        <form action="{{ route('admin.slot-khusus.store') }}" method="POST" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <form action="{{ route('admin.slot-khusus.store') }}" method="POST">
             @csrf
-            <div>
-                <label style="display: block; font-size: 0.8125rem; font-weight: 700; color: var(--neutral-800); margin-bottom: 0.375rem;">
-                    {{ __('Nama Instansi Mitra') }} <span style="color: var(--red-600);">*</span>
-                </label>
-                <input type="text" name="nama_instansi" required placeholder="Contoh: BSSN, Diskominfo DIY, UGM Lab" style="width: 100%; height: 42px; border: 1px solid var(--neutral-400); border-radius: 8px; padding: 0 0.875rem; font-size: 0.875rem; font-family: inherit;">
-            </div>
+            <div class="sk-modal-body">
+                <div class="sk-form-grid">
+                    <div>
+                        <label for="tambah-bulan-mulai" class="sk-label">
+                            {{ __('Bulan Mulai') }} <span class="sk-required">*</span>
+                        </label>
+                        <input id="tambah-bulan-mulai"
+                               type="date"
+                               name="bulan_mulai"
+                               value="{{ old('bulan_mulai') }}"
+                               required
+                               class="sk-input {{ $errors->has('bulan_mulai') ? 'is-invalid' : '' }}">
+                        @error('bulan_mulai')
+                            <span class="sk-error-text">{{ $message }}</span>
+                        @enderror
+                        <span class="sk-help-text">{{ __('Otomatis dinormalisasi ke tanggal 1 awal bulan.') }}</span>
+                    </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <div>
-                    <label style="display: block; font-size: 0.8125rem; font-weight: 700; color: var(--neutral-800); margin-bottom: 0.375rem;">
-                        {{ __('Bulan Mulai') }} <span style="color: var(--red-600);">*</span>
-                    </label>
-                    <input type="date" name="bulan_mulai" required style="width: 100%; height: 42px; border: 1px solid var(--neutral-400); border-radius: 8px; padding: 0 0.875rem; font-size: 0.875rem; font-family: inherit;">
+                    <div>
+                        <label for="tambah-jumlah-slot" class="sk-label">
+                            {{ __('Jumlah Kuota Slot') }} <span class="sk-required">*</span>
+                        </label>
+                        <input id="tambah-jumlah-slot"
+                               type="number"
+                               name="jumlah"
+                               value="{{ old('jumlah', $defaultSlot ?? 3) }}"
+                               min="0"
+                               max="100"
+                               required
+                               placeholder="Contoh: 3"
+                               class="sk-input {{ $errors->has('jumlah') ? 'is-invalid' : '' }}">
+                        @error('jumlah')
+                            <span class="sk-error-text">{{ $message }}</span>
+                        @enderror
+                        <span class="sk-help-text">{{ __('Default sistem:') }} {{ $defaultSlot ?? 3 }} {{ __('kursi (maks. 100).') }}</span>
+                    </div>
                 </div>
-                <div>
-                    <label style="display: block; font-size: 0.8125rem; font-weight: 700; color: var(--neutral-800); margin-bottom: 0.375rem;">
-                        {{ __('Jumlah Kuota Slot') }} <span style="color: var(--red-600);">*</span>
-                    </label>
-                    <input type="number" name="jumlah" value="{{ $defaultSlot ?? 3 }}" min="0" max="100" required placeholder="Contoh: 3" style="width: 100%; height: 42px; border: 1px solid var(--neutral-400); border-radius: 8px; padding: 0 0.875rem; font-size: 0.875rem; font-family: inherit;">
+
+                <div class="sk-modal-info">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span>
+                        {{ __('Setiap periode bulan hanya dapat memiliki satu alokasi slot khusus internal dan tidak mengurangi kuota pendaftaran publik.') }}
+                    </span>
                 </div>
             </div>
 
-            <div>
-                <label style="display: block; font-size: 0.8125rem; font-weight: 700; color: var(--neutral-800); margin-bottom: 0.375rem;">
-                    {!! __('Keterangan & Catatan MoU') !!}
-                </label>
-                <textarea name="keterangan" rows="3" placeholder="{{ __('Nomor surat / dasar penugasan kerjasama...') }}" style="width: 100%; border: 1px solid var(--neutral-400); border-radius: 8px; padding: 0.75rem; font-size: 0.875rem; font-family: inherit; line-height: 1.4; resize: vertical;"></textarea>
-            </div>
-
-            <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; border-top: 1px solid var(--neutral-200); padding-top: 1rem;">
-                <button type="button" data-modal-dismiss="modalTambahSlot" style="height: 40px; padding: 0 1.25rem; background: var(--neutral-100); border: 1px solid var(--neutral-400); border-radius: 8px; font-weight: 700; font-size: 0.875rem; color: var(--neutral-700); cursor: pointer;">{{ __('Batal') }}</button>
-                <button type="submit" style="height: 40px; padding: 0 1.5rem; background: var(--blue-600); color: #FFFFFF; border: none; border-radius: 8px; font-weight: 700; font-size: 0.875rem; cursor: pointer; box-shadow: var(--shadow-subtle);">{{ __('Simpan Slot Khusus') }}</button>
+            <div class="sk-modal-footer">
+                <button type="button" data-modal-dismiss="modalTambahSlot" class="sk-btn-secondary">{{ __('Batal') }}</button>
+                <button type="submit" class="sk-btn-primary">{{ __('Simpan Slot Khusus') }}</button>
             </div>
         </form>
     </div>

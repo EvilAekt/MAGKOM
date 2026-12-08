@@ -18,6 +18,7 @@ class KelompokMagang extends Model
     protected $fillable = [
         'ketua_user_id',
         'nama_kelompok',
+        'foto',
     ];
 
     /**
@@ -50,5 +51,17 @@ class KelompokMagang extends Model
     public function getInstitusiAttribute(): ?string
     {
         return $this->ketua?->profil?->institusi;
+    }
+
+    /**
+     * Aksesor URL foto tim di disk public.
+     */
+    public function getFotoUrlAttribute(): ?string
+    {
+        if (! empty($this->foto)) {
+            return asset('storage/'.$this->foto);
+        }
+
+        return null;
     }
 }

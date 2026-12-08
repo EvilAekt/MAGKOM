@@ -12,9 +12,6 @@
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
 
-    <!-- Preload Aset Logo Prioritas Tinggi (Cegah Flicker / Kedipan saat Navigasi) -->
-    <link rel="preload" as="image" href="{{ asset('images/logo-sleman.png') }}" fetchpriority="high">
-
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="@yield('og_title', 'Informasi Kuota Magang Dinas Kominfo - MagKom')">
     <meta property="og:description" content="@yield('og_description', 'Lihat ketersediaan kuota magang per jurusan secara langsung dan transparan.')">
@@ -31,7 +28,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 
     <!-- Vite Asset Pipeline (PRD-TASK-VITE-01) -->
-    @vite(['resources/css/app.css', 'resources/css/layouts/app-layout-tokens.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/layouts/app-layout-tokens.css', 'resources/js/app.js', 'resources/js/layouts/app-layout.js'])
 
     <!-- Anti-Flash Theme Script (External, CSP compliant) -->
     <script src="{{ asset('js/theme-init.js') }}"></script>

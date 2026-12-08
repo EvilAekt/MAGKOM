@@ -54,7 +54,25 @@
 
 <section class="auth-panel-scroll" style="flex: 1 1 440px; min-height: 560px; position: relative; box-sizing: border-box; padding: 44px 40px 32px; max-height: 800px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #AAB6C8 transparent; display: flex; flex-direction: column; background: #FFFFFF">
   <div style="display: flex; flex-direction: column; width: 100%; max-width: 460px; margin: 0 auto; box-sizing: border-box">
-    
+
+    @if(!($isPendaftaranDibuka ?? true))
+      <div data-register-locked="true" style="margin: 24px 0; padding: 36px 28px; border-radius: 16px; background: #F8FAFC; border: 1.5px solid #E2E8F0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
+        <div style="width: 68px; height: 68px; border-radius: 50%; background: #E2E8F0; color: #475569; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h1 style="margin: 4px 0 0; font-size: 26px; line-height: 1.2; font-weight: 800; color: #003566">Pendaftaran Ditutup</h1>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #5F6B76; max-width: 360px">
+          Pendaftaran akun calon peserta magang Diskominfo Sleman saat ini sedang ditutup karena belum ada periode aktif yang dibuka.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; width: 100%">
+          <a href="{{ route('login') }}" style="display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 22px; border-radius: 10px; background: #003566; border-bottom: 3px solid #FFC300; color: #FFFFFF; font-size: 14.5px; font-weight: 700; text-decoration: none">Kembali ke Login</a>
+          <a href="{{ url('/') }}" style="display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 20px; border-radius: 10px; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #334155; font-size: 14.5px; font-weight: 700; text-decoration: none">Lihat Beranda</a>
+        </div>
+      </div>
+    @else
     <div style="margin-bottom: 24px">
       <h1 style="margin: 0 0 8px; font-size: 34px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #003566">Register Akun</h1>
       <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5F6B76">Daftarkan akun Anda untuk memulai proses seleksi magang di Dinas Kominfo.</p>
@@ -99,7 +117,7 @@
           </button>
           <button type="button" data-reg-type="kel" aria-pressed="{{ $initialTipe === 'kelompok' ? 'true' : 'false' }}" {{ $isKuotaTerpilih && $initialTipe !== 'kelompok' ? 'disabled' : '' }} style="flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid {{ $initialTipe === 'kelompok' ? '#003566' : 'transparent' }}; border-radius: 9px; background: {{ $initialTipe === 'kelompok' ? '#FFFFFF' : 'transparent' }}; color: {{ $initialTipe === 'kelompok' ? '#003566' : '#4A5560' }}; font-family: inherit; font-size: 14px; font-weight: {{ $initialTipe === 'kelompok' ? '700' : '600' }}; cursor: {{ $isKuotaTerpilih ? 'default' : 'pointer' }}">
             <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{ $initialTipe === 'kelompok' ? '#003566' : '#4A5560' }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path><path d="M2.5 20c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5"></path><path d="M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.5 2.2 3.5 5.2"></path></svg>
-            Kelompok (2–{{ $maksAnggota }} Orang)
+            Tim (2–{{ $maksAnggota }} Orang)
           </button>
         </div>
       </div>
@@ -107,13 +125,13 @@
       {{-- Bagian Khusus Pendaftaran Kelompok --}}
       <div id="section-kelompok-wrapper" style="display: {{ $initialTipe === 'kelompok' ? 'flex' : 'none' }}; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: #F8FAFC; border: 1.5px solid #CBD5E1">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
-          <span style="font-size: 14px; font-weight: 700; color: #003566">Data Tim &amp; Rombongan Magang</span>
+          <span style="font-size: 14px; font-weight: 700; color: #003566">Data Tim Magang</span>
           <span style="font-size: 12px; font-weight: 600; color: #5F6B76">Ketua + Anggota (Maks. {{ $maksAnggota }})</span>
         </div>
 
         <div style="position: relative">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 16px; top: 16px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          <input id="nama_kelompok" name="nama_kelompok" class="fld" type="text" aria-label="Nama Kelompok" placeholder="Nama kelompok (contoh: Tim Inovasi Smart Sleman)" value="{{ old('nama_kelompok') }}" {{ $initialTipe !== 'kelompok' ? 'disabled' : '' }} style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 16px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
+          <input id="nama_kelompok" name="nama_kelompok" class="fld" type="text" aria-label="Nama Tim" placeholder="Team name" value="{{ old('nama_kelompok') }}" {{ $initialTipe !== 'kelompok' ? 'disabled' : '' }} style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 16px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 10px">
@@ -145,17 +163,30 @@
                   </button>
                 </div>
                 <div class="card-anggota-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
-                  <input name="anggota[{{ $i }}][nama]" class="fld" type="text" placeholder="Nama Lengkap" value="{{ old("anggota.$i.nama") }}" {{ !$isVisibleAnggota ? 'disabled' : '' }} style="height: 40px; padding: 0 12px; border: 1px solid #AAAAAA; border-radius: 8px; font-family: inherit; font-size: 13.5px; color: #212529">
+                  <input name="anggota[{{ $i }}][nama]" class="fld" type="text" placeholder="Full name" value="{{ old("anggota.$i.nama") }}" {{ !$isVisibleAnggota ? 'disabled' : '' }} style="height: 40px; padding: 0 12px; border: 1px solid #AAAAAA; border-radius: 8px; font-family: inherit; font-size: 13.5px; color: #212529">
                   <input name="anggota[{{ $i }}][nim_nisn]" class="fld" type="text" placeholder="NIM / NISN" value="{{ old("anggota.$i.nim_nisn") }}" {{ !$isVisibleAnggota ? 'disabled' : '' }} style="height: 40px; padding: 0 12px; border: 1px solid #AAAAAA; border-radius: 8px; font-family: inherit; font-size: 13.5px; color: #212529">
                 </div>
                 <div class="card-anggota-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
-                  <input name="anggota[{{ $i }}][no_hp]" class="fld" type="tel" placeholder="No. WhatsApp" value="{{ old("anggota.$i.no_hp") }}" {{ !$isVisibleAnggota ? 'disabled' : '' }} style="height: 40px; padding: 0 12px; border: 1px solid #AAAAAA; border-radius: 8px; font-family: inherit; font-size: 13.5px; color: #212529">
-                  <input name="anggota[{{ $i }}][email]" class="fld" type="email" placeholder="Email Aktif" value="{{ old("anggota.$i.email") }}" {{ !$isVisibleAnggota ? 'disabled' : '' }} style="height: 40px; padding: 0 12px; border: 1px solid #AAAAAA; border-radius: 8px; font-family: inherit; font-size: 13.5px; color: #212529">
+                  <input name="anggota[{{ $i }}][no_hp]" class="fld" type="tel" placeholder="No" value="{{ old("anggota.$i.no_hp") }}" {{ !$isVisibleAnggota ? 'disabled' : '' }} style="height: 40px; padding: 0 12px; border: 1px solid #AAAAAA; border-radius: 8px; font-family: inherit; font-size: 13.5px; color: #212529">
+                  <input name="anggota[{{ $i }}][email]" class="fld" type="email" placeholder="Email" value="{{ old("anggota.$i.email") }}" {{ !$isVisibleAnggota ? 'disabled' : '' }} style="height: 40px; padding: 0 12px; border: 1px solid #AAAAAA; border-radius: 8px; font-family: inherit; font-size: 13.5px; color: #212529">
                 </div>
                 <div class="card-anggota-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
-                  <input name="anggota[{{ $i }}][password]" class="fld" type="password" placeholder="Kata Sandi Akun" autocomplete="new-password" {{ !$isVisibleAnggota ? 'disabled' : '' }} style="height: 40px; padding: 0 12px; border: 1px solid #AAAAAA; border-radius: 8px; font-family: inherit; font-size: 13.5px; color: #212529">
-                  <input name="anggota[{{ $i }}][password_confirmation]" class="fld" type="password" placeholder="Ulangi Kata Sandi" autocomplete="new-password" {{ !$isVisibleAnggota ? 'disabled' : '' }} style="height: 40px; padding: 0 12px; border: 1px solid #AAAAAA; border-radius: 8px; font-family: inherit; font-size: 13.5px; color: #212529">
+                  <div class="card-anggota-pw-wrap">
+                    <input id="anggota_{{ $i }}_password" name="anggota[{{ $i }}][password]" class="fld fld-pw-compact" type="password" placeholder="Password" autocomplete="new-password" aria-label="Kata sandi akun rekan {{ $i + 1 }}" {{ !$isVisibleAnggota ? 'disabled' : '' }} style="height: 40px; padding: 0 38px 0 12px; border: 1px solid #AAAAAA; border-radius: 8px; font-family: inherit; font-size: 13.5px; color: #212529">
+                    <button type="button" class="btn-ico btn-toggle-pw-compact" data-action="toggle-password" data-target="anggota_{{ $i }}_password" aria-label="Tampilkan kata sandi">
+                      <svg class="pw-icon-show" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                      <svg class="pw-icon-hide" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path d="M4 4l16 16"></path></svg>
+                    </button>
+                  </div>
+                  <div class="card-anggota-pw-wrap">
+                    <input id="anggota_{{ $i }}_password_confirmation" name="anggota[{{ $i }}][password_confirmation]" class="fld fld-pw-compact" type="password" placeholder="Confirm password" autocomplete="new-password" aria-label="Ulangi kata sandi akun rekan {{ $i + 1 }}" {{ !$isVisibleAnggota ? 'disabled' : '' }} style="height: 40px; padding: 0 38px 0 12px; border: 1px solid #AAAAAA; border-radius: 8px; font-family: inherit; font-size: 13.5px; color: #212529">
+                    <button type="button" class="btn-ico btn-toggle-pw-compact" data-action="toggle-password" data-target="anggota_{{ $i }}_password_confirmation" aria-label="Tampilkan konfirmasi kata sandi">
+                      <svg class="pw-icon-show" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                      <svg class="pw-icon-hide" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path d="M4 4l16 16"></path></svg>
+                    </button>
+                  </div>
                 </div>
+                <p id="hint_anggota_{{ $i }}_password_confirmation" class="card-anggota-pw-hint" data-anggota-hint="{{ $i }}" style="display: none;"></p>
               </div>
             @endfor
           </div>
@@ -180,13 +211,13 @@
 
         <div style="position: relative">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 16px; top: 16px"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"></path></svg>
-          <input id="nama" name="username" class="fld" type="text" autocomplete="name" aria-label="Nama lengkap" placeholder="nama lengkap" value="{{ old('username', old('nama', $oauthRegisterData['nama'] ?? '')) }}" style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 16px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
+          <input id="nama" name="username" class="fld" type="text" autocomplete="name" aria-label="Nama lengkap" placeholder="Full name" value="{{ old('username', old('nama', $oauthRegisterData['nama'] ?? '')) }}" style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 16px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
         </div>
 
         <div>
           <div style="position: relative">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 16px; top: 16px"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
-            <input id="email" name="email" class="fld" type="email" autocomplete="email" aria-label="Email" aria-describedby="hint-email" placeholder="nama.peserta@gmail.com" value="{{ old('email', $oauthRegisterData['email'] ?? '') }}" {{ !empty($oauthRegisterData['email']) ? 'readonly' : '' }} style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 16px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
+            <input id="email" name="email" class="fld" type="email" autocomplete="email" aria-label="Email" aria-describedby="hint-email" placeholder="Email" value="{{ old('email', $oauthRegisterData['email'] ?? '') }}" {{ !empty($oauthRegisterData['email']) ? 'readonly' : '' }} style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 16px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
           </div>
           <p id="hint-email" style="margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: #5F6B76">{{ !empty($oauthRegisterData['email']) ? 'Email terverifikasi dari akun Google Anda.' : 'Gunakan email aktif untuk verifikasi berkas dan notifikasi seleksi.' }}</p>
         </div>
@@ -194,7 +225,7 @@
         <div>
           <div style="position: relative">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 16px; top: 16px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
-            <input id="telp" name="no_telp" class="fld" type="tel" autocomplete="tel" aria-label="Nomor telepon" aria-describedby="hint-telp" placeholder="no telp" value="{{ old('no_telp') }}" style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 16px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
+            <input id="telp" name="no_telp" class="fld" type="tel" autocomplete="tel" aria-label="Nomor telepon" aria-describedby="hint-telp" placeholder="No" value="{{ old('no_telp') }}" style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 16px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
           </div>
           <p id="hint-telp" style="margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: #5F6B76">Nomor WhatsApp aktif untuk koordinasi dan informasi seleksi.</p>
         </div>
@@ -203,7 +234,7 @@
           <div>
             <div style="position: relative">
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 16px; top: 16px"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
-              <input id="sandi" name="password" class="fld" type="password" autocomplete="new-password" aria-label="Kata sandi" aria-describedby="hint-sandi" placeholder="password" style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 54px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
+              <input id="sandi" name="password" class="fld" type="password" autocomplete="new-password" aria-label="Kata sandi" aria-describedby="hint-sandi" placeholder="Password" style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 54px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
               <button type="button" class="btn-ico" data-action="toggle-password" data-target="sandi" aria-label="Tampilkan kata sandi" style="position: absolute; right: 3px; top: 3px; width: 44px; height: 44px; border: none; border-radius: 8px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
                 <svg class="pw-icon-show" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                 <svg class="pw-icon-hide" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path d="M4 4l16 16"></path></svg>
@@ -218,7 +249,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 16px; top: 16px">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
-              <input id="sandi_confirmation" name="password_confirmation" class="fld" type="password" autocomplete="new-password" aria-label="Konfirmasi kata sandi" aria-describedby="hint-sandi-confirmation" placeholder="ulangi kata sandi" style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 54px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
+              <input id="sandi_confirmation" name="password_confirmation" class="fld" type="password" autocomplete="new-password" aria-label="Konfirmasi kata sandi" aria-describedby="hint-sandi-confirmation" placeholder="Confirm password" style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 54px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
               <button type="button" class="btn-ico" data-action="toggle-password" data-target="sandi_confirmation" aria-label="Tampilkan konfirmasi kata sandi" style="position: absolute; right: 3px; top: 3px; width: 44px; height: 44px; border: none; border-radius: 8px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
                 <svg class="pw-icon-show" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                 <svg class="pw-icon-hide" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path d="M4 4l16 16"></path></svg>
@@ -338,7 +369,7 @@
 
         <div style="position: relative">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 16px; top: 16px"><rect x="5" y="3" width="14" height="18" rx="1"></rect><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"></path></svg>
-          <input id="sekolah" name="institusi" class="fld" type="text" aria-label="Nama sekolah atau perguruan tinggi" placeholder="nama sekolah / perguruan tinggi (contoh: SMKN 2 Depok Sleman)" value="{{ old('institusi') }}" style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 16px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF; text-overflow: ellipsis">
+          <input id="sekolah" name="institusi" class="fld" type="text" aria-label="Nama sekolah atau perguruan tinggi" placeholder="School / University" value="{{ old('institusi') }}" style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 16px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF; text-overflow: ellipsis">
         </div>
 
         <div style="position: relative">
@@ -365,7 +396,7 @@
         <div>
           <div style="position: relative">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 16px; top: 16px"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"></path></svg>
-            <input id="kode" name="captcha" class="fld captcha-input" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="hint-kode" placeholder="4 digit kode di atas" style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 16px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
+            <input id="kode" name="captcha" class="fld captcha-input" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="hint-kode" placeholder="Security code" style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 16px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF">
           </div>
           <p id="hint-kode" style="margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: #5F6B76">Masukkan 4 karakter yang tampil pada gambar (tidak sensitif huruf besar/kecil).</p>
         </div>
@@ -375,6 +406,7 @@
     </form>
 
     <p style="margin: 22px 0 0; text-align: center; font-size: 15px; color: #5F6B76">Sudah punya akun? <a href="{{ route('login') }}" style="font-weight: 700; color: #003566; text-decoration: none">Login</a></p>
+    @endif
     <p style="margin: 10px 0 0; text-align: center; font-size: 12.5px; color: #5F6B76">Magang Kominfo • Dinas Kominfo Sleman • v1.0</p>
   </div>
 </section>

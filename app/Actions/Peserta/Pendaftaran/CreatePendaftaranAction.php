@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Actions\Peserta\Pendaftaran;
 
 use App\Enums\StatusPendaftaranEnum;
+use App\Enums\StatusPenempatanEnum;
 use App\Enums\TipeAuditEnum;
 use App\Exceptions\Domain\PendaftaranAktifGandaException;
 use App\Models\Pendaftaran;
+use App\Models\Penempatan;
 use App\Models\User;
 use App\Services\AuditService;
 use App\Services\QuotaAllocationService;
@@ -35,8 +37,15 @@ class CreatePendaftaranAction
             /** @var User $lockedUser */
             $lockedUser = User::whereKey($user->id)->lockForUpdate()->firstOrFail();
 
-            // 2. Verifikasi ulang ketiadaan pendaftaran aktif di dalam transaksi terkunci
+            // 2. Verifikasi ulang ketiadaan pendaftaran aktif atau penempatan aktif (mis. jalur khusus)
             $this->quotaService->pastikanTidakAdaPendaftaranAktif($lockedUser->id);
+
+            $sudahDitempatkan = Penempatan::where('peserta_id', $lockedUser->id)
+                ->whereIn('status', [StatusPenempatanEnum::Aktif, StatusPenempatanEnum::Selesai])
+                ->exists();
+            if ($sudahDitempatkan) {
+                throw new PendaftaranAktifGandaException('Anda sudah memiliki penempatan magang aktif (Jalur Khusus) dan tidak perlu mengajukan pendaftaran baru.');
+            }
 
             // 3. Tentukan tipe pendaftaran (mandiri vs kelompok)
             $payload = $validatedData;

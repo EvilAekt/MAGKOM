@@ -20,7 +20,7 @@
     <img src="https://img.shields.io/badge/Sentry-4.x-362D59?style=for-the-badge&logo=sentry&logoColor=white" alt="Sentry 4.x" />
     <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Ready" />
     <img src="https://img.shields.io/badge/PHPStan%20%2B%20Pint-Clean-1D4ED8?style=for-the-badge" alt="PHPStan + Pint Clean" />
-    <img src="https://img.shields.io/badge/Tests-1%2C273%20Passed-10B981?style=for-the-badge" alt="1,273 Tests Passed" />
+    <img src="https://img.shields.io/badge/Tests-1%2C315%20Passed-10B981?style=for-the-badge" alt="1,315 Tests Passed" />
   </p>
 
   <p>
@@ -50,9 +50,9 @@ Sebelum adopsi MAGKOM, permohonan magang diajukan melalui penyerahan surat fisik
 
 | Area Modul | Ringkasan Kapabilitas |
 |---|---|
-| **Portal & Pendaftaran** | Publikasi kuota real-time dengan penguncian atomik (`lockForUpdate`), pendaftaran individu maupun kelompok multi-akun (maks. 4 orang), serta antrean verifikasi berkas ber-SLA 5 hari kerja. |
+| **Portal & Pendaftaran** | Publikasi kuota real-time dengan penguncian atomik (`lockForUpdate`), pendaftaran individu maupun tim multi-akun (maks. 4 orang), serta antrean verifikasi berkas ber-SLA 5 hari kerja. |
 | **Penempatan & Bimbingan** | Penempatan dua tahap (batas rasio 20 mentee/pembimbing), penugasan individu & tim (*batch classroom* + multi-link), alur *unsubmit* sebelum review, serta logbook harian berbatas H-3. |
-| **Administrasi & Alumni** | Pengelolaan master data (bidang, bulan, jurusan), jalur khusus kemitraan, distribusi Surat Selesai (individu/kelompok), arsip alumni, dan ekspor Excel/CSV/PDF terproteksi *formula injection*. |
+| **Administrasi & Alumni** | Pengelolaan master data (bidang, bulan, jurusan), jalur khusus kemitraan, distribusi Surat Selesai (individu/tim), arsip alumni, dan ekspor Excel/CSV/PDF terproteksi *formula injection*. |
 | **Tata Kelola & Keamanan** | Dynamic RBAC 13 modul, 2FA TOTP multi-role, sakelar kran kuota darurat, Visual Site Editor landing page, backup `.sql.gz` ber-hash SHA-256, serta *audit trail* 4 kanal *append-only*. |
 
 ---
@@ -61,7 +61,7 @@ Sebelum adopsi MAGKOM, permohonan magang diajukan melalui penyerahan surat fisik
 
 | Peran Pengguna | Lingkup Tanggung Jawab | Area Antarmuka |
 |---|---|---|
-| **Peserta Magang** | Melakukan pendaftaran (mandiri/kelompok), mengunggah dokumen persyaratan, mengisi logbook harian (maks. H-3), mengumpulkan laporan tugas, dan melakukan unsubmit tugas. | `/peserta/*` |
+| **Peserta Magang** | Melakukan pendaftaran (mandiri/tim), mengunggah dokumen persyaratan, mengisi logbook harian (maks. H-3), mengumpulkan laporan tugas, dan melakukan unsubmit tugas. | `/peserta/*` |
 | **Pembimbing Lapangan** | Mengawasi mentee aktif binaan bidang dinas, menerbitkan tugas mandiri/batch, mereview dan menyetujui logbook harian, memeriksa Profil 360 Mentee, mengunduh laporan kinerja (Excel/CSV/PDF), dan menetapkan penyelesaian magang. | `/pembimbing/*` |
 | **Admin Verifikator** | Memeriksa berkas permohonan pendaftar dalam batas SLA 5 hari kerja, mengelola kuota jurusan per periode, melakukan penempatan dua tahap, dan mengunduh bundel berkas arsip ZIP. | `/admin/*` |
 | **SuperAdmin** | Mengelola 12 parameter operasional aplikasi, mengatur matriks hak akses RBAC dinamis, mengelola akun staf kedinasan, mengelola slot kemitraan khusus, mengoperasikan backup dan restore basis data, memantau telemetri server, dan mengelola konten landing page. Bersifat *Read-Only* pada ranah tugas/logbook mentee. | `/superadmin/*` |
@@ -73,10 +73,10 @@ Sebelum adopsi MAGKOM, permohonan magang diajukan melalui penyerahan surat fisik
 - **Bahasa Pemrograman**: PHP 8.3 dengan penegakan tipe data ketat (`declare(strict_types=1);`).
 - **Framework Backend**: Laravel 10.x menerapkan pola *Modular Actions & Specialized Queries* (`app/Actions/`, `app/Queries/`, `app/Services/`).
 - **Basis Data**: MySQL 8.0+ / MariaDB (InnoDB Storage Engine) mengelola 25 tabel domain aplikasi dan 5 tabel framework Laravel.
-- **Frontend & Bundler**: Laravel Blade Templates dengan Vite 6.x mengelola 91 entri aset (39 stylesheet CSS dan 52 modul JavaScript ES Modules).
-- **Keamanan HTTP**: Penegakan Content Security Policy (CSP) ketat `script-src 'self'` tanpa `unsafe-inline`, dengan kepatuhan 0 skrip inline di seluruh 187 Blade view.
+- **Frontend & Bundler**: Laravel Blade Templates dengan Vite 6.x mengelola 103 entri aset (46 stylesheet CSS dan 57 modul JavaScript ES Modules).
+- **Keamanan HTTP**: Penegakan Content Security Policy (CSP) ketat `script-src 'self'` tanpa `unsafe-inline`, dengan kepatuhan 0 skrip inline di seluruh 160 Blade view.
 - **Pustaka Animasi**: GSAP 3.15 untuk transisi splash preloader Sleman dan mikro-interaksi dashboard tanpa layout thrashing.
-- **Pengujian Otomatis**: PHPUnit 10.x dengan 190 berkas pengujian terverifikasi yang dieksekusi di atas SQLite `:memory:`.
+- **Pengujian Otomatis**: PHPUnit 10.x dengan 200 berkas pengujian terverifikasi (1.315 kasus uji) yang dieksekusi di atas SQLite `:memory:`.
 
 ---
 
@@ -191,7 +191,7 @@ Setelah seeder dijalankan pada lingkungan lokal, akun pengujian berikut tersedia
 Setiap perubahan kode diverifikasi melalui 4 tahapan pemeriksaan lokal dan pipeline CI/CD GitHub Actions:
 
 ```bash
-# 1. Menjalankan seluruh test suite otomatis (1.020 kasus uji)
+# 1. Menjalankan seluruh test suite otomatis (1.315 kasus uji)
 php artisan test
 
 # 2. Analisis statis PHPStan / Larastan Level 2 (0 error)
@@ -220,7 +220,7 @@ Dokumentasi rekayasa perangkat lunak MAGKOM dikelola secara modular berbasis ker
 - [**Peta 211 Rute HTTP & Middleware (`docs/architecture/routes.md`)**](docs/architecture/routes.md)
 - [**Panduan Lengkap Pengembangan (`docs/development/development-guide.md`)**](docs/development/development-guide.md)
 - [**Konvensi Penulisan Kode (`docs/development/coding-conventions.md`)**](docs/development/coding-conventions.md)
-- [**Katalog 1.020 Kasus Uji Otomatis (`docs/development/testing.md`)**](docs/development/testing.md)
+- [**Katalog 1.315 Kasus Uji Otomatis (`docs/development/testing.md`)**](docs/development/testing.md)
 - [**Panduan Penanganan Masalah & Solusi Error (`docs/development/troubleshooting.md`)**](docs/development/troubleshooting.md)
 - [**Model Ancaman & Ikhtisar Keamanan (`docs/security/security-overview.md`)**](docs/security/security-overview.md)
 - [**Dynamic RBAC & Kebijakan Otorisasi (`docs/security/authentication-and-authorization.md`)**](docs/security/authentication-and-authorization.md)
@@ -242,7 +242,7 @@ Sistem MAGKOM dikembangkan secara kolaboratif oleh 3 pengembang inti:
 |---|---|
 | [@EvilAekt](https://github.com/EvilAekt) | **Lead Software Architect & Security Lead (Project Owner)**<br>Menetapkan arah arsitektur sistem, aturan bisnis definitif, skema basis data, konkurensi kuota atomik, otorisasi RBAC, suite pengujian otomatis, dan wewenang mutlak approval/merge final ke `main`. |
 | [@aldiartha](https://github.com/aldiartha) | **Fullstack Developer & Admin Systems Specialist**<br>Mengelola modul Administrasi Kominfo (`/admin/*`), antrean verifikasi ber-SLA, penempatan dua tahap, pembatasan beban bimbingan, dan rekapitulasi ekspor spreadsheet kedinasan. |
-| [@NAUFALFEBRIAN62](https://github.com/NAUFALFEBRIAN62) | **Frontend Specialist & UI/UX Interaction Engineer**<br>Mengembangkan antarmuka Blade kepatuhan Zero Inline CSS/JS, portal peserta (`/peserta/*`), dashboard Bento Grid, alur pendaftaran kelompok, dan interaktivitas Vanilla ES Modules/GSAP. |
+| [@NAUFALFEBRIAN62](https://github.com/NAUFALFEBRIAN62) | **Frontend Specialist & UI/UX Interaction Engineer**<br>Mengembangkan antarmuka Blade kepatuhan Zero Inline CSS/JS, portal peserta (`/peserta/*`), dashboard Bento Grid, alur pendaftaran tim, dan interaktivitas Vanilla ES Modules/GSAP. |
 
 Pedoman kontribusi lengkap dan tata kelola pull request dapat dibaca pada [CONTRIBUTING.md](CONTRIBUTING.md).
 

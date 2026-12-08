@@ -11,10 +11,19 @@
     .alur-hero {
         background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(7, 81, 255, 0.88) 100%),
                     url('/images/hero_office_bg.png') center/cover no-repeat;
+        background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(7, 81, 255, 0.88) 100%),
+                          image-set(url('/images/hero_office_bg.webp') type('image/webp'), url('/images/hero_office_bg.png') type('image/png'));
         color: #ffffff;
         padding: 4.5rem 0 3.5rem;
         position: relative;
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 768px) {
+        .alur-hero {
+            background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(7, 81, 255, 0.88) 100%),
+                              image-set(url('/images/hero_office_bg-mobile.webp') type('image/webp'), url('/images/hero_office_bg.png') type('image/png'));
+        }
     }
 
     .alur-hero-content {

@@ -11,9 +11,6 @@
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
 
-    <!-- Preload Aset Logo Prioritas Tinggi (Cegah Flicker / Kedipan saat Navigasi) -->
-    <link rel="preload" as="image" href="{{ asset('images/logo-sleman.png') }}" fetchpriority="high">
-
     <!-- Google Fonts: Open Sans, Plus Jakarta Sans, & JetBrains Mono (DS-MagKom Standar) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,11 +19,8 @@
     <!-- Gentelella Theme CSS -->
     <link rel="stylesheet" href="{{ asset('css/gentelella-theme.css') }}?v={{ file_exists(public_path('css/gentelella-theme.css')) ? (string) filemtime(public_path('css/gentelella-theme.css')) : '1.0' }}">
 
-    <!-- Dashboard Cockpit Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('css/dashboard-cockpit-unified.css') }}">
-
-    <!-- Vite Asset Pipeline (PRD-TASK-VITE-01) -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <!-- Vite Asset Pipeline (PRD-TASK-VITE-01; dashboard-cockpit-unified.css consolidated into peserta-shell.css) -->
+    @vite(['resources/css/app.css', 'resources/css/layouts/peserta-shell.css', 'resources/js/app.js', 'resources/js/layouts/peserta-shell.js'])
 
     <!-- Anti-Flash Theme & Sidebar State Script (External, CSP compliant) -->
     <script src="{{ asset('js/theme-init.js') }}"></script>
@@ -40,7 +34,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="role-peserta">
+<body class="role-peserta" data-preferensi-url="{{ Route::has('peserta.pengaturan.preferensi.update') ? route('peserta.pengaturan.preferensi.update') : '' }}">
     <div class="drawer-backdrop" id="drawerBackdrop" data-action="toggle-sidebar-peserta"></div>
 
     <!-- Sidebar Dashboard Peserta -->
@@ -187,10 +181,6 @@
                         </svg>
                     </span>
                     <span>{{ __('Surat Selesai Magang') }}</span>
-                    <span class="badge-locked" title="{{ __('Terkunci: Fitur tersedia setelah permohonan magang disetujui & ditempatkan') }}" aria-label="{{ __('Terkunci') }}">
-                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                    </span>
-                </div>
                     <span class="badge-locked" title="{{ __('Terkunci: Fitur tersedia setelah permohonan magang disetujui & ditempatkan') }}" aria-label="{{ __('Terkunci') }}">
                         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                     </span>

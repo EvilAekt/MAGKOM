@@ -27,12 +27,11 @@
     @endif
 
     <!-- Form Ganti Kata Sandi -->
-    <form action="{{ route('password.ganti.update') }}" method="POST" novalidate style="display: flex; flex-direction: column; gap: 18px">
+    <form action="{{ route('password.ganti.update') }}" method="POST" novalidate style="display: flex; flex-direction: column; gap: 12px">
       @csrf
 
       <!-- Field Kata Sandi Saat Ini -->
-      <div style="display: flex; flex-direction: column; gap: 8px">
-        <label for="current_password" style="font-size: 14px; font-weight: 600; color: #212529">{{ __('Kata Sandi Saat Ini') }} <span aria-hidden="true" style="color: #C62828">*</span></label>
+      <div>
         <div style="position: relative">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 16px; top: 16px">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -46,7 +45,8 @@
             required 
             autofocus 
             autocomplete="current-password" 
-            placeholder="Masukkan kata sandi saat ini" 
+            aria-label="{{ __('Kata Sandi Saat Ini') }}"
+            placeholder="Current password" 
             style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 54px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF"
           >
           <button type="button" class="btn-ico" data-action="toggle-password" data-target="current_password" aria-label="Tampilkan kata sandi" style="position: absolute; right: 3px; top: 3px; width: 44px; height: 44px; border: none; border-radius: 8px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
@@ -57,8 +57,7 @@
       </div>
 
       <!-- Field Kata Sandi Baru -->
-      <div style="display: flex; flex-direction: column; gap: 8px">
-        <label for="password" style="font-size: 14px; font-weight: 600; color: #212529">{{ __('Kata Sandi Baru') }} <span aria-hidden="true" style="color: #C62828">*</span></label>
+      <div>
         <div style="position: relative">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 16px; top: 16px">
             <path d="M21 2l-2 2m-1.5 1.5L14 9l-1.5-1.5-3 3 1.5 1.5-5 5H2v-4l5-5 1.5 1.5 3-3L12 5.5 13.5 4 15.5 2z"></path>
@@ -70,7 +69,9 @@
             type="password" 
             required 
             autocomplete="new-password" 
-            placeholder="Min. 8 karakter (huruf & angka)" 
+            aria-label="{{ __('Kata Sandi Baru') }}"
+            aria-describedby="hint-password"
+            placeholder="New password" 
             style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 54px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF"
           >
           <button type="button" class="btn-ico" data-action="toggle-password" data-target="password" aria-label="Tampilkan kata sandi" style="position: absolute; right: 3px; top: 3px; width: 44px; height: 44px; border: none; border-radius: 8px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
@@ -79,12 +80,11 @@
           </button>
         </div>
         <div class="pw-strength-wrapper" data-target-input="password"></div>
-        <span style="font-size: 12.5px; color: #5F6B76; line-height: 1.4">{{ __('Minimal 8 karakter dengan kombinasi huruf dan angka.') }}</span>
+        <p id="hint-password" style="margin: 4px 0 0; font-size: 12px; line-height: 1.35; color: #5F6B76">{{ __('Minimal 8 karakter kombinasi huruf dan angka.') }}</p>
       </div>
 
       <!-- Field Konfirmasi Kata Sandi Baru -->
-      <div style="display: flex; flex-direction: column; gap: 8px">
-        <label for="password_confirmation" style="font-size: 14px; font-weight: 600; color: #212529">Konfirmasi {{ __('Kata Sandi Baru') }} <span aria-hidden="true" style="color: #C62828">*</span></label>
+      <div>
         <div style="position: relative">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 16px; top: 16px">
             <polyline points="20 6 9 17 4 12"></polyline>
@@ -96,7 +96,9 @@
             type="password" 
             required 
             autocomplete="new-password" 
-            placeholder="Ulangi kata sandi baru" 
+            aria-label="{{ __('Konfirmasi Kata Sandi Baru') }}"
+            aria-describedby="hint-password-confirmation"
+            placeholder="Confirm password" 
             style="width: 100%; box-sizing: border-box; height: 50px; padding: 0 54px 0 46px; border: 1px solid #AAAAAA; border-radius: 10px; font-family: inherit; font-size: 15px; color: #212529; background: #FFFFFF"
           >
           <button type="button" class="btn-ico" data-action="toggle-password" data-target="password_confirmation" aria-label="Tampilkan konfirmasi kata sandi" style="position: absolute; right: 3px; top: 3px; width: 44px; height: 44px; border: none; border-radius: 8px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
@@ -104,6 +106,7 @@
             <svg class="pw-icon-hide" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display: none"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path d="M4 4l16 16"></path></svg>
           </button>
         </div>
+        <p id="hint-password-confirmation" class="pw-match-hint" style="margin: 4px 0 0; font-size: 12px; line-height: 1.35; color: #5F6B76">{{ __('Masukkan ulang kata sandi yang sama untuk konfirmasi.') }}</p>
       </div>
 
       <!-- Tombol Aksi Submit -->

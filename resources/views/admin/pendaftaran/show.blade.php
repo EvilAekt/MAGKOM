@@ -4,6 +4,10 @@
 
 @section('topbar_title', __('Verifikasi Berkas Pendaftaran Peserta'))
 
+@push('styles')
+    @vite(['resources/css/pages/admin/pendaftaran-show.css'])
+@endpush
+
 @section('content')
 @php
     $user = $pendaftaran->user;
@@ -35,10 +39,18 @@
         $slaDays = (int) $pendaftaran->diajukan_at->diffInDays(now());
     }
 
+    $isKelompok = $pendaftaran->tipe === 'kelompok' || $pendaftaran->kelompokMagang !== null;
+    $namaKelompok = trim((string) ($pendaftaran->kelompokMagang?->nama_kelompok ?? ''));
+    $displayHeaderName = ($isKelompok && $namaKelompok !== '')
+        ? $namaKelompok
+        : ($user?->nama ?? __('Nama Tidak Terdata'));
+
     $namaInisial = '';
-    if ($user?->nama) {
-        $words = explode(' ', trim($user->nama));
-        $namaInisial = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
+    if ($displayHeaderName !== '' && $displayHeaderName !== __('Nama Tidak Terdata')) {
+        $words = preg_split('/\s+/', trim($displayHeaderName)) ?: [];
+        $namaInisial = strtoupper(
+            mb_substr($words[0], 0, 1) . (isset($words[1]) ? mb_substr($words[1], 0, 1) : '')
+        );
     }
 
     $isSiswa = ($profil?->jenjang === \App\Enums\JenjangEnum::Smk
@@ -56,12 +68,16 @@
     <div class="adm-identity-bar">
         <div class="adm-identity-left">
             <div class="adm-avatar-circle" aria-hidden="true">
-                {{ $namaInisial ?: 'MG' }}
+                @if($isKelompok && $pendaftaran->kelompokMagang?->foto_url)
+                    <img src="{{ $pendaftaran->kelompokMagang->foto_url }}" alt="{{ $displayHeaderName }}" class="adm-team-avatar-img">
+                @else
+                    {{ $namaInisial ?: 'MG' }}
+                @endif
             </div>
             <div style="min-width: 0;">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
                     <h1 class="adm-candidate-name">
-                        {{ $user?->nama ?? __('Nama Tidak Terdata') }}
+                        {{ $displayHeaderName }}
                     </h1>
                     <span class="sr-only">{{ $status->label() }}</span>
                     @if($slaDays !== null && $slaDays >= 3)
@@ -104,7 +120,7 @@
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <span style="color: #64748B; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
-                                {{ __('Kelompok') }}:
+                                {{ __('Tim') }}:
                             </span>
                             <strong style="color: #0F172A; font-size: 1.05rem; font-weight: 800;">
                                 {{ $pendaftaran->kelompokMagang->nama_kelompok }}
@@ -123,7 +139,7 @@
                             </thead>
                             <tbody>
                                 <tr style="border-bottom: 1px solid #F1F5F9;">
-                                    <td style="padding: 6px 12px;"><span style="font-weight: 500; color: #64748B;">{{ __('Ketua Kelompok') }}</span></td>
+                                    <td style="padding: 6px 12px;"><span style="font-weight: 500; color: #64748B;">{{ __('Ketua Tim') }}</span></td>
                                     <td style="padding: 6px 12px; font-weight: 400; color: #64748B;">{{ $pendaftaran->user?->nama }}</td>
                                     <td style="padding: 6px 12px; color: #64748B;">{{ $pendaftaran->user?->profil?->nim_nisn ?? '-' }}</td>
                                     <td style="padding: 6px 12px; color: #64748B;">{{ $pendaftaran->user?->profil?->no_hp ?? '-' }}</td>
@@ -174,11 +190,11 @@
                                                     </span>
                                                 @elseif(in_array($dok->jenisDokumen?->kode, ['cv', 'transkrip', 'kartu_pelajar']))
                                                     <span style="font-size: 0.6875rem; font-weight: 700; background: #FEF3C7; color: #92400E; padding: 2px 7px; border-radius: 999px; margin-left: 6px;">
-                                                        {{ __('Ketua Kelompok') }}
+                                                        {{ __('Ketua Tim') }}
                                                     </span>
                                                 @else
                                                     <span style="font-size: 0.6875rem; font-weight: 700; background: #F1F5F9; color: #475569; padding: 2px 7px; border-radius: 999px; margin-left: 6px;">
-                                                        {{ __('Kolektif Kelompok') }}
+                                                        {{ __('Kolektif Tim') }}
                                                     </span>
                                                 @endif
                                             @endif
