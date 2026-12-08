@@ -1,7 +1,7 @@
 /**
  * MAGKOM - Profil & Biodata Peserta Script
  * Modular ES Module (Vite Asset Pipeline)
- * Mematuhi Aturan AGENTS.md (No inline scripts, DOM-safe, Accessible)
+ * Standar Frontend MAGKOM (No inline scripts, DOM-safe, Accessible)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
