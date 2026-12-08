@@ -25,7 +25,7 @@ class RunConcurrentLoadTestCommand extends Command
      *
      * @var string
      */
-    protected $description = 'Menjalankan simulasi concurrent load testing nyata dan menghasilkan laporan metrik latency & throughput (PERF-001)';
+    protected $description = 'Menjalankan in-process serial HTTP Kernel benchmark (bukan simulasi concurrent HTTP server) dan menghasilkan laporan metrik (PERF-001)';
 
     /**
      * Definisi profil beban pengujian (VUs, Total Requests).

@@ -222,14 +222,14 @@
                 <span>{{ __('Individu') }}</span>
                 <span class="adm-category-nav-badge">{{ $queueStats['total_individu'] ?? 0 }}</span>
             </a>
-            <a href="{{ $makeFilterUrl(null, 'kelompok') }}" class="adm-category-nav-item {{ $currentTipe === 'kelompok' ? 'active-kelompok' : '' }}" role="tab" aria-selected="{{ $currentTipe === 'kelompok' ? 'true' : 'false' }}" title="{{ __('Hanya pendaftaran kelompok') }}">
+            <a href="{{ $makeFilterUrl(null, 'kelompok') }}" class="adm-category-nav-item {{ $currentTipe === 'kelompok' ? 'active-kelompok' : '' }}" role="tab" aria-selected="{{ $currentTipe === 'kelompok' ? 'true' : 'false' }}" title="{{ __('Hanya pendaftaran tim') }}">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                     <circle cx="9" cy="7" r="4"></circle>
                     <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                     <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                 </svg>
-                <span>{{ __('Kelompok') }}</span>
+                <span>{{ __('Tim') }}</span>
                 <span class="adm-category-nav-badge">{{ $queueStats['total_kelompok'] ?? 0 }}</span>
             </a>
         </div>
@@ -370,9 +370,15 @@
                                         default => 'neutral',
                                     };
 
+                                    $isKelompok = $item->tipe === 'kelompok' || $item->kelompokMagang !== null;
+                                    $namaKelompok = trim((string) ($item->kelompokMagang?->nama_kelompok ?? ''));
+                                    $displayName = ($isKelompok && $namaKelompok !== '')
+                                        ? $namaKelompok
+                                        : ($item->user?->nama ?? __('Calon Peserta'));
+
                                     // Dynamic 2-letter uppercase initials with rotating palette
-                                    $userName = trim($item->user?->nama ?? __('Peserta'));
-                                    $nameWords = preg_split('/\s+/', $userName);
+                                    $userName = trim($displayName);
+                                    $nameWords = preg_split('/\s+/', $userName) ?: [];
                                     if (count($nameWords) >= 2) {
                                         $initials = mb_substr($nameWords[0], 0, 1) . mb_substr($nameWords[1], 0, 1);
                                     } else {
@@ -397,18 +403,22 @@
                                             $idLabel = $isSmk ? 'NISN' : 'NIM';
                                         @endphp
                                         <div class="adm-user-cell" style="display: flex; align-items: center; gap: 0.85rem;">
-                                            <div class="cv-avatar-sm cv-avatar-palette-{{ $paletteIdx }}" style="width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.825rem; flex-shrink: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.06);">
-                                                {{ $initials }}
+                                            <div class="cv-avatar-sm cv-avatar-palette-{{ $paletteIdx }}" style="width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.825rem; flex-shrink: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.06); overflow: hidden;">
+                                                @if($isKelompok && $item->kelompokMagang?->foto_url)
+                                                    <img src="{{ $item->kelompokMagang->foto_url }}" alt="{{ $displayName }}" class="adm-team-avatar-img">
+                                                @else
+                                                    {{ $initials }}
+                                                @endif
                                             </div>
                                             <div>
                                                 <div style="font-weight: 700; color: #0F172A; font-size: 0.875rem;">
-                                                    {{ $item->user?->nama ?? __('Calon Peserta') }}
+                                                    {{ $displayName }}
                                                 </div>
                                                 @if($item->tipe === 'kelompok' || $item->kelompokMagang)
                                                     <div style="margin-top: 4px;">
-                                                        <span class="adm-badge-kelompok" title="{{ $item->kelompokMagang?->nama_kelompok ? __('Tim') . ': ' . $item->kelompokMagang->nama_kelompok : __('Kelompok') }}">
+                                                        <span class="adm-badge-kelompok" title="{{ $item->kelompokMagang?->nama_kelompok ? __('Tim') . ': ' . $item->kelompokMagang->nama_kelompok : __('Tim') }}">
                                                             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                                                            {{ __('Kelompok') }}
+                                                            {{ __('Tim') }}
                                                             @if($item->kelompokMagang)
                                                                 <span class="sr-only">{{ __('Tim') }}: {{ $item->kelompokMagang->nama_kelompok }}</span>
                                                             @endif

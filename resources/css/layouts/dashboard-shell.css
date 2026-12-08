@@ -1,0 +1,9 @@
+/* =========================================================================
+   MAGKOM DASHBOARD SHELL STYLESHEET (Admin, Pembimbing, SuperAdmin)
+   Extracted from app.css so public/auth/peserta routes do not download it.
+   ========================================================================= */
+
+@import './gentelella.css';
+@import './dashboard.css';
+@import './dashboard-layout-tokens.css';
+@import './dashboard-cockpit.css';

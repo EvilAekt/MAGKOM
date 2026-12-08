@@ -12,9 +12,6 @@
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
 
-    <!-- Preload Aset Logo Prioritas Tinggi (Cegah Flicker / Kedipan saat Navigasi) -->
-    <link rel="preload" as="image" href="{{ asset('images/logo-sleman.png') }}" fetchpriority="high">
-
     <!-- Favicon Resmi Sleman -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 
@@ -26,11 +23,11 @@
     <!-- Gentelella Theme CSS -->
     <link rel="stylesheet" href="{{ asset('css/gentelella-theme.css') }}?v={{ file_exists(public_path('css/gentelella-theme.css')) ? (string) filemtime(public_path('css/gentelella-theme.css')) : '1.0' }}">
 
-    <!-- Dashboard Cockpit Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('css/dashboard-cockpit-unified.css') }}?v={{ file_exists(public_path('css/dashboard-cockpit-unified.css')) ? (string) filemtime(public_path('css/dashboard-cockpit-unified.css')) : '1.0' }}">
-
-    <!-- Vite Asset Pipeline (PRD-TASK-VITE-01) -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <!-- Vite Asset Pipeline (PRD-TASK-VITE-01; dashboard-cockpit-unified.css consolidated into dashboard-shell.css) -->
+    @vite(['resources/css/app.css', 'resources/css/layouts/dashboard-shell.css', 'resources/js/app.js', 'resources/js/layouts/dashboard-shell.js'])
+    @if (request()->routeIs('superadmin.*'))
+        @vite(['resources/css/pages/superadmin/superadmin-common.css'])
+    @endif
 
     <!-- Anti-Flash Theme Script (External, CSP compliant) -->
     <script src="{{ asset('js/theme-init.js') }}"></script>
@@ -499,7 +496,6 @@
                                 <a href="{{ route('admin.surat-selesai.index') }}" class="nav-sub-item {{ $isSuratSelesaiContextSa ? 'active' : '' }}">{{ __('Surat Selesai Magang') }}</a>
                                 <a href="{{ route('admin.laporan.index') }}" class="nav-sub-item {{ request()->routeIs('admin.laporan.*') ? 'active' : '' }}">{{ __('Laporan & Ekspor') }}</a>
                                 <a href="{{ route('superadmin.arsip.index') }}" class="nav-sub-item {{ request()->routeIs('superadmin.arsip.*') || request()->routeIs('admin.arsip.*') ? 'active' : '' }}">{{ __('Arsip Peserta') }}</a>
-                                <div class="nav-sub-divider-label">{{ __('MASTER & KONFIGURASI') }}</div>
                                 <a href="{{ route('admin.slot-khusus.index') }}" class="nav-sub-item {{ request()->routeIs('admin.slot-khusus.*') || request()->routeIs('admin.peserta-khusus.*') || request()->routeIs('superadmin.slot-khusus.*') ? 'active' : '' }}">
                                     <span>{{ __('Jalur Khusus') }}</span>
                                     <span class="sr-only">Slot Khusus</span>

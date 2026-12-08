@@ -473,13 +473,58 @@
                  DATA TIM KELOMPOK MAGANG (JIKA TERDAFTAR KELOMPOK)
                  ======================================================== --}}
             @if($kelompokMagang)
+                @php
+                    $ketuaTim = $kelompokMagang->ketua ?? $user;
+                    $ketuaProfil = $ketuaTim?->profil;
+                    $isKetuaLogin = ($isKetuaTim ?? ((int) $kelompokMagang->ketua_user_id === (int) $user->id));
+                    $teamWords = preg_split('/\s+/', trim((string) $kelompokMagang->nama_kelompok)) ?: [];
+                    $teamInitials = count($teamWords) >= 2
+                        ? strtoupper(mb_substr($teamWords[0], 0, 1) . mb_substr($teamWords[1], 0, 1))
+                        : strtoupper(mb_substr((string) $kelompokMagang->nama_kelompok, 0, 2));
+                @endphp
                 <div class="profil-team-card">
                     <div class="profil-team-header">
-                        <div>
-                            <h3 class="profil-team-title">{{ __('Tim Kelompok:') }} {{ $kelompokMagang->nama_kelompok }}</h3>
-                            <p style="font-size: 0.75rem; color: #64748B; margin: 2px 0 0;">
-                                {!! __('Anda terdaftar sebagai :role.', ['role' => '<strong>' . __('Ketua Tim / Penanggung Jawab') . '</strong>']) !!}
-                            </p>
+                        <div class="profil-team-identity">
+                            <div class="profil-team-avatar" aria-hidden="true">
+                                <img id="teamAvatarImg"
+                                     src="{{ $kelompokMagang->foto_url ?? '' }}"
+                                     alt="{{ __('Foto Tim :nama', ['nama' => $kelompokMagang->nama_kelompok]) }}"
+                                     class="{{ $kelompokMagang->foto_url ? '' : 'is-hidden' }}">
+                                <span id="teamAvatarInitial" class="{{ $kelompokMagang->foto_url ? 'is-hidden' : '' }}">
+                                    {{ $teamInitials ?: 'TM' }}
+                                </span>
+                            </div>
+                            <div>
+                                <h3 class="profil-team-title">{{ __('Tim:') }} {{ $kelompokMagang->nama_kelompok }}</h3>
+                                <p class="profil-team-subtitle">
+                                    @if($isKetuaLogin)
+                                        {!! __('Anda terdaftar sebagai :role.', ['role' => '<strong>' . __('Ketua Tim / Penanggung Jawab') . '</strong>']) !!}
+                                    @else
+                                        {!! __('Anda terdaftar sebagai :role.', ['role' => '<strong>' . __('Anggota Tim') . '</strong>']) !!}
+                                    @endif
+                                </p>
+                                @if($isKetuaLogin)
+                                    <div class="profil-team-photo-actions">
+                                        <input type="file" id="inputFotoTim" name="foto_tim" accept="image/jpeg,image/png,image/jpg,image/webp" hidden>
+                                        <input type="hidden" id="inputHapusFotoTim" name="hapus_foto_tim" value="0">
+                                        <button type="button" id="btnUploadTeamPhoto" class="profil-team-photo-btn">
+                                            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                            </svg>
+                                            <span>{{ $kelompokMagang->foto ? __('Ganti Foto Tim') : __('Pilih Foto Tim') }}</span>
+                                        </button>
+                                        @if($kelompokMagang->foto)
+                                            <button type="button" id="btnRemoveTeamPhoto" class="profil-team-photo-remove-btn">
+                                                {{ __('Hapus Foto Tim') }}
+                                            </button>
+                                        @endif
+                                        <span id="teamPhotoInfoText" class="profil-team-photo-info"></span>
+                                    </div>
+                                    @error('foto_tim')
+                                        <span class="profil-error-text">{{ $message }}</span>
+                                    @enderror
+                                @endif
+                            </div>
                         </div>
                         <span class="profil-team-badge">
                             {{ $kelompokMagang->anggota->count() + 1 }} {{ __('Peserta Terdaftar') }}
@@ -498,42 +543,62 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr style="background: #F8FAFC;">
+                                <tr style="{{ $isKetuaLogin ? 'background: #F8FAFC;' : '' }}">
                                     <td><strong>1</strong></td>
                                     <td>
-                                        <div style="font-weight: 700;">{{ $user->nama ?? $user->name }}</div>
-                                        <div style="font-size: 0.72rem; color: #64748B;">{{ $profil?->institusi ?? __('Institusi Terdaftar') }}</div>
+                                        <div style="font-weight: 700;">
+                                            {{ $ketuaTim?->nama ?? $ketuaTim?->name ?? '-' }}
+                                            @if($isKetuaLogin)
+                                                <span style="font-size: 0.7rem; color: #0284C7; font-weight: 700;">({{ __('Anda') }})</span>
+                                            @endif
+                                        </div>
+                                        <div style="font-size: 0.72rem; color: #64748B;">{{ $ketuaProfil?->institusi ?? __('Institusi Terdaftar') }}</div>
                                     </td>
                                     <td>
                                         <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px;">
                                             ★ {{ __('Ketua Tim') }}
                                         </span>
                                     </td>
-                                    <td style="font-family: monospace;">{{ $profil?->nim_nisn ?? '-' }}</td>
+                                    <td style="font-family: monospace;">{{ $ketuaProfil?->nim_nisn ?? '-' }}</td>
                                     <td>
-                                        <div>{{ $profil?->no_hp ?? $user->no_telp ?? '-' }}</div>
-                                        <div style="font-size: 0.72rem; color: #64748B;">{{ $user->email }}</div>
+                                        <div>{{ $ketuaProfil?->no_hp ?? $ketuaTim?->no_telp ?? '-' }}</div>
+                                        <div style="font-size: 0.72rem; color: #64748B;">{{ $ketuaTim?->email ?? '-' }}</div>
                                     </td>
                                 </tr>
                                 @forelse($kelompokMagang->anggota as $idx => $anggota)
-                                    <tr>
+                                    @php
+                                        $anggotaUser = $anggota->user;
+                                        $anggotaProfil = $anggotaUser?->profil;
+                                        $isCurrentAnggota = (int) $anggota->user_id === (int) $user->id;
+                                    @endphp
+                                    <tr style="{{ $isCurrentAnggota ? 'background: #F8FAFC;' : '' }}">
                                         <td>{{ $idx + 2 }}</td>
-                                        <td><div style="font-weight: 600;">{{ $anggota->nama }}</div></td>
+                                        <td>
+                                            <div style="font-weight: {{ $isCurrentAnggota ? '700' : '600' }};">
+                                                {{ $anggotaUser?->nama ?? $anggota->nama }}
+                                                @if($isCurrentAnggota)
+                                                    <span style="font-size: 0.7rem; color: #0284C7; font-weight: 700;">({{ __('Anda') }})</span>
+                                                @endif
+                                            </div>
+                                            @if($anggotaProfil?->institusi)
+                                                <div style="font-size: 0.72rem; color: #64748B;">{{ $anggotaProfil->institusi }}</div>
+                                            @endif
+                                        </td>
                                         <td>
                                             <span style="font-size: 0.7rem; font-weight: 600; background: #F1F5F9; color: #475569; padding: 2px 6px; border-radius: 4px;">
                                                 {{ __('Anggota') }}
                                             </span>
                                         </td>
-                                        <td style="font-family: monospace;">{{ $anggota->nim_nisn ?? '-' }}</td>
+                                        <td style="font-family: monospace;">{{ $anggotaProfil?->nim_nisn ?? $anggota->nim_nisn ?? '-' }}</td>
                                         <td>
-                                            <div>{{ $anggota->no_hp ?? '-' }}</div>
-                                            <div style="font-size: 0.72rem; color: #64748B;">{{ $anggota->email ?? '-' }}</div>
+                                            <div>{{ $anggotaProfil?->no_hp ?? $anggota->no_hp ?? '-' }}</div>
+                                            <div style="font-size: 0.72rem; color: #64748B;">{{ $anggotaUser?->email ?? $anggota->email ?? '-' }}</div>
                                         </td>
                                     </tr>
                                 @empty
                                     <tr>
                                         <td colspan="5" style="text-align: center; color: #64748B; font-size: 0.75rem; padding: 12px;">
-                                            {{ __('Belum ada rekan anggota kelompok yang ditambahkan.') }}
+                                            {{ __('Belum ada rekan anggota tim yang ditambahkan.') }}
                                         </td>
                                     </tr>
                                 @endforelse

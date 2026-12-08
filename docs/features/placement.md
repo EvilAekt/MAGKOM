@@ -3,7 +3,7 @@
 | Informasi | Keterangan |
 |---|---|
 | Status | Verified |
-| Terakhir Diverifikasi | 2026-11-15 |
+| Terakhir Diverifikasi | 2026-12-08 |
 | Modul Sistem | `penempatan.pembimbing` |
 | Rute Terkait | `/admin/penempatan`, `/admin/penempatan/reassign`, `/admin/penempatan/bulk-reassign` |
 | Referensi Implementasi | `app/Actions/Admin/Penempatan/`, `app/Services/PlacementService.php` |
@@ -11,7 +11,7 @@
 ---
 
 ## 1. Overview
-Fitur Penempatan Dua Tahap (*Two-Stage Placement*) mengatur alur kerja pemisahan antara kelulusan seleksi administrasi berkas dan penetapan penempatan teknis kedinasan. Pendaftar yang berkasnya dinyatakan disetujui masuk ke antrean *Belum Ditempatkan*. Administrator kemudian melakukan plotting peserta ke unit kerja bidang teknis (Aptika, IKP, Statistik, Persandian, atau Sekretariat) serta menunjuk Aparatur Sipil Negara (ASN) pembimbing berdasarkan rasio batas beban bimbingan (*mentee limiter*).
+Fitur Penempatan Dua Tahap (*Two-Stage Placement*) mengatur alur kerja pemisahan antara kelulusan seleksi administrasi berkas dan penetapan penempatan teknis kedinasan. Pendaftar yang berkasnya dinyatakan disetujui masuk ke antrean *Belum Ditempatkan*—termasuk dukungan aktivasi akun anggota tim, pemantauan kelengkapan biodata tim lengkap melalui halaman detail antrean (`admin/penempatan/antrean-show`), serta deduplikasi baris tim pada tabel penempatan. Administrator kemudian melakukan plotting peserta ke unit kerja bidang teknis (Aptika, IKP, Statistik, Persandian, atau Sekretariat) serta menunjuk Aparatur Sipil Negara (ASN) pembimbing berdasarkan rasio batas beban bimbingan (*mentee limiter*), serta mengelola modal alokasi slot khusus kemitraan.
 
 ---
 
@@ -101,6 +101,8 @@ flowchart TD
 ## 11. Testing
 - `Tests\Feature\AdminPenempatanDuaTahapTest`: Menguji alur penempatan dua tahap dan transisi status pendaftar.
 - `Tests\Feature\AdminPenempatanArchitectureAndSecurityTest`: Menguji penolakan sistem saat pembimbing mencapai batas 20 mentee dan pengujian rotasi pembimbing massal.
+- `Tests\Feature\AdminPenempatanKelompokDeduplicationTest`: Menguji deduplikasi baris tim pada tampilan penempatan administrasi.
+- `Tests\Feature\TimAnggotaLoginBiodataDanPenempatanTest`: Menguji aktivasi login anggota tim pasca persetujuan, pengisian foto/biodata, dan tampilannya di halaman antrean penempatan.
 
 ---
 

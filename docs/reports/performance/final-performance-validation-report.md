@@ -1,3 +1,5 @@
+> **[HISTORICAL REPORT — 2026-11-13]** Dokumen ini merupakan arsip laporan validasi historis (berfokus pada FCP/DCL pada lingkungan Laragon lokal) dan tidak lagi merepresentasikan `HEAD` terkini maupun metrik Core Web Vitals (LCP, INP, CLS) multi-perangkat. Rujuk Master Plan `2026-12-02` untuk baseline dan validasi terbaru.
+
 # 📋 LAPORAN VALIDASI AKHIR PERFORMA INDEPENDEN
 ## EVALUASI MENYELURUH OPTIMASI FASE P0 HINGGA P3 (PORTAL MAGKOM)
 

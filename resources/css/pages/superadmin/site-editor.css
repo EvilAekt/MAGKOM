@@ -64,7 +64,7 @@ body.wp-site-editor-body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 16px;
+    padding: 0 0 0 16px;
     z-index: 50;
     position: relative;
     user-select: none;
@@ -171,17 +171,8 @@ body.wp-site-editor-body {
 .canvas-page-selector-wrap {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    margin-left: 6px;
-}
-
-.canvas-page-selector-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #64748b;
-    white-space: nowrap;
-    user-select: none;
-    letter-spacing: -0.1px;
+    gap: 0;
+    margin: 0;
 }
 
 .canvas-page-select-box {
@@ -302,6 +293,7 @@ body.wp-site-editor-body {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 12px;
 }
 
 .wp-viewport-switcher {
@@ -347,9 +339,32 @@ body.wp-site-editor-body {
 }
 
 .wp-header-right {
+    width: clamp(460px, 28vw, 540px);
+    flex: 0 0 clamp(460px, 28vw, 540px);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-left: none;
+    background: var(--wp-admin-surface);
+    box-sizing: border-box;
+    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), flex 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wp-header-right-actions {
     display: flex;
     align-items: center;
     gap: 8px;
+}
+
+body.is-inspector-collapsed .wp-header-right {
+    width: auto;
+    flex: 0 0 auto;
+    border-left: none;
+    background: transparent;
+    padding-right: 16px;
+    padding-left: 12px;
 }
 
 /* Status Penyimpanan Draf Kompak & Responsif di Header Topbar */
@@ -686,6 +701,7 @@ body.wp-site-editor-body {
    ========================================================================== */
 .wp-canvas-area {
     flex: 1;
+    min-width: 0;
     height: 100%;
     overflow-y: auto;
     padding: 24px 20px;
@@ -703,8 +719,13 @@ body.wp-site-editor-body {
 /* Responsive Frame Containers */
 .wp-canvas-frame-container {
     transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease;
-    background: #ffffff;
+    background: transparent;
     position: relative;
+    box-sizing: border-box;
+    isolation: isolate;
+    contain: paint;
+    transform: translateZ(0);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
 
 .wp-canvas-frame-container.device-desktop {
@@ -716,35 +737,53 @@ body.wp-site-editor-body {
     border: 1px solid #e2e8f0;
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
     overflow: hidden;
+    background: #ffffff;
+}
+
+.wp-canvas-frame-container.device-desktop .wp-preview-iframe {
+    border-radius: 11px;
 }
 
 .wp-canvas-frame-container.device-tablet {
     width: 768px;
-    min-height: 1024px;
+    height: calc(100% - 24px);
+    min-height: 820px;
+    max-height: 1024px;
     border-radius: 20px;
     border: 8px solid #1e293b;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.22);
     overflow: hidden;
     margin: 12px auto;
+    background: #1B3860;
+}
+
+.wp-canvas-frame-container.device-tablet .wp-preview-iframe {
+    border-radius: 12px; /* 20px outer - 8px border = 12px inner radius */
 }
 
 .wp-canvas-frame-container.device-mobile {
     width: 375px;
-    min-height: 760px;
+    height: calc(100% - 24px);
+    min-height: 667px;
+    max-height: 812px;
     border-radius: 32px;
     border: 10px solid #1e293b;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.22);
     overflow: hidden;
     margin: 12px auto;
+    background: #1B3860;
+}
+
+.wp-canvas-frame-container.device-mobile .wp-preview-iframe {
+    border-radius: 22px; /* 32px outer - 10px border = 22px inner radius */
 }
 
 .wp-preview-iframe {
     width: 100%;
     height: 100%;
     border: none;
-    border-radius: inherit;
     display: block;
-    background: #ffffff;
+    background: transparent;
 }
 
 /* Floating Block Toolbar (Gutenberg Parity) */
@@ -835,7 +874,8 @@ body.wp-site-editor-body {
    5. RIGHT INSPECTOR PANEL (PENGATURAN BLOK & HALAMAN)
    ========================================================================== */
 .wp-site-inspector {
-    width: 350px;
+    width: clamp(460px, 28vw, 540px);
+    flex: 0 0 clamp(460px, 28vw, 540px);
     height: 100%;
     background: var(--wp-admin-surface);
     border-left: 1px solid var(--wp-admin-border);
@@ -843,8 +883,8 @@ body.wp-site-editor-body {
     flex-direction: column;
     overflow: hidden;
     z-index: 45;
-    flex-shrink: 0;
-    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.02);
+    box-shadow: -4px 0 24px rgba(15, 23, 42, 0.06);
+    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .wp-inspector-tabs {
@@ -885,22 +925,42 @@ body.wp-site-editor-body {
     flex: 1;
     overflow-y: auto;
     padding-bottom: 30px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.wp-tab-pane::-webkit-scrollbar {
+    width: 6px;
+}
+
+.wp-tab-pane::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.wp-tab-pane::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+    transition: background 0.2s ease;
+}
+
+.wp-tab-pane::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
 }
 
 .wp-block-header-card {
-    padding: 16px 20px;
+    padding: 20px 22px;
     border-bottom: 1px solid #f1f5f9;
-    background: #f8fafc;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
 }
 
 .wp-block-badge-row {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
 }
 
 .wp-block-badge {
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.5px;
     color: var(--wp-admin-theme);
@@ -910,21 +970,22 @@ body.wp-site-editor-body {
 }
 
 .wp-active-block-title {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 700;
-    color: var(--wp-admin-text);
+    color: #0f172a;
+    letter-spacing: -0.01em;
 }
 
 .wp-active-block-desc {
-    font-size: 12px;
-    color: var(--wp-admin-subtle);
+    font-size: 13.5px;
+    color: #64748b;
     margin-top: 4px;
-    line-height: 1.4;
+    line-height: 1.45;
 }
 
 /* Block Quick Switcher Dropdown */
 .wp-block-quick-switcher-wrap {
-    margin-top: 12px;
+    margin-top: 14px;
 }
 
 .wp-block-switcher-box {
@@ -932,10 +993,10 @@ body.wp-site-editor-body {
     display: flex;
     align-items: center;
     background: #ffffff;
-    border: 1px solid #cbd5e1;
+    border: 1.5px solid #cbd5e1;
     border-radius: 8px;
-    height: 36px;
-    transition: all 0.15s ease;
+    height: 42px;
+    transition: all 0.2s ease;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
@@ -945,12 +1006,12 @@ body.wp-site-editor-body {
 
 .wp-block-switcher-box:focus-within {
     border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 .wp-block-switcher-icon-prefix {
     position: absolute;
-    left: 10px;
+    left: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -961,7 +1022,7 @@ body.wp-site-editor-body {
 
 .wp-block-switcher-chevron {
     position: absolute;
-    right: 10px;
+    right: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -973,8 +1034,8 @@ body.wp-site-editor-body {
 .wp-block-switcher-select {
     width: 100%;
     height: 100%;
-    padding: 0 28px 0 32px;
-    font-size: 12px;
+    padding: 0 32px 0 38px;
+    font-size: 14px;
     font-weight: 600;
     color: #0f172a;
     background: transparent;
@@ -992,9 +1053,9 @@ body.wp-site-editor-body {
 }
 
 .wp-accordion-summary {
-    padding: 14px 18px;
-    font-weight: 600;
-    font-size: 13px;
+    padding: 16px 22px;
+    font-weight: 700;
+    font-size: 15px;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -1015,14 +1076,14 @@ body.wp-site-editor-body {
 .wp-accordion-heading {
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: #334155;
-    font-weight: 600;
+    gap: 10px;
+    color: #1e293b;
+    font-weight: 700;
 }
 
 .wp-accordion-arrow {
-    font-size: 12px;
-    color: var(--wp-admin-subtle);
+    font-size: 14px;
+    color: #64748b;
     transition: transform 0.2s ease;
 }
 
@@ -1031,12 +1092,12 @@ body.wp-site-editor-body {
 }
 
 .wp-accordion-body {
-    padding: 0 18px 18px 18px;
+    padding: 4px 22px 24px 22px;
 }
 
 /* Form Controls Inside Inspector */
 .wp-field-group {
-    margin-top: 18px;
+    margin-top: 20px;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -1046,18 +1107,18 @@ body.wp-site-editor-body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
 }
 
 .wp-field-label-row label,
 .wp-field-group>label {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
-    color: #334155;
+    color: #1e293b;
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
     transform-origin: left center;
     transition: color 0.22s cubic-bezier(0.4, 0, 0.2, 1), transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -1070,12 +1131,12 @@ body.wp-site-editor-body {
 }
 
 .wp-pixel-badge {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--wp-admin-theme);
     background: #eff6ff;
     border: 1px solid #bfdbfe;
-    padding: 2px 6px;
+    padding: 3px 8px;
     border-radius: 4px;
 }
 
@@ -1118,7 +1179,7 @@ body.wp-site-editor-body {
     padding: 10px 14px;
     border: 1.5px solid #cbd5e1;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 500;
     color: var(--wp-admin-text);
     background: #ffffff;
@@ -1147,11 +1208,11 @@ body.wp-site-editor-body {
 /* Textarea Naratif Paragraf Panjang - Lebih Luas & Nyaman Tanpa Grip Handle */
 .wp-textarea-input {
     width: 100%;
-    min-height: 64px;
-    padding: 10px 14px;
+    min-height: 72px;
+    padding: 12px 14px;
     border: 1.5px solid #cbd5e1;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 14.5px;
     line-height: 1.6;
     font-family: inherit;
     color: var(--wp-admin-text);
@@ -1276,13 +1337,13 @@ textarea.wp-textarea-input::-webkit-resizer,
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 0;
+    padding: 12px 0;
 }
 
 .wp-toggle-row label {
-    font-size: 12.5px;
-    font-weight: 500;
-    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
     cursor: pointer;
     margin-bottom: 0;
 }
@@ -1291,34 +1352,35 @@ textarea.wp-textarea-input::-webkit-resizer,
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 12px;
+    margin-top: 14px;
 }
 
 .wp-color-row label {
-    font-size: 12px;
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
 }
 
 .wp-color-picker-wrap {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
 }
 
 .wp-color-picker-wrap input[type="color"] {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border: 1px solid var(--wp-admin-border);
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
     padding: 0;
     background: none;
 }
 
 .wp-color-hex {
-    font-size: 11px;
+    font-size: 13px;
     font-family: monospace;
-    color: var(--wp-admin-subtle);
+    color: #475569;
 }
 
 /* ==========================================================================
@@ -1418,32 +1480,32 @@ textarea.wp-textarea-input::-webkit-resizer,
     background: #eff6ff;
     border: 1px solid #bfdbfe;
     border-radius: 8px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
     color: #1e3a8a;
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.55;
 }
 
 .wp-banner-guidelines-header {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     font-weight: 700;
-    font-size: 12.5px;
+    font-size: 14.5px;
     color: #1e40af;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
 .wp-banner-guidelines-list {
     margin: 0;
-    padding-left: 18px;
+    padding-left: 20px;
     list-style-type: disc;
     color: #1e3a8a;
 }
 
 .wp-banner-guidelines-list li {
-    margin-bottom: 3px;
+    margin-bottom: 5px;
 }
 
 .wp-banner-guidelines-list li strong {
@@ -1454,11 +1516,11 @@ textarea.wp-textarea-input::-webkit-resizer,
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .wp-slides-repeater-title {
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 700;
     color: #0f172a;
 }
@@ -1663,7 +1725,7 @@ textarea.wp-textarea-input::-webkit-resizer,
 }
 
 .wp-faq-repeater-title {
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 700;
     color: #0f172a;
 }
@@ -1697,11 +1759,11 @@ textarea.wp-textarea-input::-webkit-resizer,
 }
 
 .wp-faq-item-badge {
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 700;
     color: #b45309;
     background: #fef3c7;
-    padding: 2px 8px;
+    padding: 3px 8px;
     border-radius: 4px;
 }
 
@@ -1980,34 +2042,54 @@ textarea.wp-textarea-input::-webkit-resizer,
     justify-content: space-between;
     border-bottom: 1px solid var(--wp-admin-border);
     background: var(--wp-admin-surface);
-    padding: 2px 8px 2px 4px;
-    min-height: 48px;
+    padding: 0 18px 0 22px;
+    min-height: 56px;
 }
 
 .wp-inspector-header-title {
-    padding: 10px 12px;
     display: flex;
     align-items: center;
+    gap: 8px;
 }
 
 .wp-inspector-heading {
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 700;
-    color: var(--wp-admin-text);
+    color: #0f172a;
     letter-spacing: -0.01em;
+}
+
+.wp-inspector-close-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.wp-inspector-close-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    transform: scale(1.05);
 }
 
 .wp-block-badge-row {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
 }
 
 .wp-block-type-icon,
 .wp-block-badge-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
     background: #eff6ff;
     border: 1px solid #bfdbfe;
     color: #2563eb;
@@ -2015,7 +2097,7 @@ textarea.wp-textarea-input::-webkit-resizer,
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.08);
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.08);
     transition: all 0.2s ease;
 }
 
@@ -2024,33 +2106,45 @@ textarea.wp-textarea-input::-webkit-resizer,
     color: #2563eb;
 }
 
+/* Modern Segmented Control Pill Subtabs */
 .wp-block-subtabs {
     display: flex;
-    border-bottom: 1px solid var(--wp-admin-border);
-    background: #fafafa;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 5px;
+    margin: 14px 22px 10px 22px;
+    gap: 5px;
 }
 
 .wp-subtab-btn {
     flex: 1;
-    padding: 8px 0;
-    font-size: 12px;
+    padding: 9px 14px;
+    font-size: 13.5px;
     font-weight: 600;
-    color: var(--wp-admin-subtle);
+    color: #64748b;
     background: transparent;
     border: none;
-    border-bottom: 2px solid transparent;
+    border-radius: 7px;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
 }
 
 .wp-subtab-btn:hover {
-    color: var(--wp-admin-text);
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.6);
 }
 
 .wp-subtab-btn.is-active {
-    color: var(--wp-admin-theme);
-    border-bottom-color: var(--wp-admin-theme);
-    background: var(--wp-admin-surface);
+    color: #0f172a;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+    font-weight: 700;
 }
 
 .wp-subpane {
@@ -2061,10 +2155,34 @@ textarea.wp-textarea-input::-webkit-resizer,
     display: block;
 }
 
+/* Clean 2-column Grid for Button Text + Link URL */
 .wp-input-with-icon {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Helper Cards Inside Inspector */
+.wp-card-subpanel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wp-card-subpanel:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.wp-field-subheading {
+    font-weight: 700;
+    font-size: 14px;
+    color: #1e293b;
+    margin-top: 20px;
+    margin-bottom: 10px;
 }
 
 .wp-media-preview-box {
@@ -2110,15 +2228,16 @@ textarea.wp-textarea-input::-webkit-resizer,
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
+    font-size: 13.5px;
     cursor: pointer;
 }
 
 .wp-field-help {
     display: block;
-    font-size: 11px;
-    color: var(--wp-admin-subtle);
-    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #64748b;
+    margin-top: 6px;
 }
 
 /* ==========================================================================
