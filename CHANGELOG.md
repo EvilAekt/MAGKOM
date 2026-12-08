@@ -5,6 +5,33 @@ Format berkas ini mengacu pada panduan [Keep a Changelog](https://keepachangelog
 
 ---
 
+## [1.4.0] - 2026-12-08
+
+### Ditambahkan
+- **Aktivasi Anggota Tim, Kelengkapan Profil & Biodata Tim Lengkap**: Anggota tim kini dapat diaktifkan setelah pendaftaran tim diterima, melengkapi biodata dan foto profil secara mandiri, serta ditampilkan secara penuh pada halaman detail antrean penempatan (`admin/penempatan/antrean-show`).
+- **Foto Profil Tim & Integrasi Foto Mentee**: Penambahan kolom `foto` pada tabel `kelompok_magang` (`2026_12_01_180000_add_foto_to_kelompok_magang_table`), dukungan unggah foto tim di profil peserta, tampilan nama tim & peran anggota pada profil mentee pembimbing, serta integrasi foto avatar mentee di daftar dan profil pembimbing/admin.
+- **Akses Logbook Read-Only Pasca Selesai**: Peserta dengan status penempatan `selesai` tetap dapat membaca riwayat logbook hariannya dalam mode *read-only*.
+- **Validasi Kata Sandi Tim & Pill Filter Tugas Aktif**: Penambahan toggle lihat kata sandi serta validasi kecocokan konfirmasi kata sandi pada registrasi tim, dan indikator pill filter tugas aktif pada portal peserta.
+- **Pengujian Beban HTTP (`k6`) & Gerbang Budget Bundle CI**: Penambahan skrip load test `tests/load/k6-magkom-staging.js`, pemeriksa budget aset `scripts/check-asset-budget.mjs`, workflow `.github/workflows/performance-budget.yml`, dan checklist rilis performa (`docs/operations/performance-release-checklist.md`).
+
+### Diubah
+- **Standardisasi Terminologi "Tim"**: Penyeragaman istilah "Kelompok" menjadi "Tim" pada seluruh antarmuka view, terjemahan dwibahasa, kontroler, log audit, dan dokumentasi produk.
+- **Penyempurnaan Visual Site Editor**: Perluasan panel inspector menjadi `540px` dengan skala tipografi yang lebih nyaman dibaca, perampingan kontrol topbar, penyederhanaan subtab inspector, serta penghapusan pemisah tombol publish.
+- **Filter Tugas Terarah untuk Peserta Individu**: Menyembunyikan tab filter tipe tugas tim bagi peserta jalur individu agar navigasi tugas lebih ringkas.
+
+### Diperbaiki
+- **Perbaikan Bug Lintas 4 Portal Aktor**: Penyelesaian bug prioritas tinggi dan menengah pada modul Admin, Pembimbing, Peserta, dan SuperAdmin (termasuk guard `PenempatanPolicy::viewAny` untuk Admin & SuperAdmin read-only).
+- **Perbaikan Layout, Dark Mode, PDF Logbook & Jalur Khusus**: Pembenahan kontras dark mode, akses PDF logbook, alur tampilan jalur khusus kemitraan, perapian modal form slot khusus, penghapusan duplikasi baris tim pada tabel penempatan admin, penghapusan label pemisah Master & Konfigurasi di submenu SuperAdmin, responsivitas 100% halaman laporan pembimbing, serta perbaikan clipping bezel tablet/mobile di Site Editor.
+
+### Performa
+- **Pemecahan CSS & JS Berbasis Role Shell (`MAG-PERF-005` s/d `007`)**: Pemecahan `app.css` dan `app.js` menjadi core bundle, role shells (`dashboard-shell`, `peserta-shell`), dynamic `superadmin-motion`, serta konsolidasi tautan CSS legacy yang duplikat (total 103 entri Vite: 46 CSS dan 57 JS).
+- **Optimasi Gambar WebP, LCP & Cache Nginx (`MAG-PERF-009`, `010`, `013`, `018`)**: Penambahan varian gambar WebP dan mobile fallback di `public/images/`, penghapusan preload logo PNG 385 KB, prioritas preload slide hero pertama dan LCP `/panduan-alur`, serta penyatuan kebijakan cache immutable Vite dan aset statis 30 hari pada konfigurasi Nginx.
+
+### Dihapus
+- **Pembersihan Sisa Modul Usang**: Penghapusan berkas yatim, rute rusak, dan sisa artefak modul yang telah dihentikan (`agenda_bimbingan`, `waiting_list`, `penilaian`/`rubrik`, `sertifikat`/`survei`, dan `presensi`).
+
+---
+
 ## [1.3.0] - 2026-11-14
 
 ### Ditambahkan

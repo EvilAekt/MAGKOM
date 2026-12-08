@@ -3,7 +3,7 @@
 | Informasi | Keterangan |
 |---|---|
 | Status | Verified |
-| Terakhir Diverifikasi | 2026-11-25 |
+| Terakhir Diverifikasi | 2026-12-08 |
 | Modul Sistem | `bimbingan.logbook-tugas`, `pendaftaran.magang` |
 | Rute Terkait | `/peserta/dashboard`, `/peserta/tugas/*`, `/peserta/logbook/*`, `/peserta/selesai-magang/*`, `/peserta/profil`, `/peserta/pengaturan` |
 | Referensi Implementasi | `app/Http/Controllers/Peserta/`, `resources/views/peserta/` |
@@ -11,7 +11,7 @@
 ---
 
 ## 1. Overview
-Portal Peserta adalah antarmuka kerja terpadu bagi siswa SMK dan mahasiswa selama menjalani program magang di Diskominfo Sleman. Fitur ini mengusung arsitektur dashboard **Bento Grid** modern yang ergonomis, sistem penyerahan tugas proyek bimbingan terstruktur (mendukung **Tugas Individu** maupun **Tugas Tim** dengan filter kategori serta pengumpulan multi-link), alur pembatalan pengiriman tugas (*unsubmit workflow*) untuk revisi mandiri, presensi logbook kegiatan harian berbatas waktu (maksimal mundur 3 hari kerja), halaman **Selesai Magang** (`/peserta/selesai-magang`) untuk pratinjau dan pengunduhan Surat Keterangan Selesai Magang, serta pengelolaan profil, kontak darurat, dan keamanan 2FA.
+Portal Peserta adalah antarmuka kerja terpadu bagi siswa SMK dan mahasiswa selama menjalani program magang di Diskominfo Sleman. Fitur ini mengusung arsitektur dashboard **Bento Grid** modern yang ergonomis, sistem penyerahan tugas proyek bimbingan terstruktur (mendukung **Tugas Individu** maupun **Tugas Tim** dengan pill filter kategori aktif bagi anggota tim dan penyembunyian filter tim untuk peserta individu, serta pengumpulan multi-link), alur pembatalan pengiriman tugas (*unsubmit workflow*) untuk revisi mandiri, presensi logbook kegiatan harian berbatas waktu (maksimal mundur 3 hari kerja) beserta akses *read-only* riwayat logbook setelah magang selesai, halaman **Selesai Magang** (`/peserta/selesai-magang`) untuk pratinjau dan pengunduhan Surat Keterangan Selesai Magang, serta pengelolaan profil, foto profil tim, kontak darurat, dan keamanan 2FA.
 
 ---
 
@@ -113,6 +113,9 @@ flowchart TD
 - `Tests\Feature\MultiLinkTugasTest`: Menguji validasi form request pengumpulan tugas multi-link, decoding format string legacy, dan persistensi URL.
 - `Tests\Feature\TugasLogbookTest`: Menguji penolakan validasi tanggal mundur logbook dan penyimpanan multi-lampiran.
 - `Tests\Feature\PesertaTugasBatalKirimTest`: Menguji keberhasilan unsubmit saat tugas belum direview dan pencegahan unsubmit pasca-review.
+- `Tests\Feature\PesertaProfilFotoTimTest`: Menguji unggah foto tim dan pembaruan profil peserta.
+- `Tests\Feature\PesertaTugasFilterTabsTest` & `Tests\Feature\TugasTimDanIndividuTest`: Menguji pill filter tugas aktif, pemisahan tugas tim/individu, dan penyembunyian filter tim bagi peserta individu.
+- `Tests\Feature\PesertaLogbookRevampTest`: Menguji tampilan logbook dan akses *read-only* setelah status penempatan `selesai`.
 
 ---
 

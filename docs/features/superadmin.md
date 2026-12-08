@@ -3,7 +3,7 @@
 | Informasi | Keterangan |
 |---|---|
 | Status | Verified |
-| Terakhir Diverifikasi | 2026-11-25 |
+| Terakhir Diverifikasi | 2026-12-08 |
 | Modul Sistem | `konfigurasi.parameter`, `staf.manajemen`, `sistem.cadangan-database`, `sistem.telemetri-kesehatan`, `keamanan.audit-trail`, `cms.site-editor`, `kuota.kran-kontrol`, `arsip.peserta` |
 | Rute Terkait | `/superadmin/dashboard`, `/superadmin/dashboard/toggle-kran`, `/superadmin/pengaturan`, `/superadmin/role`, `/superadmin/staf`, `/superadmin/backup/*`, `/superadmin/audit-log/*`, `/superadmin/site-editor/*`, `/superadmin/arsip-peserta/*`, `/superadmin/keamanan/2fa/*` |
 | Referensi Implementasi | `app/Http/Controllers/SuperAdmin/`, `app/Services/BackupDatabaseService.php`, `app/Services/PermissionService.php` |
@@ -11,7 +11,7 @@
 ---
 
 ## 1. Overview
-Modul SuperAdmin adalah command center tata kelola sistem tingkat tinggi pada MAGKOM. Modul ini menyediakan kontrol eksekutif penuh terhadap konfigurasi parameter operasional aplikasi, pengelolaan matriks perizinan dinamis (*Dynamic RBAC Matrix* 13 modul), administrasi akun staf pegawai (Admin dan Pembimbing), pusat pencadangan dan pemulihan darurat basis data (*disaster recovery*), inspeksi jejak audit forensik 4 kanal stream, telemetri kesehatan server & 4 aksi diagnostik, arsip peserta (read-only), serta pengelolaan landing page publik melalui **Visual Site Editor** (`/superadmin/site-editor` dengan modal konfirmasi publish/rollback dan sinkronisasi hero slides). Pengelolaan master data (`bidang`, `bulan`, `jurusan`) dan jalur khusus (`slot-khusus`, `peserta-khusus`) telah dipindahkan ke modul Administrasi (`/admin/*`), sementara rute lama di `/superadmin/*` dipertahankan sebagai redirect kompatibilitas.
+Modul SuperAdmin adalah command center tata kelola sistem tingkat tinggi pada MAGKOM. Modul ini menyediakan kontrol eksekutif penuh terhadap konfigurasi parameter operasional aplikasi, pengelolaan matriks perizinan dinamis (*Dynamic RBAC Matrix* 13 modul), administrasi akun staf pegawai (Admin dan Pembimbing), pusat pencadangan dan pemulihan darurat basis data (*disaster recovery*), inspeksi jejak audit forensik 4 kanal stream, telemetri kesehatan server & 4 aksi diagnostik, arsip peserta (read-only), serta pengelolaan landing page publik melalui **Visual Site Editor** (`/superadmin/site-editor` dengan studio inspector `540px`, topbar ringkas, modal konfirmasi publish/rollback, dan sinkronisasi hero slides). Pengelolaan master data (`bidang`, `bulan`, `jurusan`) dan jalur khusus (`slot-khusus`, `peserta-khusus`) telah dipindahkan ke modul Administrasi (`/admin/*`), sementara rute lama di `/superadmin/*` dipertahankan sebagai redirect kompatibilitas dan label pemisah submenu administrasi dirapikan.
 
 ---
 
@@ -100,9 +100,9 @@ flowchart TD
 - **BR-15 (12 Parameter Baku)**: Nilai parameter divalidasi dengan batas bawah dan batas atas yang masuk akal pada `PredikatBatasValidationTest`.
 - **BR-22 (Canvas Site Editor Super-Minimalis & Click-to-Edit Flow)**: Modul Visual Site Editor (`/superadmin/site-editor`) dirampingkan secara arsitektural menjadi editor blok super-minimalis yang berfokus pada pengubahan langsung teks, gambar, dan urutan blok tanpa kompleksitas antarmuka yang berlebihan:
   - **Penghapusan Inserter Drawer**: Laci Inserter (`_inserter.blade.php`), tombol `+` di Topbar (`#btn-toggle-inserter`), serta tombol `+` melayang antar-blok di kanvas (`.wp-canvas-add-handle`) dihapus permanen. Seluruh struktur seksi landing page kedinasan bersifat terstandardisasi (Hero, Informasi, Kuota, Tahapan, FAQ, Footer, Kebijakan Privasi).
-  - **Pola Interaksi Click-to-Edit**: Mengklik elemen/section mana pun pada iframe kanvas pratinjau secara instan mengaktifkan blok (chip badge `BLOK: [NAMA_SEKSI]`) dan otomatis membuka panel Inspector kanan ("Pengaturan Blok") dengan form isian konten lengkap (General, Style, Advanced).
+  - **Pola Interaksi Click-to-Edit & Studio Inspector**: Mengklik elemen/section mana pun pada iframe kanvas pratinjau secara instan mengaktifkan blok (chip badge `BLOK: [NAMA_SEKSI]`) dan otomatis membuka panel Inspector kanan ("Pengaturan Blok") selebar `540px` dengan tipografi studio yang diperjelas, topbar kontrol yang dirampingkan, serta subtab inspector terfokus tanpa pemisah tombol publish yang berlebihan.
   - **Integrasi Media Library**: Penggantian latar gambar hero banner atau berkas panduan PDF dilakukan langsung melalui tombol "Ganti Gambar" di panel Inspector kanan yang terhubung ke Modal Media Library (`_media_modal.blade.php`).
-  - **Integritas Draf & Terbit**: Sistem mempertahankan alur simpan draf (`saveDraft`), pratinjau responsif (Desktop, Tablet, Mobile), penerbitan atomik (`publish`), dan pemulihan riwayat versi sebelumnya (*rollback*).
+  - **Integritas Draf & Terbit**: Sistem mempertahankan alur simpan draf (`saveDraft`), pratinjau responsif (Desktop, Tablet, Mobile tanpa *corner clipping* bezel), penerbitan atomik (`publish`), dan pemulihan riwayat versi sebelumnya (*rollback*).
 - **BR-23 (Sakelar Kran Darurat Kuota Publik)**: SuperAdmin memiliki hak eksekutif untuk menutup atau membuka seluruh kran penerimaan pendaftaran magang secara instan melalui sakelar `#sa-toggle-kran`:
   - **Nilai Override**: Mendukung nilai enum `tersedia` (buka paksa), `tutup` (tutup darurat), atau `otomatis` (`null`, mengikuti kalkulasi kalender `tgl_buka` dan `tgl_tutup`).
   - **Efek Seketika**: Mutasi langsung diterapkan ke model `BulanMagang` aktif atau spesifik ID tanpa perlu migrasi/deploy ulang.
@@ -162,6 +162,7 @@ flowchart TD
 - `Tests\Feature\SuperAdminRolePermissionTest`: Menguji isolasi hak akses matriks izin dinamis dan kepatuhan guard read-only.
 - `Tests\Feature\PredikatBatasValidationTest`: Menguji batas validasi nilai parameter operasional aplikasi.
 - `Tests\Feature\BackupDatabaseTest`: Menguji pembuatan arsip cadangan, kompresi Gzip, hash SHA-256, dan retensi 30 berkas.
+- `Tests\Feature\LandingPage\SiteEditorResponsiveCanvasTest`: Menguji tata letak responsif kanvas pratinjau Site Editor pada viewport desktop, tablet, dan mobile.
 
 ---
 

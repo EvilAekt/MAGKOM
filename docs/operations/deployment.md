@@ -3,9 +3,9 @@
 | Informasi | Keterangan |
 |---|---|
 | Status | Verified |
-| Terakhir Diverifikasi | 2026-11-15 |
+| Terakhir Diverifikasi | 2026-12-08 |
 | Cakupan | Deployment Nginx, PHP-FPM 8.3, build aset, optimasi cache, cron scheduler |
-| Referensi Implementasi | `docs/operations/nginx-performance-optimization.conf`, `run.bat` |
+| Referensi Implementasi | `docs/operations/nginx-performance-optimization.conf`, `docs/operations/performance-release-checklist.md`, `run.bat` |
 
 ---
 
@@ -50,11 +50,12 @@ composer install --no-dev --optimize-autoloader --no-interaction
 ```
 
 ### Langkah 4: Pemasangan Dependensi Frontend & Kompilasi Aset
-Kompilasi seluruh 87 aset entri Vite ke direktori `public/build/`:
+Kompilasi seluruh 103 aset entri Vite ke direktori `public/build/` dan verifikasi batas ukuran bundel aset:
 
 ```bash
 npm ci
 npm run build
+node scripts/check-asset-budget.mjs
 ```
 
 ### Langkah 5: Konfigurasi Berkas Lingkungan (.env)
@@ -95,7 +96,7 @@ php artisan migrate --force --seed
 ```
 
 > [!IMPORTANT]
-> Flag `--force` wajib disertakan pada environment `production`. Seeder otomatis hanya menjalankan data master resmi (`JurusanSeeder`, `BidangSeeder`, `PengaturanSeeder`, `PermissionSeeder`). Seluruh data pengujian dummy otomatis dibatalkan.
+> Flag `--force` wajib disertakan pada environment `production`. Pastikan backup database sudah dibuat sebelum menjalankan `php artisan migrate --force` pada setiap pembaruan rilis (termasuk migrasi aditif `2026_12_01_180000_add_foto_to_kelompok_magang_table`). Seeder otomatis hanya menjalankan data master resmi (`JurusanSeeder`, `BidangSeeder`, `PengaturanSeeder`, `PermissionSeeder`). Seluruh data pengujian dummy otomatis dibatalkan.
 
 ### Langkah 7: Tautkan Direktori Penyimpanan (Storage Link)
 ```bash

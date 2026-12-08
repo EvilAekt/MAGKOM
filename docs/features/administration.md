@@ -3,7 +3,7 @@
 | Informasi | Keterangan |
 |---|---|
 | Status | Verified |
-| Terakhir Diverifikasi | 2026-11-25 |
+| Terakhir Diverifikasi | 2026-12-08 |
 | Modul Sistem | `seleksi.verifikasi-berkas`, `kuota.manajemen`, `laporan.rekapitulasi`, `master.data`, `arsip.peserta` |
 | Rute Terkait | `/admin/dashboard`, `/admin/pendaftaran/*`, `/admin/kuota/*`, `/admin/penempatan/*`, `/admin/bidang/*`, `/admin/bulan/*`, `/admin/jurusan/*`, `/admin/slot-khusus/*`, `/admin/peserta-khusus/*`, `/admin/surat-selesai`, `/admin/arsip-peserta/*`, `/admin/laporan/*` |
 | Referensi Implementasi | `app/Http/Controllers/Admin/`, `app/Actions/Admin/`, `app/Queries/Admin/`, `app/Services/Admin/` |

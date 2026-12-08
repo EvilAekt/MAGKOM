@@ -1,0 +1,12 @@
+.agents
+AGENTS.md
+GEMINI.md
+skills-lock.json
+FONT_AUDIT_REPORT.md
+docs/plans
+docs/wiki
+docs/tooling/TOOLING.md
+docs/screenshots/responsive-audit
+docs/development/screenshots/darkmode
+docs/development/bahasa-audit.txt
+docs/development/darkmode-audit.txt

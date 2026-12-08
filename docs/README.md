@@ -3,7 +3,7 @@
 | Informasi | Keterangan |
 |---|---|
 | Status | Verified Living Documentation |
-| Terakhir Diverifikasi | 2026-11-25 |
+| Terakhir Diverifikasi | 2026-12-08 |
 | Pendekatan Arsitektur | Diátaxis Framework (Tutorials, How-to, Explanations, Reference) |
 | Repositori | `EvilAekt/MAGKOM` (Branch: `main`) |
 
@@ -32,7 +32,7 @@ Panduan dasar bagi pengembang yang baru pertama kali membuka repositori MAGKOM:
 Panduan teknis mendalam untuk pengembangan fitur pada lapisan backend dan frontend:
 
 - [**Arsitektur Backend (`architecture/backend.md`)**](./architecture/backend.md): Struktur Controller ramping (55 kelas), 24 kelas Action, 12 kelas Query, 43 kelas Service, 5 kelas Policy, 13 Backed Enums, isolasi dwibahasa middleware `SetLocale`, dan panduan menambahkan aksi bisnis baru.
-- [**Arsitektur Frontend (`architecture/frontend.md`)**](./architecture/frontend.md): Pipeline Vite 6, 91 entri aset (39 CSS & 52 JS), aturan wajib Zero Inline CSS/JS pada 187 Blade view, integrasi token DS-MagKom, Anti-Flash Theme Engine (`theme-init.js`), lokalisasi tampilan dwibahasa, dan animasi GSAP 3.15.
+- [**Arsitektur Frontend (`architecture/frontend.md`)**](./architecture/frontend.md): Pipeline Vite 6, 103 entri aset (46 CSS & 57 JS, termasuk `dashboard-shell` dan `peserta-shell`), aturan wajib Zero Inline CSS/JS pada 160 Blade view, integrasi token DS-MagKom, Anti-Flash Theme Engine (`theme-init.js`), lokalisasi tampilan dwibahasa, dan animasi GSAP 3.15.
 - [**Konvensi Penulisan Kode (`development/coding-conventions.md`)**](./development/coding-conventions.md): Standar PSR-12, deklarasi strict typing PHP 8.3, Single Responsibility Actions, form requests, dan konvensi commit Git.
 - [**Panduan Lengkap Pengembangan (`development/development-guide.md`)**](./development/development-guide.md): Alur kerja Git, 4 gerbang kualitas wajib (*Quality Gates*), panduan migrasi basis data aman, dan aturan keamanan seeder produksi.
 - [**Panduan Penanganan Masalah (`development/troubleshooting.md`)**](./development/troubleshooting.md): Diagnosis dan solusi error umum lingkungan lokal (PHP version mismatch, symlink storage Windows, manifest Vite, error SQLite testing).
@@ -43,7 +43,7 @@ Panduan teknis mendalam untuk pengembangan fitur pada lapisan backend dan fronte
 Spesifikasi lengkap alur kerja, validasi, dan implementasi teknis per modul fungsional:
 
 - [**Portal Publik (`features/public-portal.md`)**](./features/public-portal.md): Informasi kuota real-time, logo kemitraan tri-institusi footer (Diskominfo, AMIKOM, MI), layout grid 5-kolom simetris & kolom Tim Pengembang, 4-slide hero carousel, perapian kebijakan privasi, captcha SVG internal, dan verifikasi dokumen digital.
-- [**Pendaftaran & Alokasi Kuota (`features/registration.md`)**](./features/registration.md): Pendaftaran mandiri dan kelompok berbasis kartu anggota tim dinamis (*Dynamic Team Roster Cards*), penguncian kuota terpilih (*Preselected Quota Locking*), sanitasi tautan login bersih dari query parameter, unggah berkas sesuai jenjang (SMK, D3, S1), penguncian kuota atomik pesimistik (`lockForUpdate`), dan alur pendaftaran ulang pasca ditolak (*re-apply*).
+- [**Pendaftaran & Alokasi Kuota (`features/registration.md`)**](./features/registration.md): Pendaftaran mandiri dan tim berbasis kartu anggota tim dinamis (*Dynamic Team Roster Cards*), penguncian kuota terpilih (*Preselected Quota Locking*), sanitasi tautan login bersih dari query parameter, unggah berkas sesuai jenjang (SMK, D3, S1), penguncian kuota atomik pesimistik (`lockForUpdate`), dan alur pendaftaran ulang pasca ditolak (*re-apply*).
 - [**Penempatan Dua Tahap (`features/placement.md`)**](./features/placement.md): Antrean belum ditempatkan, penunjukan pembimbing ASN, batas beban rasio 20 mentee (*mentee limiter*), rotasi pembimbing massal, dan penerbitan Surat Penerimaan PDF ber-QR Code.
 - [**Portal Peserta Magang (`features/participants.md`)**](./features/participants.md): Dashboard Bento Grid, pengumpulan tugas classroom multi-link (berkas dan URL repositori/demo), kartu tautan acuan pembimbing, alur pembatalan pengiriman (*unsubmit workflow*), penyelarasan lencana status & banner tugas selesai ke Sleman Royal Blue `#0641CC`, dan presensi logbook harian dengan batas mundur maksimal H-3 kerja.
 - [**Pembimbing Lapangan & Mentee (`features/mentors.md`)**](./features/mentors.md): Penugasan serentak multi-mentee (*batch classroom*), kartu tautan acuan tugas dinamis (*multi-link referensi*), review logbook massal (*bulk approval*), modal konfirmasi review tugas modern bertema Sleman Blue `#0641CC`, inspeksi Profil 360 Mentee, ekspor rekapitulasi kinerja ASN, dan penetapan selesai magang 1-klik.
@@ -69,14 +69,15 @@ Panduan bagi SysAdmin, DevOps, dan System Engineer untuk menjalankan MAGKOM di l
 - [**Pusat Cadangan & Pemulihan (`operations/backup-and-restore.md`)**](./operations/backup-and-restore.md): Arsitektur backup instan `.sql.gz`, verifikasi hash SHA-256, retensi otomatis maksimal 30 berkas (FIFO), dan prosedur pemulihan bencana (*disaster recovery*).
 - [**Pemantauan & Telemetri (`operations/monitoring.md`)**](./operations/monitoring.md): Endpoint kesehatan `/health`, 4 aksi diagnostik server SuperAdmin, pelacakan exception Sentry, dan pembatasan konkurensi SSE.
 - [**Konfigurasi Surel & SMTP (`operations/email-configuration.md`)**](./operations/email-configuration.md): Pengaturan server SMTP kedinasan, surel verifikasi akun, token reset kata sandi, dan perintah pengujian mandiri via CLI (`auth:test-reset`).
-- [**Konfigurasi Server Web Nginx (`operations/nginx-performance-optimization.conf`)**](./operations/nginx-performance-optimization.conf): Berkas konfigurasi Nginx siap pakai dengan FastCGI caching, optimasi SSE buffering off, dan proteksi berkas tersembunyi.
+- [**Konfigurasi Server Web Nginx (`operations/nginx-performance-optimization.conf`)**](./operations/nginx-performance-optimization.conf): Berkas konfigurasi Nginx siap pakai dengan FastCGI caching, kebijakan cache immutable aset Vite, optimasi SSE buffering off, dan proteksi berkas tersembunyi.
+- [**Checklist Rilis Performa (`operations/performance-release-checklist.md`)**](./operations/performance-release-checklist.md): Panduan verifikasi budget aset Vite (`scripts/check-asset-budget.mjs`), LCP preload, dan kesiapan rilis performa produksi.
 
 ---
 
 ### 2.6 Penjaminan Kualitas & Pengujian (Quality Assurance)
 Panduan bagi QA Engineer dan Software Engineer dalam memverifikasi kebenaran sistem:
 
-- [**Strategi Pengujian Otomatis (`development/testing.md`)**](./development/testing.md): Katalog 190 berkas pengujian PHPUnit 10, arsitektur SQLite in-memory, pengujian konkurensi kuota atomik, pengujian paritas dwibahasa, konsistensi token dark mode, dan pengujian alur pendaftaran ulang.
+- [**Strategi Pengujian Otomatis (`development/testing.md`)**](./development/testing.md): Katalog 200 berkas pengujian PHPUnit 10 (1.315 kasus uji), arsitektur SQLite in-memory, pengujian konkurensi kuota atomik, pengujian paritas dwibahasa, konsistensi token dark mode, dan pengujian alur pendaftaran ulang.
 - [**Spesifikasi Kebutuhan & Aturan Bisnis (`product/requirements.md`)**](./product/requirements.md): Rujukan resmi aturan bisnis definitif (BR-01 s/d BR-24), user stories 4 aktor pengguna, dan pemetaan kriteria penerimaan terhadap automated feature tests.
 
 ---

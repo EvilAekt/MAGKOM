@@ -3,7 +3,7 @@
 | Informasi | Keterangan |
 |---|---|
 | Status | Verified |
-| Terakhir Diverifikasi | 2026-11-25 |
+| Terakhir Diverifikasi | 2026-12-08 |
 | Modul Sistem | `bimbingan.logbook-tugas`, `laporan.kinerja-portofolio` |
 | Rute Terkait | `/pembimbing/dashboard`, `/pembimbing/peserta/*`, `/pembimbing/tugas/*`, `/pembimbing/tugas/kelompok/*`, `/pembimbing/logbook/*`, `/pembimbing/laporan-kinerja/*` |
 | Referensi Implementasi | `app/Http/Controllers/Pembimbing/`, `app/Actions/Pembimbing/`, `app/Exports/Pembimbing/` |
@@ -11,7 +11,7 @@
 ---
 
 ## 1. Overview
-Modul Pembimbing Lapangan dirancang khusus untuk Aparatur Sipil Negara (ASN) di lingkungan Diskominfo Sleman yang ditugaskan sebagai pembimbing teknis magang. Modul ini menyediakan cockpit pemantauan peserta binaan, penerbitan tugas proyek (**Individu**, **Batch Classroom**, dan **Project Bersama / Tugas Tim** pada `/pembimbing/tugas/kelompok/{kelompok}`), filter tampilan **Semua / Individu / Tim** pada daftar tugas dan logbook, koreksi dan review hasil pekerjaan, validasi logbook harian (termasuk persetujuan massal *bulk review*), inspeksi komprehensif **Profil 360 Mentee**, ekspor laporan kinerja bimbingan (Excel XLSX, CSV, dan PDF), serta penetapan kelulusan selesai magang 1-klik.
+Modul Pembimbing Lapangan dirancang khusus untuk Aparatur Sipil Negara (ASN) di lingkungan Diskominfo Sleman yang ditugaskan sebagai pembimbing teknis magang. Modul ini menyediakan cockpit pemantauan peserta binaan, penerbitan tugas proyek (**Individu**, **Batch Classroom**, dan **Project Bersama / Tugas Tim** pada `/pembimbing/tugas/kelompok/{kelompok}`), filter tampilan **Semua / Individu / Tim** pada daftar tugas dan logbook, integrasi foto profil mentee pada daftar & profil, penayangan nama tim dan peran anggota pada **Profil 360 Mentee**, koreksi dan review hasil pekerjaan, validasi logbook harian (termasuk persetujuan massal *bulk review*), ekspor laporan kinerja bimbingan responsif (Excel XLSX, CSV, dan PDF), serta penetapan kelulusan selesai magang 1-klik.
 
 ---
 
@@ -119,6 +119,8 @@ flowchart TD
 - `Tests\Feature\PembimbingFocusedMenteeTugasViewTest`: Menguji tampilan review tugas bimbingan terfokus dan isolasi antar mentee.
 - `Tests\Feature\PembimbingTugasArchitectureSafetyTest`: Menguji isolasi wewenang penugasan batch dan integritas lampiran tugas.
 - `Tests\Feature\PembimbingLaporanKinerjaExportArchitectureTest`: Menguji sanitasi sel anti-formula injection pada ekspor CSV dan XLSX.
+- `Tests\Feature\PembimbingPesertaShowFotoTest`: Menguji tampilan foto profil mentee, nama tim, dan peran anggota pada Profil 360 Mentee.
+- `Tests\Feature\PembimbingLaporanResponsiveAssetsTest`: Menguji kesiapan aset CSS/JS responsif pada halaman laporan kinerja pembimbing.
 
 ---
 
