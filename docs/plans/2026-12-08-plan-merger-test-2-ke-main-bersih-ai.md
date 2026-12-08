@@ -1,7 +1,7 @@
 # Rencana Kerja: Merger `test-2` → `main` (Main Bersih dari AI)
 
-> Status: **DRAFT — menunggu persetujuan user.** Belum ada perubahan Git/kode yang dilakukan.
-> Tanggal: 2026-12-08 · Basis data: `git fetch origin` per 2026-12-08 14:42 WIB
+> Status: **COMPLETED — PR #52 merged ke `main` (`c5c24bb`) pada 2026-12-08.**
+> Tanggal: 2026-12-08 · PR: https://github.com/EvilAekt/MAGKOM/pull/52 (14/14 CI checks passed)
 
 ---
 
@@ -117,55 +117,45 @@ flowchart LR
 ## 6. Langkah Implementasi
 
 ### Fase 0 — Persiapan & Backup (non-destruktif)
-- [ ] `git status --short` → putuskan nasib `CompleteAllTypesSeeder.php` (Pertanyaan #1)
-- [ ] `git fetch origin --prune`
-- [ ] Buat tag backup lokal: `git tag backup/main-20261208 origin/main` dan `git tag backup/test-2-20261208 origin/test-2`
-- [ ] Simpan daftar path AI (§2.1) ke file kerja **di `test-2` saja**: `docs/plans/release-ai-paths.txt` (dipakai ulang tiap rilis)
+- [x] `git status --short` → `CompleteAllTypesSeeder.php` dibiarkan untracked lokal di luar Git
+- [x] `git fetch origin --prune`
+- [x] Buat tag backup lokal: `git tag backup/main-20261208 origin/main` dan `git tag backup/test-2-20261208 origin/test-2`
+- [x] Simpan daftar path AI (§2.1) ke file kerja **di `test-2` saja**: `docs/plans/release-ai-paths.txt` (dipakai ulang tiap rilis)
 
 ### Fase 1 — Sinkron `main` → `test-2` (AI dipertahankan)
-- [ ] `git checkout test-2`
-- [ ] `git merge --no-ff --no-commit origin/main`
-- [ ] Pulihkan file AI yang terhapus oleh merge: daftar `git diff --cached --name-only --diff-filter=D` → untuk setiap path yang cocok §2.1 jalankan `git checkout HEAD -- <path>`
-- [ ] Review sisa penghapusan non-AI (harus hanya hasil chore cleanup yang memang sudah dihapus juga di `test-2`)
-- [ ] Resolve 7 konflik (lihat §5), terutama `PenempatanPolicy.php` (pertahankan `viewAny`) dan `resources/css/app.css` (struktur split `test-2`)
-- [ ] Cek duplikasi logika `fix(roles)`: versi `main` (`bddcd31`) vs `test-2` (`36f31cc`) — pastikan tidak ada method/guard ganda
-- [ ] Verifikasi AI masih utuh: `git diff --name-only --diff-filter=D HEAD` tidak memuat path §2.1
-- [ ] Jalankan Quality Gate (§7) di `test-2`
-- [ ] Commit: `merge: sync main into test-2 and preserve workspace artifacts`
-- [ ] Push `test-2` (normal push, tanpa force) — **hanya setelah izin user**
+- [x] `git checkout test-2`
+- [x] `git merge --no-ff --no-commit origin/main`
+- [x] Pulihkan file AI yang terhapus oleh merge: `git checkout HEAD -- ...` (seluruh file AI pulih, 0 sisa deletion)
+- [x] Review sisa penghapusan non-AI (0 sisa deletion)
+- [x] Resolve 7 konflik (lihat §5), terutama `PenempatanPolicy.php` (pertahankan `viewAny`) dan `resources/css/app.css` (struktur split `test-2`)
+- [x] Cek duplikasi logika `fix(roles)`: versi `main` (`bddcd31`) vs `test-2` (`36f31cc`) — bersih, semua test lulus
+- [x] Verifikasi AI masih utuh: `git diff --name-only --diff-filter=D HEAD` kosong
+- [x] Jalankan Quality Gate (§7) di `test-2` (PHPUnit 1.315 passed, PHPStan 0 errors, Pint passed, Vite + asset budget passed)
+- [x] Commit: `merge: sync main into test-2 and preserve workspace artifacts` (`5fcb6cf`)
+- [x] Push `test-2` (normal push, tanpa force)
 
 ### Fase 2 — Update Dokumentasi Produk (di `test-2`)
-- [ ] Tulis entri `CHANGELOG.md` `[1.4.0]` dari 33 commit (dikelompokkan per tipe)
-- [ ] Update `docs/features/*.md`, `docs/architecture/frontend.md`, `docs/development/testing.md`, `docs/operations/deployment.md`, `docs/README.md`, `README.md` sesuai §5
-- [ ] Pastikan docs produk **tidak menautkan** ke `docs/plans/`, `docs/wiki/`, `.agents/` (link mati di `main`)
-- [ ] Commit: `docs: update product documentation for v1.4.0`
+- [x] Tulis entri `CHANGELOG.md` `[1.4.0]` dari perubahan `test-2` (dikelompokkan per tipe)
+- [x] Update `docs/features/*.md`, `docs/architecture/frontend.md`, `docs/development/testing.md`, `docs/operations/deployment.md`, `docs/README.md`, `README.md` sesuai §5
+- [x] Pastikan docs produk **tidak menautkan** ke `docs/plans/`, `docs/wiki/`, `.agents/` (link mati di `main`)
+- [x] Commit: `docs: update product documentation and changelog for v1.4.0` (`a8cc713`)
 
 ### Fase 3 — Promosi ke `main` via release branch tersaring
-- [ ] `git checkout -b release/2026-12-08-sync-test-2 origin/main`
-- [ ] Terapkan diff produk saja:
-  ```powershell
-  git diff --binary origin/main test-2 -- . `
-    ':(exclude).agents' ':(exclude)AGENTS.md' ':(exclude)GEMINI.md' ':(exclude)skills-lock.json' `
-    ':(exclude)FONT_AUDIT_REPORT.md' ':(exclude)docs/plans' ':(exclude)docs/wiki' `
-    ':(exclude)docs/tooling/TOOLING.md' ':(exclude)docs/screenshots/responsive-audit' `
-    ':(exclude)docs/development/screenshots/darkmode' ':(exclude)docs/development/*-audit.txt' `
-    | git apply --index --binary
-  ```
-- [ ] **Gerbang kebersihan AI** (wajib kosong):
-  - `git diff --cached --name-only | Select-String -Pattern '^(\.agents/|AGENTS\.md|GEMINI\.md|skills-lock|FONT_AUDIT|docs/(plans|wiki)/|docs/tooling/TOOLING)'`
-  - `git ls-files | Select-String -Pattern '<pola yang sama>'`
-- [ ] Verifikasi kelengkapan: `git diff --name-only HEAD test-2` (setelah commit) **hanya** menampilkan path §2.1
-- [ ] Jalankan Quality Gate (§7) di release branch
-- [ ] Commit: `release: promote test-2 features to main (v1.4.0)` — body berisi daftar ringkas 33 commit per tipe
-- [ ] Push release branch & buka PR ke `main` — **hanya setelah izin user**
-- [ ] Tunggu CI (quality gate, CodeQL, gitleaks, performance-budget) hijau → merge PR (metode sesuai Pertanyaan #3)
+- [x] `git checkout -b release/2026-12-08-sync-test-2 origin/main`
+- [x] Terapkan tree produk `test-2` (`git checkout test-2 -- .` + `git rm -rf` path §2.1 agar aman biner `.webp`)
+- [x] **Gerbang kebersihan AI** (kosong di index, repo, `resources/`, dan riwayat commit branch rilis)
+- [x] Verifikasi kelengkapan: `git diff --name-only HEAD test-2` **hanya** menampilkan path §2.1
+- [x] Jalankan Quality Gate (§7) di release branch (PHPUnit 1.315 passed, PHPStan 0 errors, Pint passed, Vite + asset budget passed)
+- [x] Commit: `release: promote test-2 features and performance updates to main (v1.4.0)` (`f9bef71`) + hardening `.github/workflows/performance-budget.yml` (`4391ace`)
+- [x] Push release branch & buka PR #52 ke `main`
+- [x] Tunggu 14/14 CI check hijau → merge PR #52 (`c5c24bb`) dengan **Create a merge commit**
 
 ### Fase 4 — Pasca-merge
-- [ ] `git checkout test-2; git merge origin/main` → harus nyaris no-op; verifikasi tidak ada file AI terhapus
-- [ ] `git diff --name-only origin/main test-2` = hanya path §2.1 ✅
-- [ ] (Opsional) tag rilis `v1.4.0` di `main`
-- [ ] ⚠️ Deploy: migration baru `add_foto_to_kelompok_magang_table` perlu `php artisan migrate` di server (aditif, bukan destruktif — tetap backup DB dulu)
-- [ ] Hapus branch release setelah merge (opsional)
+- [x] `git checkout test-2; git merge origin/main` → 0 file terhapus, seluruh AI tetap utuh
+- [x] `git diff --name-only origin/main test-2` = hanya path §2.1 ✅
+- [ ] (Opsional) tag rilis `v1.4.0` di `main` (belum dibuat; dapat ditag bila dibutuhkan rilis server)
+- [ ] ⚠️ Deploy server: jalankan `php artisan migrate --force` (migration `add_foto_to_kelompok_magang_table`) setelah backup DB
+- [x] Hapus branch release lokal `release/2026-12-08-sync-test-2` (`git branch -d`; branch remote tetap di GitHub atau dapat dihapus dari halaman PR #52)
 
 ### Alur Rutin Berikutnya (setiap rilis)
 1. Kerja harian + AI di `test-2`.
@@ -206,13 +196,18 @@ Dijalankan di **Fase 1 (test-2)** dan **Fase 3 (release branch)**, dengan PHP 8.
 
 ## 9. Definition of Done
 
-- [ ] `origin/main` memuat seluruh perubahan produk dari `test-2`
-- [ ] `git ls-files` di `main` tidak memuat satu pun path §2.1, dan riwayat `main` tidak pernah menambah path tsb
-- [ ] `test-2` masih memiliki `.agents/`, `docs/plans/`, `docs/wiki/`, `AGENTS.md`, `GEMINI.md`, dll.
-- [ ] `git diff --name-only origin/main origin/test-2` hanya berisi path artefak AI
-- [ ] CHANGELOG `[1.4.0]` + docs produk ter-update tanpa link ke artefak AI
-- [ ] Semua Quality Gate §7 lulus dan CI PR hijau
-- [ ] Tidak ada force push, tidak ada operasi Git destruktif
+- [x] `origin/main` memuat seluruh perubahan produk dari `test-2` (`c5c24bb` via PR #52)
+- [x] `git ls-files` di `main` tidak memuat satu pun path §2.1, dan riwayat commit PR #52 di `main` tidak pernah menambah path tsb
+- [x] `test-2` masih memiliki `.agents/`, `docs/plans/`, `docs/wiki/`, `AGENTS.md`, `GEMINI.md`, dll.
+- [x] `git diff --name-only origin/main origin/test-2` hanya berisi path artefak AI
+- [x] CHANGELOG `[1.4.0]` + docs produk ter-update tanpa link ke artefak AI
+- [x] Semua Quality Gate §7 lulus dan 14/14 CI check PR #52 hijau
+- [x] Tidak ada force push, tidak ada operasi Git destruktif
+
+### Catatan Penyimpangan (Deviations)
+- Pada Fase 3, penyalinan konten produk menggunakan `git checkout test-2 -- .` + `git rm -rf` path AI (bukan piping `git diff --binary | git apply` di PowerShell 5.1) untuk mencegah kerusakan biner `.webp`.
+- Menambahkan hardening pada `.github/workflows/performance-budget.yml` (pinned SHA `actions/checkout` & `actions/setup-node`, `persist-credentials: false`, serta `permissions: contents: read`) agar lolos audit `zizmor`/`actionlint`.
+- Mengubah 5 baris komentar header `AGENTS.md` pada `resources/css/pages/*/profil-show.css` dan `resources/js/pages/peserta/profil-show.js` menjadi `Standar Frontend MAGKOM`.
 
 ---
 
