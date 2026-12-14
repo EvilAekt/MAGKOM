@@ -9,7 +9,7 @@
 
 ## 1. Eksekutif Ringkasan
 
-Berdasarkan rencana kerja audit [`docs/plans/2026-10-14-comprehensive-security-and-ui-ux-audit-plan.md`](file:///g:/MAGKOM/docs/plans/2026-10-14-comprehensive-security-and-ui-ux-audit-plan.md), telah dilaksanakan dua rangkaian evaluasi menyeluruh:
+Berdasarkan rencana kerja audit historis `docs/plans/2026-10-14-comprehensive-security-and-ui-ux-audit-plan.md`, telah dilaksanakan dua rangkaian evaluasi menyeluruh:
 1. **Audit Keamanan Aplikasi (AppSec)** berfokus pada kerentanan *Broken Object Level Authorization* (BOLA / IDOR), *Injection / Malicious Upload*, dan *Broken Access Control* pada rute-rute SuperAdmin serta pemisahan hak akses staf.
 2. **Inspeksi Kualitas Desain UI/UX (`/ui-check`)** menggunakan keahlian gabungan `ui-ux-pro-max`, `impeccable`, `better-colors`, `better-typography`, dan `better-accessibility` pada 3 resolusi viewport (Mobile 375px, Tablet 768px, Desktop 1440px).
 
@@ -18,7 +18,7 @@ Berdasarkan rencana kerja audit [`docs/plans/2026-10-14-comprehensive-security-a
 ## 2. Hasil Audit Keamanan (AppSec & OWASP Top 10)
 
 ### 2.1 API Verifikasi Berkas (IDOR / BOLA & Injection)
-File Uji: [`tests/Feature/SecurityDocumentVerificationAuditTest.php`](file:///g:/MAGKOM/tests/Feature/SecurityDocumentVerificationAuditTest.php) (5 Tests, 11 Assertions) — **LULUS 100%**
+File Uji: [`tests/Feature/SecurityDocumentVerificationAuditTest.php`](../../../tests/Feature/SecurityDocumentVerificationAuditTest.php) (5 Tests, 11 Assertions) — **LULUS 100%**
 
 | ID Uji | Skenario Vektor Serangan | Ekspektasi Keamanan | Hasil Audit | Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -31,7 +31,7 @@ File Uji: [`tests/Feature/SecurityDocumentVerificationAuditTest.php`](file:///g:
 ---
 
 ### 2.2 Broken Access Control pada Rute SuperAdmin & Staf
-File Uji: [`tests/Feature/SecuritySuperAdminAccessControlTest.php`](file:///g:/MAGKOM/tests/Feature/SecuritySuperAdminAccessControlTest.php) (7 Tests, 30 Assertions) — **LULUS 100%**
+File Uji: [`tests/Feature/SecuritySuperAdminAccessControlTest.php`](../../../tests/Feature/SecuritySuperAdminAccessControlTest.php) (7 Tests, 30 Assertions) — **LULUS 100%**
 
 | ID Uji | Skenario Vektor Serangan | Ekspektasi Keamanan | Hasil Audit & Tindakan Remediasi | Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -41,7 +41,7 @@ File Uji: [`tests/Feature/SecuritySuperAdminAccessControlTest.php`](file:///g:/M
 | **SEC-ADM-04** | Role Separation: Admin Operasional ke Fitur Eksklusif SuperAdmin | HTTP 403 Forbidden | Admin dibatasi dari menu konfigurasi sistem, audit log eksekutif, staf, dan snapshot database | **LULUS** |
 | **SEC-ADM-05** | SuperAdmin Read-Only (SEC-12): SuperAdmin mencoba mutasi bimbingan/nilai | HTTP 403 Forbidden | Middleware `EnsureSuperAdminReadOnly` menolak aksi POST/PUT/DELETE pada rute pembimbing | **LULUS** |
 | **SEC-ADM-06** | State Access: Staf Baru dengan `must_change_password=true` | Redirect ke `/password/ganti` | Pengguna dipaksa mengganti kata sandi sebelum dapat mengakses fitur apa pun | **LULUS** |
-| **SEC-ADM-07** | **TEMUAN KRUSIAL SEC-03**: Akun Non-Aktif (`status_aktif=false`) | Sesi diputus & Redirect ke Login (302) | **DITEMUKAN & DIPERBAIKI**: Middleware `account.active` dipasang di rute `peserta`, `admin`, dan `superadmin` di [`routes/web.php`](file:///g:/MAGKOM/routes/web.php). Default atribut model [`app/Models/User.php`](file:///g:/MAGKOM/app/Models/User.php) diselaraskan | **TERPERBAIKI & LULUS** |
+| **SEC-ADM-07** | **TEMUAN KRUSIAL SEC-03**: Akun Non-Aktif (`status_aktif=false`) | Sesi diputus & Redirect ke Login (302) | **DITEMUKAN & DIPERBAIKI**: Middleware `account.active` dipasang di rute `peserta`, `admin`, dan `superadmin` di [`routes/web.php`](../../../routes/web.php). Default atribut model [`app/Models/User.php`](../../../app/Models/User.php) diselaraskan | **TERPERBAIKI & LULUS** |
 
 ---
 

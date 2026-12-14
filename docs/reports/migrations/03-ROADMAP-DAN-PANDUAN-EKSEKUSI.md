@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > ### Dokumen Rekaman Historis (Historical Baseline Archive)
-> Dokumen ini adalah catatan historis rencana implementasi gelombang awal Rilis 1 (Must Have) s/d Rilis 3 (Could Have) per Oktober 2026. Seluruh gelombang di bawah ini telah berhasil diselesaikan pada baseline stabil saat ini. Untuk rencana perbaikan lanjutan dan arsitektur aktif per November 2026, rujuk [**`01-PRD-MagKom.md`**](./01-PRD-MagKom.md) v1.3 dan [**`DEVELOPMENT-GUIDE.md`**](./DEVELOPMENT-GUIDE.md).
+> Dokumen ini adalah catatan historis rencana implementasi gelombang awal Rilis 1 (Must Have) s/d Rilis 3 (Could Have) per Oktober 2026. Seluruh gelombang di bawah ini telah berhasil diselesaikan pada baseline stabil saat ini. Untuk rencana perbaikan lanjutan dan arsitektur aktif per November 2026, rujuk [**`01-PRD-MagKom.md`**](../../archive/legacy-specs/01-PRD-MagKom.md) v1.3 dan [**`DEVELOPMENT-GUIDE.md`**](../../archive/legacy-specs/DEVELOPMENT-GUIDE.md).
 
 ---
 
@@ -10,7 +10,7 @@
 
 1. **Ikuti Urutan Gelombang (Wave-by-Wave)**: Jangan melompat ke fitur pendaftaran atau tugas sebelum fondasi autentikasi, enum, database, dan audit selesai di Gelombang 0 dan 1.
 2. **Atomic & Test-Driven**: Setiap penyelesaian tugas harus disertai unit/feature test yang relevan sebelum lanjut ke tugas berikutnya.
-3. **No Hallucinated APIs**: Selalu gunakan arsitektur Laravel 10 dan PHP 8.3 yang terdokumentasi di [`02-TDD-MagKom.md`](./02-TDD-MagKom.md).
+3. **No Hallucinated APIs**: Selalu gunakan arsitektur Laravel 10 dan PHP 8.3 yang terdokumentasi di [`02-TDD-MagKom.md`](../../archive/legacy-specs/02-TDD-MagKom.md).
 4. **Guardrail Bisnis Kunci**:
    - Kuota mutlak dikunci dengan `lockForUpdate()` di dalam transaksi.
    - SuperAdmin berstatus read-only pada ranah pembimbing (tugas, review, penilaian).
@@ -260,8 +260,8 @@ gantt
 ## 5. Ringkasan Keterkaitan Dokumen
 
 Untuk navigasi lebih dalam, silakan buka:
-- 📄 Spesifikasi Kebutuhan Lengkap: [`01-PRD-MagKom.md`](./01-PRD-MagKom.md) (PRD v1.3)
-- 🛠️ Desain Arsitektur & Teknis: [`02-TDD-MagKom.md`](./02-TDD-MagKom.md) (TDD v1.4)
-- 📦 Spesifikasi Fitur Modular Komprehensif: [`08-DOKUMENTASI-LENGKAP-FITUR-DAN-MODUL-MAGKOM.md`](./08-DOKUMENTASI-LENGKAP-FITUR-DAN-MODUL-MAGKOM.md)
-- 🗄️ Kamus Data & Skema Database: [`04-SKEMA-DATABASE-DAN-DATA-DICTIONARY.md`](./04-SKEMA-DATABASE-DAN-DATA-DICTIONARY.md)
-- 🔒 Blueprint Keamanan, RBAC & Audit: [`05-KEAMANAN-RBAC-DAN-AUDIT-TRAIL.md`](./05-KEAMANAN-RBAC-DAN-AUDIT-TRAIL.md)
+- 📄 Spesifikasi Kebutuhan Lengkap: [`01-PRD-MagKom.md`](../../archive/legacy-specs/01-PRD-MagKom.md) (PRD v1.3)
+- 🛠️ Desain Arsitektur & Teknis: [`02-TDD-MagKom.md`](../../archive/legacy-specs/02-TDD-MagKom.md) (TDD v1.4)
+- 📦 Spesifikasi Fitur Modular Komprehensif: [`08-DOKUMENTASI-LENGKAP-FITUR-DAN-MODUL-MAGKOM.md`](../../archive/legacy-specs/08-DOKUMENTASI-LENGKAP-FITUR-DAN-MODUL-MAGKOM.md)
+- 🗄️ Kamus Data & Skema Database: [`04-SKEMA-DATABASE-DAN-DATA-DICTIONARY.md`](../../archive/legacy-specs/04-SKEMA-DATABASE-DAN-DATA-DICTIONARY.md)
+- 🔒 Blueprint Keamanan, RBAC & Audit: [`05-KEAMANAN-RBAC-DAN-AUDIT-TRAIL.md`](../../archive/legacy-specs/05-KEAMANAN-RBAC-DAN-AUDIT-TRAIL.md)
