@@ -3,7 +3,7 @@
 | Informasi | Keterangan |
 |---|---|
 | Status | Verified |
-| Terakhir Diverifikasi | 2026-12-08 |
+| Terakhir Diverifikasi | 2026-12-14 |
 | Modul Sistem | `bimbingan.logbook-tugas`, `pendaftaran.magang` |
 | Rute Terkait | `/peserta/dashboard`, `/peserta/tugas/*`, `/peserta/logbook/*`, `/peserta/selesai-magang/*`, `/peserta/profil`, `/peserta/pengaturan` |
 | Referensi Implementasi | `app/Http/Controllers/Peserta/`, `resources/views/peserta/` |
@@ -11,7 +11,7 @@
 ---
 
 ## 1. Overview
-Portal Peserta adalah antarmuka kerja terpadu bagi siswa SMK dan mahasiswa selama menjalani program magang di Diskominfo Sleman. Fitur ini mengusung arsitektur dashboard **Bento Grid** modern yang ergonomis, sistem penyerahan tugas proyek bimbingan terstruktur (mendukung **Tugas Individu** maupun **Tugas Tim** dengan pill filter kategori aktif bagi anggota tim dan penyembunyian filter tim untuk peserta individu, serta pengumpulan multi-link), alur pembatalan pengiriman tugas (*unsubmit workflow*) untuk revisi mandiri, presensi logbook kegiatan harian berbatas waktu (maksimal mundur 3 hari kerja) beserta akses *read-only* riwayat logbook setelah magang selesai, halaman **Selesai Magang** (`/peserta/selesai-magang`) untuk pratinjau dan pengunduhan Surat Keterangan Selesai Magang, serta pengelolaan profil, foto profil tim, kontak darurat, dan keamanan 2FA.
+Portal Peserta adalah antarmuka kerja terpadu bagi siswa SMK dan mahasiswa selama menjalani program magang di Diskominfo Sleman. Fitur ini mengusung arsitektur dashboard **Bento Grid** modern yang ergonomis, sistem penyerahan tugas proyek bimbingan terstruktur (mendukung **Tugas Individu** maupun **Tugas Tim** dengan pill filter kategori aktif bagi anggota tim dan penyembunyian filter tim untuk peserta individu, serta pengumpulan multi-link), alur pembatalan pengiriman tugas (*unsubmit workflow*) untuk revisi mandiri, logbook kegiatan harian berbatas waktu (maksimal mundur 3 hari kerja) beserta akses *read-only* riwayat logbook setelah magang selesai, halaman **Selesai Magang** (`/peserta/selesai-magang`) untuk pratinjau dan pengunduhan Surat Keterangan Selesai Magang, serta pengelolaan profil, foto profil tim, kontak darurat, dan keamanan 2FA.
 
 ---
 
@@ -75,7 +75,7 @@ flowchart TD
 - **Controller**:
   - `Peserta\DashboardController`: Memuat ringkasan Bento Grid (sisa hari magang, tugas mendekati deadline, kalender logbook).
   - `Peserta\TugasController`: Menangani daftar tugas, unduhan lampiran instruksi, submit laporan, dan aksi `unsubmit`.
-  - `Peserta\LogbookController`: Menangani entri harian, pembaruan logbook revisi, dan riwayat presensi.
+  - `Peserta\LogbookController`: Menangani entri harian, pembaruan logbook revisi, dan riwayat logbook.
   - `Peserta\ProfilController`: Mengelola data pribadi dan data institusi.
 - **Action Classes**:
   - `CreateLogbookAction` & `UpdateLogbookAction`: Merekam dan memperbarui entri kegiatan harian.

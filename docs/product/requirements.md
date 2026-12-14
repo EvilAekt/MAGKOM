@@ -28,7 +28,7 @@ Dokumen ini mendefinisikan spesifikasi kebutuhan fungsional dan aturan bisnis re
 8. **US-PST-08 (Batal Kirim Tugas / Unsubmit)**: Sebagai peserta aktif, saya ingin dapat membatalkan pengiriman tugas (*unsubmit*) untuk merevisi berkas jawaban selama tugas tersebut belum dinilai oleh pembimbing lapangan.
 
 ### 2.2 Pembimbing Lapangan (Aparatur Sipil Negara Dinas Teknis)
-1. **US-PBD-01 (Monitoring Mentee Binaan)**: Sebagai pembimbing, saya ingin melihat daftar mentee aktif yang ditempatkan pada bidang saya, lengkap dengan ringkasan progres pengerjaan tugas dan presensi logbook mereka.
+1. **US-PBD-01 (Monitoring Mentee Binaan)**: Sebagai pembimbing, saya ingin melihat daftar mentee aktif yang ditempatkan pada bidang saya, lengkap dengan ringkasan progres pengerjaan tugas dan logbook kegiatan mereka.
 2. **US-PBD-02 (Penerbitan Tugas Mandiri & Batch)**: Sebagai pembimbing, saya ingin menerbitkan tugas proyek bimbingan kepada satu mentee atau secara serentak ke beberapa mentee binaan sekaligus (*batch assignment*) dengan instruksi dan tenggat waktu seragam.
 3. **US-PBD-03 (Review & Validasi Logbook)**: Sebagai pembimbing, saya ingin meninjau isi logbook kegiatan harian mentee dan memberikan status Disetujui atau Perlu Revisi, baik secara individual maupun massal (*bulk review*).
 4. **US-PBD-04 (Penilaian Tugas & Umpan Balik)**: Sebagai pembimbing, saya ingin mengoreksi laporan hasil tugas mentee, memberikan catatan umpan balik, dan menandai status tugas selesai.

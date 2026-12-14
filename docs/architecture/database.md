@@ -3,8 +3,8 @@
 | Informasi | Keterangan |
 |---|---|
 | Status | Verified |
-| Terakhir Diverifikasi | 2026-11-25 |
-| Cakupan | ERD definitif, kamus data 25 tabel domain + 5 framework, relasi & constraints |
+| Terakhir Diverifikasi | 2026-12-14 |
+| Cakupan | ERD definitif, kamus data 25 tabel domain + 8 framework, relasi & constraints |
 | Referensi Implementasi | `database/migrations/`, `app/Models/` |
 
 ---
@@ -13,7 +13,7 @@
 
 Sistem MAGKOM menggunakan mesin basis data **MySQL 8.0+ / MariaDB** dengan engine **InnoDB** yang mendukung penuh integritas referensial kunci asing (*foreign key constraints*), transaksi ACID atomik, dan penguncian baris pesimistik (*pessimistic row locking*).
 
-Berdasarkan audit migrasi terbaru (pasca-decommissioning fitur rubrik penilaian, survei kepuasan, dan tabel telemetri `route_metrics`, serta penambahan tabel pivot `tugas_peserta` untuk tugas tim), basis data MAGKOM mengelola **25 tabel domain aplikasi** dan **5 tabel framework Laravel** (total 30 tabel aktif).
+Berdasarkan audit migrasi terbaru (pasca-decommissioning fitur rubrik penilaian, survei kepuasan, agenda bimbingan, dan tabel telemetri `route_metrics`, serta penambahan tabel pivot `tugas_peserta` untuk tugas tim), basis data MAGKOM mengelola **25 tabel domain aplikasi** dan **8 tabel framework Laravel** (`cache`, `cache_locks`, `failed_jobs`, `job_batches`, `jobs`, `password_reset_tokens`, `personal_access_tokens`, `sessions` — total 33 tabel aktif).
 
 ---
 
@@ -270,7 +270,7 @@ Laporan hasil pengerjaan tugas yang dikumpulkan mentee.
 - `created_at`, `updated_at` (TIMESTAMP)
 
 ### 20. `logbook`
-Presensi kegiatan kerja harian mentee (batas toleransi H-3).
+Logbook kegiatan kerja harian mentee (batas toleransi H-3).
 - `id` (BIGINT UNSIGNED, PK, Auto Increment)
 - `penempatan_id` (BIGINT UNSIGNED, FK `penempatan.id`, Cascade)
 - `tgl_kegiatan` (DATE)
