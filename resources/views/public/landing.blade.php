@@ -26,8 +26,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- Favicon Resmi Sleman / MagKom -->
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
 
     @php
         $fontDisplay = \App\Support\Pengaturan::get('landing_theme_font_display', 'Lexend');

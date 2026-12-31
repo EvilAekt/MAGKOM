@@ -1,0 +1,2507 @@
+{
+  "home-before-cold": [
+    {
+      "total": 293786,
+      "requests": 9,
+      "load": 857.7000000029802,
+      "lcp": 980,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/favicon.png",
+          90001,
+          89701
+        ],
+        [
+          "/images/hero_dokumentasi_diskominfo.webp",
+          64782,
+          64482
+        ],
+        [
+          "/",
+          16701,
+          16401
+        ],
+        [
+          "/build/assets/landing-BDSLDK4m.css",
+          11776,
+          11476
+        ],
+        [
+          "/build/assets/landing-D7lWKAwH.js",
+          9009,
+          8709
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/css/landing-faq-redesign.css",
+          2630,
+          2330
+        ],
+        [
+          "/build/assets/landing-faq-BuXIRvtZ.css",
+          2170,
+          1870
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 293786,
+      "requests": 9,
+      "load": 847.3000000007451,
+      "lcp": 640,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/favicon.png",
+          90001,
+          89701
+        ],
+        [
+          "/images/hero_dokumentasi_diskominfo.webp",
+          64782,
+          64482
+        ],
+        [
+          "/",
+          16701,
+          16401
+        ],
+        [
+          "/build/assets/landing-BDSLDK4m.css",
+          11776,
+          11476
+        ],
+        [
+          "/build/assets/landing-D7lWKAwH.js",
+          9009,
+          8709
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/css/landing-faq-redesign.css",
+          2630,
+          2330
+        ],
+        [
+          "/build/assets/landing-faq-BuXIRvtZ.css",
+          2170,
+          1870
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 293786,
+      "requests": 9,
+      "load": 855.1000000014901,
+      "lcp": 692,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/favicon.png",
+          90001,
+          89701
+        ],
+        [
+          "/images/hero_dokumentasi_diskominfo.webp",
+          64782,
+          64482
+        ],
+        [
+          "/",
+          16701,
+          16401
+        ],
+        [
+          "/build/assets/landing-BDSLDK4m.css",
+          11776,
+          11476
+        ],
+        [
+          "/build/assets/landing-D7lWKAwH.js",
+          9009,
+          8709
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/css/landing-faq-redesign.css",
+          2630,
+          2330
+        ],
+        [
+          "/build/assets/landing-faq-BuXIRvtZ.css",
+          2170,
+          1870
+        ]
+      ],
+      "errors": []
+    }
+  ],
+  "home-before-warm": [
+    {
+      "total": 16701,
+      "requests": 1,
+      "load": 308.6000000014901,
+      "lcp": 228,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/",
+          16701,
+          16401
+        ],
+        [
+          "/css/landing-faq-redesign.css",
+          0,
+          2330
+        ],
+        [
+          "/build/assets/landing-BDSLDK4m.css",
+          0,
+          11476
+        ],
+        [
+          "/build/assets/landing-faq-BuXIRvtZ.css",
+          0,
+          1870
+        ],
+        [
+          "/build/assets/landing-D7lWKAwH.js",
+          0,
+          8709
+        ],
+        [
+          "/images/logo-sleman.png",
+          0,
+          0
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/images/hero_dokumentasi_diskominfo.webp",
+          0,
+          64482
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ],
+        [
+          "/favicon.png",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 16701,
+      "requests": 1,
+      "load": 293.5999999977648,
+      "lcp": 220,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/",
+          16701,
+          16401
+        ],
+        [
+          "/css/landing-faq-redesign.css",
+          0,
+          2330
+        ],
+        [
+          "/build/assets/landing-BDSLDK4m.css",
+          0,
+          11476
+        ],
+        [
+          "/build/assets/landing-faq-BuXIRvtZ.css",
+          0,
+          1870
+        ],
+        [
+          "/build/assets/landing-D7lWKAwH.js",
+          0,
+          8709
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/images/logo-sleman.png",
+          0,
+          0
+        ],
+        [
+          "/images/hero_dokumentasi_diskominfo.webp",
+          0,
+          64482
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ],
+        [
+          "/favicon.png",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 16701,
+      "requests": 1,
+      "load": 292.0999999977648,
+      "lcp": 224,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/",
+          16701,
+          16401
+        ],
+        [
+          "/css/landing-faq-redesign.css",
+          0,
+          2330
+        ],
+        [
+          "/build/assets/landing-BDSLDK4m.css",
+          0,
+          11476
+        ],
+        [
+          "/build/assets/landing-faq-BuXIRvtZ.css",
+          0,
+          1870
+        ],
+        [
+          "/build/assets/landing-D7lWKAwH.js",
+          0,
+          8709
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/images/logo-sleman.png",
+          0,
+          0
+        ],
+        [
+          "/images/hero_dokumentasi_diskominfo.webp",
+          0,
+          64482
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ],
+        [
+          "/favicon.png",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    }
+  ],
+  "home-after-cold": [
+    {
+      "total": 138967,
+      "requests": 7,
+      "load": 641.5,
+      "lcp": 1052,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/",
+          16665,
+          16365
+        ],
+        [
+          "/build/assets/landing-BDSLDK4m.css",
+          11776,
+          11476
+        ],
+        [
+          "/build/assets/landing-D7lWKAwH.js",
+          9009,
+          8709
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/css/landing-faq-redesign.css",
+          2630,
+          2330
+        ],
+        [
+          "/build/assets/landing-faq-BuXIRvtZ.css",
+          2170,
+          1870
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 138967,
+      "requests": 7,
+      "load": 636.5,
+      "lcp": 600,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/",
+          16665,
+          16365
+        ],
+        [
+          "/build/assets/landing-BDSLDK4m.css",
+          11776,
+          11476
+        ],
+        [
+          "/build/assets/landing-D7lWKAwH.js",
+          9009,
+          8709
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/css/landing-faq-redesign.css",
+          2630,
+          2330
+        ],
+        [
+          "/build/assets/landing-faq-BuXIRvtZ.css",
+          2170,
+          1870
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 138967,
+      "requests": 7,
+      "load": 613.6999999992549,
+      "lcp": 636,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/",
+          16665,
+          16365
+        ],
+        [
+          "/build/assets/landing-BDSLDK4m.css",
+          11776,
+          11476
+        ],
+        [
+          "/build/assets/landing-D7lWKAwH.js",
+          9009,
+          8709
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/css/landing-faq-redesign.css",
+          2630,
+          2330
+        ],
+        [
+          "/build/assets/landing-faq-BuXIRvtZ.css",
+          2170,
+          1870
+        ]
+      ],
+      "errors": []
+    }
+  ],
+  "home-after-warm": [
+    {
+      "total": 16665,
+      "requests": 1,
+      "load": 311.69999999925494,
+      "lcp": 232,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/",
+          16665,
+          16365
+        ],
+        [
+          "/css/landing-faq-redesign.css",
+          0,
+          2330
+        ],
+        [
+          "/build/assets/landing-BDSLDK4m.css",
+          0,
+          11476
+        ],
+        [
+          "/build/assets/landing-faq-BuXIRvtZ.css",
+          0,
+          1870
+        ],
+        [
+          "/build/assets/landing-D7lWKAwH.js",
+          0,
+          8709
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 16665,
+      "requests": 1,
+      "load": 298,
+      "lcp": 220,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/",
+          16665,
+          16365
+        ],
+        [
+          "/css/landing-faq-redesign.css",
+          0,
+          2330
+        ],
+        [
+          "/build/assets/landing-BDSLDK4m.css",
+          0,
+          11476
+        ],
+        [
+          "/build/assets/landing-faq-BuXIRvtZ.css",
+          0,
+          1870
+        ],
+        [
+          "/build/assets/landing-D7lWKAwH.js",
+          0,
+          8709
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 16665,
+      "requests": 1,
+      "load": 299.5999999977648,
+      "lcp": 220,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/",
+          16665,
+          16365
+        ],
+        [
+          "/css/landing-faq-redesign.css",
+          0,
+          2330
+        ],
+        [
+          "/build/assets/landing-BDSLDK4m.css",
+          0,
+          11476
+        ],
+        [
+          "/build/assets/landing-faq-BuXIRvtZ.css",
+          0,
+          1870
+        ],
+        [
+          "/build/assets/landing-D7lWKAwH.js",
+          0,
+          8709
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    }
+  ],
+  "register-before-cold": [
+    {
+      "total": 599736,
+      "requests": 9,
+      "load": 2418.900000002235,
+      "lcp": 668,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/images/logo-sleman.png",
+          385471,
+          385171
+        ],
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/favicon.png",
+          90001,
+          89701
+        ],
+        [
+          "/register",
+          10883,
+          10583
+        ],
+        [
+          "/build/assets/auth-depth-DVoumL8t.js",
+          10253,
+          9953
+        ],
+        [
+          "/build/assets/auth-depth-DAhdiTLz.css",
+          5870,
+          5570
+        ],
+        [
+          "/captcha/image",
+          5006,
+          4706
+        ],
+        [
+          "/js/theme-init.js",
+          1328,
+          1028
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          923,
+          623
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 599736,
+      "requests": 9,
+      "load": 2432.10000000149,
+      "lcp": 520,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/images/logo-sleman.png",
+          385471,
+          385171
+        ],
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/favicon.png",
+          90001,
+          89701
+        ],
+        [
+          "/register",
+          10883,
+          10583
+        ],
+        [
+          "/build/assets/auth-depth-DVoumL8t.js",
+          10253,
+          9953
+        ],
+        [
+          "/build/assets/auth-depth-DAhdiTLz.css",
+          5870,
+          5570
+        ],
+        [
+          "/captcha/image",
+          5006,
+          4706
+        ],
+        [
+          "/js/theme-init.js",
+          1328,
+          1028
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          923,
+          623
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 599736,
+      "requests": 9,
+      "load": 2399.10000000149,
+      "lcp": 500,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/images/logo-sleman.png",
+          385471,
+          385171
+        ],
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/favicon.png",
+          90001,
+          89701
+        ],
+        [
+          "/register",
+          10883,
+          10583
+        ],
+        [
+          "/build/assets/auth-depth-DVoumL8t.js",
+          10253,
+          9953
+        ],
+        [
+          "/build/assets/auth-depth-DAhdiTLz.css",
+          5870,
+          5570
+        ],
+        [
+          "/captcha/image",
+          5006,
+          4706
+        ],
+        [
+          "/js/theme-init.js",
+          1328,
+          1028
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          923,
+          623
+        ]
+      ],
+      "errors": []
+    }
+  ],
+  "register-before-warm": [
+    {
+      "total": 15889,
+      "requests": 2,
+      "load": 390.30000000074506,
+      "lcp": 200,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/register",
+          10883,
+          10583
+        ],
+        [
+          "/captcha/image",
+          5006,
+          4706
+        ],
+        [
+          "/build/assets/auth-depth-DAhdiTLz.css",
+          0,
+          5570
+        ],
+        [
+          "/build/assets/auth-depth-DVoumL8t.js",
+          0,
+          9953
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          0,
+          623
+        ],
+        [
+          "/js/theme-init.js",
+          0,
+          1028
+        ],
+        [
+          "/images/logo-sleman.png",
+          0,
+          385171
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ],
+        [
+          "/favicon.png",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 15889,
+      "requests": 2,
+      "load": 404.5999999977648,
+      "lcp": 216,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/register",
+          10883,
+          10583
+        ],
+        [
+          "/captcha/image",
+          5006,
+          4706
+        ],
+        [
+          "/build/assets/auth-depth-DAhdiTLz.css",
+          0,
+          5570
+        ],
+        [
+          "/build/assets/auth-depth-DVoumL8t.js",
+          0,
+          9953
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          0,
+          623
+        ],
+        [
+          "/js/theme-init.js",
+          0,
+          1028
+        ],
+        [
+          "/images/logo-sleman.png",
+          0,
+          385171
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ],
+        [
+          "/favicon.png",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 15889,
+      "requests": 2,
+      "load": 409.5999999977648,
+      "lcp": 216,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/register",
+          10883,
+          10583
+        ],
+        [
+          "/captcha/image",
+          5006,
+          4706
+        ],
+        [
+          "/build/assets/auth-depth-DAhdiTLz.css",
+          0,
+          5570
+        ],
+        [
+          "/build/assets/auth-depth-DVoumL8t.js",
+          0,
+          9953
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          0,
+          623
+        ],
+        [
+          "/js/theme-init.js",
+          0,
+          1028
+        ],
+        [
+          "/images/logo-sleman.png",
+          0,
+          385171
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ],
+        [
+          "/favicon.png",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    }
+  ],
+  "register-after-cold": [
+    {
+      "total": 131120,
+      "requests": 8,
+      "load": 644.6999999992549,
+      "lcp": 608,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/register",
+          11023,
+          10723
+        ],
+        [
+          "/build/assets/auth-depth-DVoumL8t.js",
+          10253,
+          9953
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/build/assets/auth-depth-DAhdiTLz.css",
+          5870,
+          5570
+        ],
+        [
+          "/captcha/image",
+          5006,
+          4706
+        ],
+        [
+          "/js/theme-init.js",
+          1328,
+          1028
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          923,
+          623
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 131120,
+      "requests": 8,
+      "load": 653.8000000007451,
+      "lcp": 468,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/register",
+          11023,
+          10723
+        ],
+        [
+          "/build/assets/auth-depth-DVoumL8t.js",
+          10253,
+          9953
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/build/assets/auth-depth-DAhdiTLz.css",
+          5870,
+          5570
+        ],
+        [
+          "/captcha/image",
+          5006,
+          4706
+        ],
+        [
+          "/js/theme-init.js",
+          1328,
+          1028
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          923,
+          623
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 131120,
+      "requests": 8,
+      "load": 646.6999999992549,
+      "lcp": 468,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/register",
+          11023,
+          10723
+        ],
+        [
+          "/build/assets/auth-depth-DVoumL8t.js",
+          10253,
+          9953
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/build/assets/auth-depth-DAhdiTLz.css",
+          5870,
+          5570
+        ],
+        [
+          "/captcha/image",
+          5006,
+          4706
+        ],
+        [
+          "/js/theme-init.js",
+          1328,
+          1028
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          923,
+          623
+        ]
+      ],
+      "errors": []
+    }
+  ],
+  "register-after-warm": [
+    {
+      "total": 16029,
+      "requests": 2,
+      "load": 405.29999999701977,
+      "lcp": 212,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/register",
+          11023,
+          10723
+        ],
+        [
+          "/captcha/image",
+          5006,
+          4706
+        ],
+        [
+          "/build/assets/auth-depth-DAhdiTLz.css",
+          0,
+          5570
+        ],
+        [
+          "/build/assets/auth-depth-DVoumL8t.js",
+          0,
+          9953
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          0,
+          623
+        ],
+        [
+          "/js/theme-init.js",
+          0,
+          1028
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 16029,
+      "requests": 2,
+      "load": 411.30000000074506,
+      "lcp": 208,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/register",
+          11023,
+          10723
+        ],
+        [
+          "/captcha/image",
+          5006,
+          4706
+        ],
+        [
+          "/build/assets/auth-depth-DAhdiTLz.css",
+          0,
+          5570
+        ],
+        [
+          "/build/assets/auth-depth-DVoumL8t.js",
+          0,
+          9953
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          0,
+          623
+        ],
+        [
+          "/js/theme-init.js",
+          0,
+          1028
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 16029,
+      "requests": 2,
+      "load": 405.5999999977648,
+      "lcp": 212,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/register",
+          11023,
+          10723
+        ],
+        [
+          "/captcha/image",
+          5006,
+          4706
+        ],
+        [
+          "/build/assets/auth-depth-DAhdiTLz.css",
+          0,
+          5570
+        ],
+        [
+          "/build/assets/auth-depth-DVoumL8t.js",
+          0,
+          9953
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          0,
+          623
+        ],
+        [
+          "/js/theme-init.js",
+          0,
+          1028
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    }
+  ],
+  "peserta-before-cold": [
+    {
+      "total": 300223,
+      "requests": 19,
+      "load": 1093.8999999985099,
+      "lcp": 1128,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/favicon.png",
+          90001,
+          89701
+        ],
+        [
+          "/build/assets/peserta-shell-Dt-f_xja.css",
+          29055,
+          28755
+        ],
+        [
+          "/build/assets/app-DK5f9isL.js",
+          20599,
+          20299
+        ],
+        [
+          "/build/assets/app-DeDMtdXf.css",
+          17016,
+          16716
+        ],
+        [
+          "/css/gentelella-theme.css",
+          11660,
+          11360
+        ],
+        [
+          "/peserta/pendaftaran",
+          7538,
+          7238
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/js/realtime-sse.js",
+          5943,
+          5643
+        ],
+        [
+          "/build/assets/dashboard-C3nAPjI8.js",
+          5687,
+          5387
+        ],
+        [
+          "/build/assets/pendaftaran-index-B7SW1s7t.css",
+          4124,
+          3824
+        ],
+        [
+          "/js/gentelella-theme.js",
+          2486,
+          2186
+        ],
+        [
+          "/js/dashboard-cockpit-unified.js",
+          2060,
+          1760
+        ],
+        [
+          "/build/assets/toast-CL5w5ruE.js",
+          1959,
+          1659
+        ],
+        [
+          "/build/assets/pendaftaran-index-BgFrP5C5.js",
+          1408,
+          1108
+        ],
+        [
+          "/build/assets/peserta-shell-C7PWm0T2.js",
+          1406,
+          1106
+        ],
+        [
+          "/js/theme-init.js",
+          1328,
+          1028
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          923,
+          623
+        ],
+        [
+          "/realtime/poll",
+          313,
+          13
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 300223,
+      "requests": 19,
+      "load": 1077.8999999985099,
+      "lcp": 924,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/favicon.png",
+          90001,
+          89701
+        ],
+        [
+          "/build/assets/peserta-shell-Dt-f_xja.css",
+          29055,
+          28755
+        ],
+        [
+          "/build/assets/app-DK5f9isL.js",
+          20599,
+          20299
+        ],
+        [
+          "/build/assets/app-DeDMtdXf.css",
+          17016,
+          16716
+        ],
+        [
+          "/css/gentelella-theme.css",
+          11660,
+          11360
+        ],
+        [
+          "/peserta/pendaftaran",
+          7538,
+          7238
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/js/realtime-sse.js",
+          5943,
+          5643
+        ],
+        [
+          "/build/assets/dashboard-C3nAPjI8.js",
+          5687,
+          5387
+        ],
+        [
+          "/build/assets/pendaftaran-index-B7SW1s7t.css",
+          4124,
+          3824
+        ],
+        [
+          "/js/gentelella-theme.js",
+          2486,
+          2186
+        ],
+        [
+          "/js/dashboard-cockpit-unified.js",
+          2060,
+          1760
+        ],
+        [
+          "/build/assets/toast-CL5w5ruE.js",
+          1959,
+          1659
+        ],
+        [
+          "/build/assets/pendaftaran-index-BgFrP5C5.js",
+          1408,
+          1108
+        ],
+        [
+          "/build/assets/peserta-shell-C7PWm0T2.js",
+          1406,
+          1106
+        ],
+        [
+          "/js/theme-init.js",
+          1328,
+          1028
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          923,
+          623
+        ],
+        [
+          "/realtime/poll",
+          313,
+          13
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 300223,
+      "requests": 19,
+      "load": 1075.3999999985099,
+      "lcp": 920,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/favicon.png",
+          90001,
+          89701
+        ],
+        [
+          "/build/assets/peserta-shell-Dt-f_xja.css",
+          29055,
+          28755
+        ],
+        [
+          "/build/assets/app-DK5f9isL.js",
+          20599,
+          20299
+        ],
+        [
+          "/build/assets/app-DeDMtdXf.css",
+          17016,
+          16716
+        ],
+        [
+          "/css/gentelella-theme.css",
+          11660,
+          11360
+        ],
+        [
+          "/peserta/pendaftaran",
+          7538,
+          7238
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/js/realtime-sse.js",
+          5943,
+          5643
+        ],
+        [
+          "/build/assets/dashboard-C3nAPjI8.js",
+          5687,
+          5387
+        ],
+        [
+          "/build/assets/pendaftaran-index-B7SW1s7t.css",
+          4124,
+          3824
+        ],
+        [
+          "/js/gentelella-theme.js",
+          2486,
+          2186
+        ],
+        [
+          "/js/dashboard-cockpit-unified.js",
+          2060,
+          1760
+        ],
+        [
+          "/build/assets/toast-CL5w5ruE.js",
+          1959,
+          1659
+        ],
+        [
+          "/build/assets/pendaftaran-index-BgFrP5C5.js",
+          1408,
+          1108
+        ],
+        [
+          "/build/assets/peserta-shell-C7PWm0T2.js",
+          1406,
+          1106
+        ],
+        [
+          "/js/theme-init.js",
+          1328,
+          1028
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          923,
+          623
+        ],
+        [
+          "/realtime/poll",
+          313,
+          13
+        ]
+      ],
+      "errors": []
+    }
+  ],
+  "peserta-before-warm": [
+    {
+      "total": 7851,
+      "requests": 2,
+      "load": 217.80000000074506,
+      "lcp": 212,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/peserta/pendaftaran",
+          7538,
+          7238
+        ],
+        [
+          "/realtime/poll",
+          313,
+          13
+        ],
+        [
+          "/css/gentelella-theme.css",
+          0,
+          11360
+        ],
+        [
+          "/build/assets/app-DeDMtdXf.css",
+          0,
+          16716
+        ],
+        [
+          "/build/assets/peserta-shell-Dt-f_xja.css",
+          0,
+          28755
+        ],
+        [
+          "/build/assets/app-DK5f9isL.js",
+          0,
+          20299
+        ],
+        [
+          "/build/assets/toast-CL5w5ruE.js",
+          0,
+          1659
+        ],
+        [
+          "/build/assets/peserta-shell-C7PWm0T2.js",
+          0,
+          1106
+        ],
+        [
+          "/build/assets/dashboard-C3nAPjI8.js",
+          0,
+          5387
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          0,
+          623
+        ],
+        [
+          "/js/theme-init.js",
+          0,
+          1028
+        ],
+        [
+          "/build/assets/pendaftaran-index-B7SW1s7t.css",
+          0,
+          3824
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/build/assets/pendaftaran-index-BgFrP5C5.js",
+          0,
+          1108
+        ],
+        [
+          "/js/gentelella-theme.js",
+          0,
+          2186
+        ],
+        [
+          "/js/dashboard-cockpit-unified.js",
+          0,
+          1760
+        ],
+        [
+          "/js/realtime-sse.js",
+          0,
+          5643
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ],
+        [
+          "/favicon.png",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 7851,
+      "requests": 2,
+      "load": 217.30000000074506,
+      "lcp": 220,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/peserta/pendaftaran",
+          7538,
+          7238
+        ],
+        [
+          "/realtime/poll",
+          313,
+          13
+        ],
+        [
+          "/css/gentelella-theme.css",
+          0,
+          11360
+        ],
+        [
+          "/build/assets/app-DeDMtdXf.css",
+          0,
+          16716
+        ],
+        [
+          "/build/assets/peserta-shell-Dt-f_xja.css",
+          0,
+          28755
+        ],
+        [
+          "/build/assets/app-DK5f9isL.js",
+          0,
+          20299
+        ],
+        [
+          "/build/assets/toast-CL5w5ruE.js",
+          0,
+          1659
+        ],
+        [
+          "/build/assets/peserta-shell-C7PWm0T2.js",
+          0,
+          1106
+        ],
+        [
+          "/build/assets/dashboard-C3nAPjI8.js",
+          0,
+          5387
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          0,
+          623
+        ],
+        [
+          "/js/theme-init.js",
+          0,
+          1028
+        ],
+        [
+          "/build/assets/pendaftaran-index-B7SW1s7t.css",
+          0,
+          3824
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/build/assets/pendaftaran-index-BgFrP5C5.js",
+          0,
+          1108
+        ],
+        [
+          "/js/gentelella-theme.js",
+          0,
+          2186
+        ],
+        [
+          "/js/dashboard-cockpit-unified.js",
+          0,
+          1760
+        ],
+        [
+          "/js/realtime-sse.js",
+          0,
+          5643
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ],
+        [
+          "/favicon.png",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 7851,
+      "requests": 2,
+      "load": 218.40000000223517,
+      "lcp": 228,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/peserta/pendaftaran",
+          7538,
+          7238
+        ],
+        [
+          "/realtime/poll",
+          313,
+          13
+        ],
+        [
+          "/css/gentelella-theme.css",
+          0,
+          11360
+        ],
+        [
+          "/build/assets/app-DeDMtdXf.css",
+          0,
+          16716
+        ],
+        [
+          "/build/assets/peserta-shell-Dt-f_xja.css",
+          0,
+          28755
+        ],
+        [
+          "/build/assets/app-DK5f9isL.js",
+          0,
+          20299
+        ],
+        [
+          "/build/assets/toast-CL5w5ruE.js",
+          0,
+          1659
+        ],
+        [
+          "/build/assets/peserta-shell-C7PWm0T2.js",
+          0,
+          1106
+        ],
+        [
+          "/build/assets/dashboard-C3nAPjI8.js",
+          0,
+          5387
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          0,
+          623
+        ],
+        [
+          "/js/theme-init.js",
+          0,
+          1028
+        ],
+        [
+          "/build/assets/pendaftaran-index-B7SW1s7t.css",
+          0,
+          3824
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/build/assets/pendaftaran-index-BgFrP5C5.js",
+          0,
+          1108
+        ],
+        [
+          "/js/gentelella-theme.js",
+          0,
+          2186
+        ],
+        [
+          "/js/dashboard-cockpit-unified.js",
+          0,
+          1760
+        ],
+        [
+          "/js/realtime-sse.js",
+          0,
+          5643
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ],
+        [
+          "/favicon.png",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    }
+  ],
+  "peserta-after-cold": [
+    {
+      "total": 208050,
+      "requests": 17,
+      "load": 1028.300000000745,
+      "lcp": 1104,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/build/assets/peserta-shell-Dt-f_xja.css",
+          29055,
+          28755
+        ],
+        [
+          "/build/assets/app-DK5f9isL.js",
+          20599,
+          20299
+        ],
+        [
+          "/build/assets/app-DeDMtdXf.css",
+          17016,
+          16716
+        ],
+        [
+          "/css/gentelella-theme.css",
+          11660,
+          11360
+        ],
+        [
+          "/peserta/pendaftaran",
+          7426,
+          7126
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/js/realtime-sse.js",
+          5943,
+          5643
+        ],
+        [
+          "/build/assets/dashboard-C3nAPjI8.js",
+          5687,
+          5387
+        ],
+        [
+          "/build/assets/pendaftaran-index-B7SW1s7t.css",
+          4124,
+          3824
+        ],
+        [
+          "/js/gentelella-theme.js",
+          2486,
+          2186
+        ],
+        [
+          "/build/assets/toast-CL5w5ruE.js",
+          1959,
+          1659
+        ],
+        [
+          "/build/assets/pendaftaran-index-BgFrP5C5.js",
+          1408,
+          1108
+        ],
+        [
+          "/build/assets/peserta-shell-C7PWm0T2.js",
+          1406,
+          1106
+        ],
+        [
+          "/js/theme-init.js",
+          1328,
+          1028
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          923,
+          623
+        ],
+        [
+          "/realtime/poll",
+          313,
+          13
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 208050,
+      "requests": 17,
+      "load": 1051.3999999985099,
+      "lcp": 916,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/build/assets/peserta-shell-Dt-f_xja.css",
+          29055,
+          28755
+        ],
+        [
+          "/build/assets/app-DK5f9isL.js",
+          20599,
+          20299
+        ],
+        [
+          "/build/assets/app-DeDMtdXf.css",
+          17016,
+          16716
+        ],
+        [
+          "/css/gentelella-theme.css",
+          11660,
+          11360
+        ],
+        [
+          "/peserta/pendaftaran",
+          7426,
+          7126
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/js/realtime-sse.js",
+          5943,
+          5643
+        ],
+        [
+          "/build/assets/dashboard-C3nAPjI8.js",
+          5687,
+          5387
+        ],
+        [
+          "/build/assets/pendaftaran-index-B7SW1s7t.css",
+          4124,
+          3824
+        ],
+        [
+          "/js/gentelella-theme.js",
+          2486,
+          2186
+        ],
+        [
+          "/build/assets/toast-CL5w5ruE.js",
+          1959,
+          1659
+        ],
+        [
+          "/build/assets/pendaftaran-index-BgFrP5C5.js",
+          1408,
+          1108
+        ],
+        [
+          "/build/assets/peserta-shell-C7PWm0T2.js",
+          1406,
+          1106
+        ],
+        [
+          "/js/theme-init.js",
+          1328,
+          1028
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          923,
+          623
+        ],
+        [
+          "/realtime/poll",
+          313,
+          13
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 208050,
+      "requests": 17,
+      "load": 1054.1000000014901,
+      "lcp": 908,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/favicon.ico",
+          90001,
+          89701
+        ],
+        [
+          "/build/assets/peserta-shell-Dt-f_xja.css",
+          29055,
+          28755
+        ],
+        [
+          "/build/assets/app-DK5f9isL.js",
+          20599,
+          20299
+        ],
+        [
+          "/build/assets/app-DeDMtdXf.css",
+          17016,
+          16716
+        ],
+        [
+          "/css/gentelella-theme.css",
+          11660,
+          11360
+        ],
+        [
+          "/peserta/pendaftaran",
+          7426,
+          7126
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          6716,
+          6416
+        ],
+        [
+          "/js/realtime-sse.js",
+          5943,
+          5643
+        ],
+        [
+          "/build/assets/dashboard-C3nAPjI8.js",
+          5687,
+          5387
+        ],
+        [
+          "/build/assets/pendaftaran-index-B7SW1s7t.css",
+          4124,
+          3824
+        ],
+        [
+          "/js/gentelella-theme.js",
+          2486,
+          2186
+        ],
+        [
+          "/build/assets/toast-CL5w5ruE.js",
+          1959,
+          1659
+        ],
+        [
+          "/build/assets/pendaftaran-index-BgFrP5C5.js",
+          1408,
+          1108
+        ],
+        [
+          "/build/assets/peserta-shell-C7PWm0T2.js",
+          1406,
+          1106
+        ],
+        [
+          "/js/theme-init.js",
+          1328,
+          1028
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          923,
+          623
+        ],
+        [
+          "/realtime/poll",
+          313,
+          13
+        ]
+      ],
+      "errors": []
+    }
+  ],
+  "peserta-after-warm": [
+    {
+      "total": 7739,
+      "requests": 2,
+      "load": 217.80000000074506,
+      "lcp": 224,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/peserta/pendaftaran",
+          7426,
+          7126
+        ],
+        [
+          "/realtime/poll",
+          313,
+          13
+        ],
+        [
+          "/css/gentelella-theme.css",
+          0,
+          11360
+        ],
+        [
+          "/build/assets/app-DeDMtdXf.css",
+          0,
+          16716
+        ],
+        [
+          "/build/assets/peserta-shell-Dt-f_xja.css",
+          0,
+          28755
+        ],
+        [
+          "/build/assets/app-DK5f9isL.js",
+          0,
+          20299
+        ],
+        [
+          "/build/assets/toast-CL5w5ruE.js",
+          0,
+          1659
+        ],
+        [
+          "/build/assets/peserta-shell-C7PWm0T2.js",
+          0,
+          1106
+        ],
+        [
+          "/build/assets/dashboard-C3nAPjI8.js",
+          0,
+          5387
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          0,
+          623
+        ],
+        [
+          "/js/theme-init.js",
+          0,
+          1028
+        ],
+        [
+          "/build/assets/pendaftaran-index-B7SW1s7t.css",
+          0,
+          3824
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/build/assets/pendaftaran-index-BgFrP5C5.js",
+          0,
+          1108
+        ],
+        [
+          "/js/gentelella-theme.js",
+          0,
+          2186
+        ],
+        [
+          "/js/realtime-sse.js",
+          0,
+          5643
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 7739,
+      "requests": 2,
+      "load": 214.80000000074506,
+      "lcp": 216,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/peserta/pendaftaran",
+          7426,
+          7126
+        ],
+        [
+          "/realtime/poll",
+          313,
+          13
+        ],
+        [
+          "/css/gentelella-theme.css",
+          0,
+          11360
+        ],
+        [
+          "/build/assets/app-DeDMtdXf.css",
+          0,
+          16716
+        ],
+        [
+          "/build/assets/peserta-shell-Dt-f_xja.css",
+          0,
+          28755
+        ],
+        [
+          "/build/assets/app-DK5f9isL.js",
+          0,
+          20299
+        ],
+        [
+          "/build/assets/toast-CL5w5ruE.js",
+          0,
+          1659
+        ],
+        [
+          "/build/assets/peserta-shell-C7PWm0T2.js",
+          0,
+          1106
+        ],
+        [
+          "/build/assets/dashboard-C3nAPjI8.js",
+          0,
+          5387
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          0,
+          623
+        ],
+        [
+          "/js/theme-init.js",
+          0,
+          1028
+        ],
+        [
+          "/build/assets/pendaftaran-index-B7SW1s7t.css",
+          0,
+          3824
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/build/assets/pendaftaran-index-BgFrP5C5.js",
+          0,
+          1108
+        ],
+        [
+          "/js/gentelella-theme.js",
+          0,
+          2186
+        ],
+        [
+          "/js/realtime-sse.js",
+          0,
+          5643
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "total": 7739,
+      "requests": 2,
+      "load": 213.19999999925494,
+      "lcp": 212,
+      "cls": 0,
+      "overflow": 0,
+      "assets": [
+        [
+          "/peserta/pendaftaran",
+          7426,
+          7126
+        ],
+        [
+          "/realtime/poll",
+          313,
+          13
+        ],
+        [
+          "/css/gentelella-theme.css",
+          0,
+          11360
+        ],
+        [
+          "/build/assets/app-DeDMtdXf.css",
+          0,
+          16716
+        ],
+        [
+          "/build/assets/peserta-shell-Dt-f_xja.css",
+          0,
+          28755
+        ],
+        [
+          "/build/assets/app-DK5f9isL.js",
+          0,
+          20299
+        ],
+        [
+          "/build/assets/toast-CL5w5ruE.js",
+          0,
+          1659
+        ],
+        [
+          "/build/assets/peserta-shell-C7PWm0T2.js",
+          0,
+          1106
+        ],
+        [
+          "/build/assets/dashboard-C3nAPjI8.js",
+          0,
+          5387
+        ],
+        [
+          "/build/assets/password-strength-1boh9Zl1.js",
+          0,
+          623
+        ],
+        [
+          "/js/theme-init.js",
+          0,
+          1028
+        ],
+        [
+          "/build/assets/pendaftaran-index-B7SW1s7t.css",
+          0,
+          3824
+        ],
+        [
+          "/images/logo-sleman-152.webp",
+          0,
+          6416
+        ],
+        [
+          "/build/assets/pendaftaran-index-BgFrP5C5.js",
+          0,
+          1108
+        ],
+        [
+          "/js/gentelella-theme.js",
+          0,
+          2186
+        ],
+        [
+          "/js/realtime-sse.js",
+          0,
+          5643
+        ],
+        [
+          "/favicon.ico",
+          0,
+          89701
+        ]
+      ],
+      "errors": []
+    }
+  ]
+}

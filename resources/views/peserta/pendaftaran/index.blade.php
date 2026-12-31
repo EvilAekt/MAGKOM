@@ -49,7 +49,7 @@
     {{-- ========================================================
          2. ALERT PANDUAN PROFIL (JIKA BELUM LENGKAP)
          ======================================================== --}}
-    @if(!$profilLengkap)
+    @if($bisaDaftar && !$profilLengkap)
         <x-gentelella.card class="border-warning" style="border-left: 5px solid #F59E0B;">
             <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
                 <div style="display: flex; align-items: flex-start; gap: 14px; flex: 1;">
@@ -291,7 +291,7 @@
     {{-- ========================================================
          4. KATALOG KUOTA BULAN MAGANG (X-PANEL GENTELELLA)
          ======================================================== --}}
-    @if(!$pendaftaranAktif && empty($penempatanKhusus) && $profilLengkap)
+    @if($bisaDaftar && !$pendaftaranAktif && empty($penempatanKhusus) && $profilLengkap)
         @php
             $bidangList = $profil->jurusan?->bidang;
             $namaBidang = ($bidangList && $bidangList->isNotEmpty())
@@ -390,7 +390,7 @@
         <span class="sr-only">{{ __('Buat Pengajuan Baru') }}</span>
 
         <div class="riwayat-body" id="riwayatAccordionBody">
-            @if($pendaftaranList->isEmpty() && !empty($penempatanKhusus))
+            @if($pendaftaranList->isEmpty() && $statusKelompokList->isEmpty() && !empty($penempatanKhusus))
                 @php
                     $khususDurasiRiwayat = ($penempatanKhusus->tgl_mulai && $penempatanKhusus->tgl_selesai)
                         ? max(1, (int) round($penempatanKhusus->tgl_mulai->diffInDays($penempatanKhusus->tgl_selesai) / 30))
@@ -432,7 +432,7 @@
                         </div>
                     </div>
                 </div>
-            @elseif($pendaftaranList->isEmpty())
+            @elseif($pendaftaranList->isEmpty() && $statusKelompokList->isEmpty())
                 <div style="text-align: center; padding: 48px 24px;">
                     <div style="width: 56px; height: 56px; margin: 0 auto 16px auto; background: rgba(2, 39, 93, 0.06); color: #02275D; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                         <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -446,6 +446,15 @@
                 </div>
             @else
                 <div class="riwayat-stream-list">
+                    @foreach($statusKelompokList as $item)
+                        <div class="riwayat-card-row">
+                            <div class="riwayat-row-left">
+                                <span class="riwayat-reg-code">{{ $item->nomor_pendaftaran }}</span>
+                                <span class="riwayat-status-pill-soft status-default">{{ __($item->status->label()) }}</span>
+                            </div>
+                            <a href="{{ route('peserta.pendaftaran.detail', $item) }}" class="btn-detail-outline">{{ __('Lihat Status Kelompok') }}</a>
+                        </div>
+                    @endforeach
                     @foreach($pendaftaranList as $item)
                         @php
                             $val = $item->status->value ?? (string)$item->status;
@@ -508,7 +517,7 @@
 {{-- ========================================================
      6. MODAL INTERAKTIF PENGAJUAN MAGANG BARU
      ======================================================== --}}
-@if($profilLengkap && !$pendaftaranAktif && empty($penempatanKhusus))
+@if($bisaDaftar && $profilLengkap && !$pendaftaranAktif && empty($penempatanKhusus))
 <div class="pendaftaran-modal-backdrop" id="pendaftaranModal" role="dialog" aria-modal="true" aria-labelledby="modalPendaftaranTitle">
     <div class="pendaftaran-modal-card">
         <div class="pendaftaran-modal-header">

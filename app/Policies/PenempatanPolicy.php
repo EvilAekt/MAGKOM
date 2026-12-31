@@ -28,6 +28,21 @@ class PenempatanPolicy
             || $user->id === $penempatan->pembimbing_id;
     }
 
+    public function viewSuratDiterima(User $user, Penempatan $penempatan): bool
+    {
+        if ($user->isAdmin() || $user->isSuperAdmin()
+            || ($user->isPembimbing() && $user->id === $penempatan->pembimbing_id)) {
+            return true;
+        }
+
+        $pendaftaran = $penempatan->pendaftaran;
+        if ($pendaftaran?->isKelompok()) {
+            return (new PendaftaranPolicy)->kelola($user, $pendaftaran);
+        }
+
+        return $this->view($user, $penempatan);
+    }
+
     /**
      * Menentukan apakah pengguna berhak mengekspor data rekapitulasi penempatan (Admin dan SuperAdmin sebagai auditor).
      */

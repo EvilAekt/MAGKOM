@@ -51,7 +51,9 @@
                 @if($fase === 'onboarding')
                     @include('peserta.dashboard.partials._phase_onboarding')
                 @elseif($fase === 'seleksi')
-                    @include('peserta.dashboard.partials._phase_onboarding')
+                    @if($pendaftaran)
+                        @include('peserta.dashboard.partials._phase_onboarding')
+                    @endif
                     @include('peserta.dashboard.partials._phase_seleksi')
                 @elseif($fase === 'selesai')
                     @include('peserta.dashboard.partials._phase_selesai')

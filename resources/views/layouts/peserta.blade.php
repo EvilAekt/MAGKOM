@@ -8,8 +8,7 @@
     <title>@yield('title', __('Portal Peserta')) - MagKom</title>
 
     <!-- Favicon Resmi Sleman / MagKom -->
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
 
     <!-- Google Fonts: Open Sans, Plus Jakarta Sans, & JetBrains Mono (DS-MagKom Standar) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -340,13 +339,14 @@
     </div>
 
     <script src="{{ asset('js/gentelella-theme.js') }}?v={{ file_exists(public_path('js/gentelella-theme.js')) ? (string) filemtime(public_path('js/gentelella-theme.js')) : '1.0' }}"></script>
-    <script src="{{ asset('js/dashboard-cockpit-unified.js') }}"></script>
     @stack('scripts')
-    {{-- Mobile Floating Action Button (FAB) --}}
-    <button type="button" class="cv-mobile-fab" data-action="toggle-mobile-aside" aria-label="{{ __('Buka Menu Tindakan') }}">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        <span>{{ __('Tindakan') }}</span>
-    </button>
+    @unless(request()->routeIs('peserta.pendaftaran.index'))
+        <script src="{{ asset('js/dashboard-cockpit-unified.js') }}"></script>
+        <button type="button" class="cv-mobile-fab" data-action="toggle-mobile-aside" aria-label="{{ __('Buka Menu Tindakan') }}">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span>{{ __('Tindakan') }}</span>
+        </button>
+    @endunless
 
     <x-sse-toast-listener />
 </body>

@@ -10,8 +10,7 @@
     <meta name="description" content="@yield('meta_description', __('Portal Magang Resmi Dinas Komunikasi dan Informatika Kabupaten Sleman.'))">
 
     <!-- Favicon Resmi Sleman / MagKom -->
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
 
     <!-- Google Fonts: Lexend (Heading/Display), Source Sans 3 (Body/Form) & Open Sans (DS Fallback) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

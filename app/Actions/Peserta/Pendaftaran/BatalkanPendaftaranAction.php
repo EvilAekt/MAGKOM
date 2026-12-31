@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Services\AuditService;
 use DomainException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Throwable;
 
 class BatalkanPendaftaranAction
@@ -26,9 +27,11 @@ class BatalkanPendaftaranAction
      */
     public function execute(User $user, Pendaftaran $pendaftaran): Pendaftaran
     {
-        return DB::transaction(function () use ($pendaftaran) {
+        return DB::transaction(function () use ($user, $pendaftaran) {
             /** @var Pendaftaran $lockedPendaftaran */
             $lockedPendaftaran = Pendaftaran::whereKey($pendaftaran->id)->lockForUpdate()->firstOrFail();
+            $lockedPendaftaran->lockKelompokMagang();
+            Gate::forUser($user)->authorize('kelola', $lockedPendaftaran);
 
             // Pastikan status pendaftaran masih mengizinkan pembatalan mandiri
             if (! in_array($lockedPendaftaran->status, [

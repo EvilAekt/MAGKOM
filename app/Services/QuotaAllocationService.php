@@ -122,6 +122,7 @@ class QuotaAllocationService
         $query = Pendaftaran::whereIn('status', $statusAktif)
             ->where(function ($q) use ($userId) {
                 $q->where('user_id', $userId)
+                    ->orWhereHas('kelompokMagang', fn ($kelompokQuery) => $kelompokQuery->where('ketua_user_id', $userId))
                     ->orWhereHas('kelompokMagang.anggota', function ($anggotaQuery) use ($userId) {
                         $anggotaQuery->where('user_id', $userId);
                     });

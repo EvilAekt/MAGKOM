@@ -10,22 +10,33 @@ use App\Models\User;
 
 class PendaftaranPolicy
 {
+    public function create(User $user): bool
+    {
+        return $user->isPeserta() && ($user->kelompokMagang || ! $user->kelompokAnggota);
+    }
+
     /**
      * Menentukan apakah pengguna dapat melihat rincian pendaftaran.
      */
     public function view(User $user, Pendaftaran $pendaftaran): bool
     {
-        if ($user->isAdmin() || $user->isSuperAdmin() || $user->id === $pendaftaran->user_id) {
-            return true;
+        return $this->viewBerkas($user, $pendaftaran)
+            || ($pendaftaran->kelompok_magang_id !== null
+                && $pendaftaran->kelompokMagang?->anggota()->where('user_id', $user->id)->exists());
+    }
+
+    public function viewBerkas(User $user, Pendaftaran $pendaftaran): bool
+    {
+        return $user->isAdmin() || $user->isSuperAdmin() || $this->kelola($user, $pendaftaran);
+    }
+
+    public function kelola(User $user, Pendaftaran $pendaftaran): bool
+    {
+        if ($pendaftaran->isKelompok()) {
+            return $user->id !== null && $user->id === $pendaftaran->kelompokMagang?->ketua_user_id;
         }
 
-        if ($pendaftaran->kelompok_magang_id) {
-            return $pendaftaran->kelompokMagang()
-                ->whereHas('anggota', fn ($q) => $q->where('user_id', $user->id))
-                ->exists();
-        }
-
-        return false;
+        return $user->id === $pendaftaran->user_id;
     }
 
     /**
@@ -33,7 +44,7 @@ class PendaftaranPolicy
      */
     public function update(User $user, Pendaftaran $pendaftaran): bool
     {
-        if ($user->id !== $pendaftaran->user_id) {
+        if (! $this->kelola($user, $pendaftaran)) {
             return false;
         }
 
@@ -48,7 +59,7 @@ class PendaftaranPolicy
      */
     public function cancel(User $user, Pendaftaran $pendaftaran): bool
     {
-        if ($user->id !== $pendaftaran->user_id) {
+        if (! $this->kelola($user, $pendaftaran)) {
             return false;
         }
 

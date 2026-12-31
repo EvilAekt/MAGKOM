@@ -15,6 +15,7 @@ use App\Services\AuditService;
 use App\Services\RealtimeEventService;
 use DomainException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Throwable;
 
 class AjukanPendaftaranAction
@@ -35,6 +36,8 @@ class AjukanPendaftaranAction
             // 1. Kunci baris pendaftaran untuk mencegah pengajuan konkruen berulang
             /** @var Pendaftaran $lockedPendaftaran */
             $lockedPendaftaran = Pendaftaran::whereKey($pendaftaran->id)->lockForUpdate()->firstOrFail();
+            $lockedPendaftaran->lockKelompokMagang();
+            Gate::forUser($user)->authorize('kelola', $lockedPendaftaran);
 
             // 2. Pastikan status memungkinkan pengajuan (BerkasBelumLengkap atau PerluPerbaikan)
             if (! in_array($lockedPendaftaran->status, [StatusPendaftaranEnum::BerkasBelumLengkap, StatusPendaftaranEnum::PerluPerbaikan], true)) {
@@ -52,9 +55,7 @@ class AjukanPendaftaranAction
                 ->get();
 
             $dokumenWajibIds = $dokumenWajibList->pluck('id');
-            $isKelompok = ($lockedPendaftaran->tipe === 'kelompok' || $lockedPendaftaran->kelompok_magang_id !== null);
-
-            if (! $isKelompok) {
+            if (! $lockedPendaftaran->isKelompok()) {
                 $terunggahIds = $lockedPendaftaran->dokumen()->whereNull('kelompok_anggota_id')->pluck('jenis_dokumen_id');
                 $belumLengkap = $dokumenWajibIds->diff($terunggahIds);
 

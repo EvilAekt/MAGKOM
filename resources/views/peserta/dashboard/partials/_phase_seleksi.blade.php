@@ -5,6 +5,14 @@
 @php
     /** @var \App\Models\Pendaftaran|null $pendaftaran */
 @endphp
+@if($statusKelompok)
+    <x-gentelella.card>
+        <h2>{{ __('Status Pendaftaran Kelompok') }}</h2>
+        <p>{{ $statusKelompok->nomor_pendaftaran }} · {{ __($statusKelompok->status->label()) }}</p>
+        <a href="{{ route('peserta.pendaftaran.detail', $statusKelompok) }}" class="saas-btn-primary">{{ __('Lihat Status Kelompok') }}</a>
+    </x-gentelella.card>
+@endif
+
 @if($pendaftaran)
     @php
         $status = $pendaftaran->status;

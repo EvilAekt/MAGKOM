@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Services\AuditService;
 use App\Services\QuotaAllocationService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Throwable;
 
 class CreatePendaftaranAction
@@ -36,6 +37,7 @@ class CreatePendaftaranAction
             // 1. Parent-row locking pada user peserta untuk mencegah race condition (BR-17)
             /** @var User $lockedUser */
             $lockedUser = User::whereKey($user->id)->lockForUpdate()->firstOrFail();
+            Gate::forUser($lockedUser)->authorize('create', Pendaftaran::class);
 
             // 2. Verifikasi ulang ketiadaan pendaftaran aktif atau penempatan aktif (mis. jalur khusus)
             $this->quotaService->pastikanTidakAdaPendaftaranAktif($lockedUser->id);

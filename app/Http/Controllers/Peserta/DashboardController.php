@@ -8,7 +8,6 @@ use App\Enums\StatusLogbookEnum;
 use App\Enums\StatusPenempatanEnum;
 use App\Enums\StatusTugasEnum;
 use App\Http\Controllers\Controller;
-use App\Models\KelompokAnggota;
 use App\Models\Pendaftaran;
 use App\Models\Penempatan;
 use App\Models\Tugas;
@@ -28,7 +27,7 @@ class DashboardController extends Controller
         $profil = $user->profil;
         $profil?->loadMissing(['jurusan.bidang']);
 
-        // Ambil pendaftaran terbaru peserta (atau pendaftaran tim jika terdaftar sebagai anggota kelompok)
+        // Ambil detail pendaftaran yang dapat dikelola peserta.
         $pendaftaran = Pendaftaran::with([
             'bulanMagang',
             'kuota.jurusan.bidang',
@@ -37,26 +36,11 @@ class DashboardController extends Controller
             'penempatan.bidang',
             'kelompokMagang.anggota',
         ])
-            ->where('user_id', $user->id)
+            ->dikelolaOleh($user)
             ->latest()
             ->first();
 
-        if (! $pendaftaran) {
-            $kelompokAnggota = KelompokAnggota::where('user_id', $user->id)->first();
-            if ($kelompokAnggota && $kelompokAnggota->kelompok_magang_id) {
-                $pendaftaran = Pendaftaran::with([
-                    'bulanMagang',
-                    'kuota.jurusan.bidang',
-                    'dokumen.jenisDokumen',
-                    'penempatan.pembimbing',
-                    'penempatan.bidang',
-                    'kelompokMagang.anggota',
-                ])
-                    ->where('kelompok_magang_id', $kelompokAnggota->kelompok_magang_id)
-                    ->latest()
-                    ->first();
-            }
-        }
+        $statusKelompok = Pendaftaran::statusKelompokUntuk($user)->latest()->first(['id', 'status']);
 
         // Ambil penempatan magang jika sudah ditempatkan
         $penempatan = Penempatan::with([
@@ -75,7 +59,7 @@ class DashboardController extends Controller
             $fase = 'selesai';
         } elseif ($penempatan && $penempatan->status === StatusPenempatanEnum::Aktif) {
             $fase = 'aktif';
-        } elseif ($pendaftaran) {
+        } elseif ($pendaftaran || $statusKelompok) {
             $fase = 'seleksi';
         }
 
@@ -221,7 +205,9 @@ class DashboardController extends Controller
             'isProfilLengkap' => $isProfilLengkap,
             'persentaseProfil' => $persentaseProfil,
             'pendaftaran' => $pendaftaran,
+            'statusKelompok' => $statusKelompok,
             'penempatan' => $penempatan,
+            'bisaUnduhSuratDiterima' => $penempatan && $user->can('viewSuratDiterima', $penempatan),
             'bidangTerpilih' => $bidangTerpilih,
             'fase' => $fase,
             'totalTugas' => $totalTugas,

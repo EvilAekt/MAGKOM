@@ -63,6 +63,8 @@ class PendaftaranController extends Controller
 
         return view('peserta.pendaftaran.index', [
             'pendaftaranList' => $indexData['pendaftaranList'],
+            'statusKelompokList' => $indexData['statusKelompokList'],
+            'bisaDaftar' => $indexData['bisaDaftar'],
             'pendaftaranAktif' => $indexData['pendaftaranAktif'],
             'penempatanKhusus' => $indexData['penempatanKhusus'],
             'bulanAktifList' => $indexData['bulanAktifList'],
@@ -98,6 +100,13 @@ class PendaftaranController extends Controller
         $this->authorize('view', $pendaftaran);
 
         $user = $request->user();
+        if ($user->cannot('viewBerkas', $pendaftaran)) {
+            return view('peserta.pendaftaran.status', [
+                'nomorPendaftaran' => $pendaftaran->nomor_pendaftaran,
+                'status' => $pendaftaran->status,
+            ]);
+        }
+
         $pendaftaran->loadMissing([
             'bulanMagang',
             'kuota.jurusan',
@@ -169,7 +178,7 @@ class PendaftaranController extends Controller
      */
     public function unduhSuratDiterima(Penempatan $penempatan, SuratDiterimaPdfService $pdfService): Response|BinaryFileResponse
     {
-        $this->authorize('view', $penempatan);
+        $this->authorize('viewSuratDiterima', $penempatan);
 
         $filePath = $penempatan->file_surat_diterima ?: $penempatan->pendaftaran?->file_surat_diterima;
         if ($filePath && Storage::disk('local')->exists($filePath)) {
@@ -186,7 +195,7 @@ class PendaftaranController extends Controller
      */
     public function pratinjauSuratDiterima(Penempatan $penempatan, SuratDiterimaPdfService $pdfService): Response|BinaryFileResponse
     {
-        $this->authorize('view', $penempatan);
+        $this->authorize('viewSuratDiterima', $penempatan);
 
         $filePath = $penempatan->file_surat_diterima ?: $penempatan->pendaftaran?->file_surat_diterima;
         if ($filePath && Storage::disk('local')->exists($filePath)) {
@@ -204,7 +213,7 @@ class PendaftaranController extends Controller
      */
     public function unduhSuratDiterimaPendaftaran(Pendaftaran $pendaftaran, SuratDiterimaPdfService $pdfService): Response|BinaryFileResponse
     {
-        $this->authorize('view', $pendaftaran);
+        $this->authorize('viewBerkas', $pendaftaran);
 
         if ($pendaftaran->file_surat_diterima && Storage::disk('local')->exists($pendaftaran->file_surat_diterima)) {
             $pesertaNama = Str::slug($pendaftaran->user?->nama ?? 'peserta');
@@ -224,7 +233,7 @@ class PendaftaranController extends Controller
      */
     public function pratinjauSuratDiterimaPendaftaran(Pendaftaran $pendaftaran, SuratDiterimaPdfService $pdfService): Response|BinaryFileResponse
     {
-        $this->authorize('view', $pendaftaran);
+        $this->authorize('viewBerkas', $pendaftaran);
 
         if ($pendaftaran->file_surat_diterima && Storage::disk('local')->exists($pendaftaran->file_surat_diterima)) {
             return response()->file(Storage::disk('local')->path($pendaftaran->file_surat_diterima), [

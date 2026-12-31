@@ -149,7 +149,13 @@
         <div class="footer-partner-logos" aria-label="Identitas Kemitraan Diskominfo Sleman dan AMIKOM">
             <!-- 1. Logo Dinas (Pemkab / Diskominfo Sleman) -->
             <a href="https://kominfo.slemankab.go.id" target="_blank" rel="noopener noreferrer" class="footer-partner-link" aria-label="Kunjungi Website Diskominfo Kabupaten Sleman" title="Dinas Komunikasi dan Informatika Kabupaten Sleman">
-                <img src="{{ asset('images/logo-sleman.png') }}" alt="Logo Dinas Komunikasi dan Informatika Kabupaten Sleman" class="footer-partner-img footer-partner-sleman" width="38" height="46" loading="lazy">
+                @include('partials.logo-sleman', [
+                    'alt' => 'Logo Dinas Komunikasi dan Informatika Kabupaten Sleman',
+                    'class' => 'footer-partner-img footer-partner-sleman',
+                    'width' => '38',
+                    'height' => '46',
+                    'loading' => 'lazy',
+                ])
             </a>
 
             <!-- 2. Logo Universitas AMIKOM Yogyakarta -->

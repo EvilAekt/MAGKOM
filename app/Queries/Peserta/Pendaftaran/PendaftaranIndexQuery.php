@@ -30,6 +30,8 @@ class PendaftaranIndexQuery
      *     profilIncomplete: bool,
      *     persentaseProfil: int,
      *     pendaftaranList: Collection<int, Pendaftaran>,
+     *     statusKelompokList: Collection<int, Pendaftaran>,
+     *     bisaDaftar: bool,
      *     pendaftaranAktif: ?Pendaftaran,
      *     penempatanKhusus: ?Penempatan,
      *     bulanAktifList: Collection<int, BulanMagang>,
@@ -42,29 +44,25 @@ class PendaftaranIndexQuery
         $profil = $user->profil;
         $profil?->loadMissing(['jurusan.bidang']);
 
-        $user->loadMissing('kelompokAnggota');
-        $anggotaKelompokId = $user->kelompokAnggota?->kelompok_magang_id;
-
-        // Proteksi Alur: Wajib Biodata 100% Lengkap sebelum Memilih Periode & Kuota Magang
-        $hasPendaftaran = Pendaftaran::where(function ($q) use ($user, $anggotaKelompokId) {
-            $q->where('user_id', $user->id);
-            if ($anggotaKelompokId) {
-                $q->orWhere('kelompok_magang_id', $anggotaKelompokId);
-            }
-        })->exists();
+        $bisaDaftar = $user->can('create', Pendaftaran::class);
+        $pendaftaranQuery = Pendaftaran::dikelolaOleh($user);
+        $statusKelompokList = Pendaftaran::statusKelompokUntuk($user)->latest()->get(['id', 'status']);
 
         $hasPenempatanKhusus = Penempatan::where('peserta_id', $user->id)
             ->where('jalur', JalurEnum::Khusus)
             ->whereIn('status', [StatusPenempatanEnum::Aktif, StatusPenempatanEnum::Selesai])
             ->exists();
 
-        if (! $hasPendaftaran && ! $hasPenempatanKhusus && (! $profil || ! $profil->isLengkap())) {
+        if ($bisaDaftar && $statusKelompokList->isEmpty() && ! $hasPenempatanKhusus
+            && (! $profil || ! $profil->isLengkap()) && ! $pendaftaranQuery->exists()) {
             $persentase = $profil ? $profil->hitungKelengkapan()['persentase'] : 0;
 
             return [
                 'profilIncomplete' => true,
                 'persentaseProfil' => $persentase,
                 'pendaftaranList' => collect(),
+                'statusKelompokList' => $statusKelompokList,
+                'bisaDaftar' => $bisaDaftar,
                 'pendaftaranAktif' => null,
                 'penempatanKhusus' => null,
                 'bulanAktifList' => collect(),
@@ -73,13 +71,7 @@ class PendaftaranIndexQuery
             ];
         }
 
-        $pendaftaranList = Pendaftaran::with(['bulanMagang', 'kuota.jurusan', 'penempatan'])
-            ->where(function ($q) use ($user, $anggotaKelompokId) {
-                $q->where('user_id', $user->id);
-                if ($anggotaKelompokId) {
-                    $q->orWhere('kelompok_magang_id', $anggotaKelompokId);
-                }
-            })
+        $pendaftaranList = $pendaftaranQuery->with(['bulanMagang', 'kuota.jurusan', 'penempatan.bidang'])
             ->orderBy('created_at', 'desc')
             ->get();
 
@@ -108,7 +100,7 @@ class PendaftaranIndexQuery
             default => null,
         };
 
-        $bulanAktifList = BulanMagang::with(['kuota' => function ($q) use ($kategoriJurusan) {
+        $bulanAktifList = ! $bisaDaftar ? collect() : BulanMagang::with(['kuota' => function ($q) use ($kategoriJurusan) {
             $q->where('aktif', true)->with('jurusan');
             if ($kategoriJurusan) {
                 $q->whereHas('jurusan', function ($jq) use ($kategoriJurusan) {
@@ -124,7 +116,7 @@ class PendaftaranIndexQuery
             });
 
         $kuotaList = collect();
-        if ($profil && $profil->jurusan_id) {
+        if ($bisaDaftar && $profil && $profil->jurusan_id) {
             $kuotaList = Kuota::with(['bulanMagang', 'jurusan.bidang'])
                 ->where('jurusan_id', $profil->jurusan_id)
                 ->where('aktif', true)
@@ -142,6 +134,8 @@ class PendaftaranIndexQuery
             'profilIncomplete' => false,
             'persentaseProfil' => 100,
             'pendaftaranList' => $pendaftaranList,
+            'statusKelompokList' => $statusKelompokList,
+            'bisaDaftar' => $bisaDaftar,
             'pendaftaranAktif' => $pendaftaranAktif,
             'penempatanKhusus' => $penempatanKhusus,
             'bulanAktifList' => $bulanAktifList,

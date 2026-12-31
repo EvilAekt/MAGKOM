@@ -52,6 +52,18 @@ class Pendaftaran extends Model
         return $this->belongsTo(KelompokMagang::class, 'kelompok_magang_id');
     }
 
+    public function isKelompok(): bool
+    {
+        return $this->kelompok_magang_id !== null || $this->tipe === 'kelompok';
+    }
+
+    public function lockKelompokMagang(): void
+    {
+        if ($this->kelompok_magang_id !== null) {
+            $this->setRelation('kelompokMagang', $this->kelompokMagang()->lockForUpdate()->first());
+        }
+    }
+
     public function bulanMagang(): BelongsTo
     {
         return $this->belongsTo(BulanMagang::class, 'bulan_magang_id');
@@ -115,5 +127,24 @@ class Pendaftaran extends Model
             StatusPendaftaranEnum::PerluPerbaikan->value,
             StatusPendaftaranEnum::Diterima->value,
         ]);
+    }
+
+    public function scopeDikelolaOleh(Builder $query, User $user): Builder
+    {
+        return $query->where(function ($q) use ($user) {
+            $q->where(function ($mandiri) use ($user) {
+                $mandiri->where('user_id', $user->id)
+                    ->whereNull('kelompok_magang_id')
+                    ->where(fn ($tipe) => $tipe->where('tipe', '!=', 'kelompok')->orWhereNull('tipe'));
+            })->orWhereHas('kelompokMagang', fn ($kelompok) => $kelompok->where('ketua_user_id', $user->id));
+        });
+    }
+
+    public function scopeStatusKelompokUntuk(Builder $query, User $user): Builder
+    {
+        return $query->whereHas('kelompokMagang', function ($q) use ($user) {
+            $q->where(fn ($ketua) => $ketua->where('ketua_user_id', '!=', $user->id)->orWhereNull('ketua_user_id'))
+                ->whereHas('anggota', fn ($anggota) => $anggota->where('user_id', $user->id));
+        });
     }
 }

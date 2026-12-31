@@ -8,10 +8,13 @@ use App\Enums\TipeAuditEnum;
 use App\Models\Dokumen;
 use App\Models\JenisDokumen;
 use App\Models\Pendaftaran;
+use App\Models\User;
 use App\Support\Pengaturan;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Testing\File;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -42,8 +45,10 @@ class DocumentStorageService
      *
      * @throws ValidationException
      */
-    public function simpan(Pendaftaran $pendaftaran, JenisDokumen $jenisDokumen, UploadedFile $file, ?int $kelompokAnggotaId = null): Dokumen
+    public function simpan(Pendaftaran $pendaftaran, JenisDokumen $jenisDokumen, UploadedFile $file, ?int $kelompokAnggotaId = null, ?User $user = null): Dokumen
     {
+        $this->authorizeSimpan($pendaftaran, $user);
+
         // 1. Validasi MIME type berbasis magic bytes
         $realMime = $file->getMimeType();
         if (! in_array($realMime, self::ALLOWED_MIMES, true)) {
@@ -99,20 +104,7 @@ class DocumentStorageService
             throw $e;
         }
 
-        // 4. Cari referensi dokumen lama untuk penggantian atomik
-        $dokumenQuery = Dokumen::where('pendaftaran_id', $pendaftaran->id)
-            ->where('jenis_dokumen_id', $jenisDokumen->id);
-
-        if ($kelompokAnggotaId !== null) {
-            $dokumenQuery->where('kelompok_anggota_id', $kelompokAnggotaId);
-        } else {
-            $dokumenQuery->whereNull('kelompok_anggota_id');
-        }
-
-        $dokumenLama = $dokumenQuery->first();
-        $dokumenLamaPath = $dokumenLama?->path;
-
-        // 5. Pindahkan berkas yang telah diverifikasi bersih ke direktori final (Atomic Replacement - UPLOAD-002)
+        // 4. Pindahkan berkas yang telah diverifikasi bersih ke direktori final.
         $folder = "documents/{$pendaftaran->id}";
         $extension = $file->guessExtension() ?: 'bin';
         $finalFilename = 'doc_'.Str::uuid()->toString().'.'.$extension;
@@ -140,23 +132,44 @@ class DocumentStorageService
         // Hitung SHA-256 hash integritas berkas final yang tersimpan
         $hashSha256 = hash('sha256', Storage::disk('private')->get($newPath));
 
-        // 6. Simpan atau perbarui data ke database dalam transaksi database atomik
+        // 5. Kunci pendaftaran sebelum memeriksa izin dan mengganti referensi berkas.
         try {
-            $dokumen = DB::transaction(function () use ($pendaftaran, $jenisDokumen, $kelompokAnggotaId, $newPath, $file, $realMime, $hashSha256): Dokumen {
-                return Dokumen::updateOrCreate(
-                    [
-                        'pendaftaran_id' => $pendaftaran->id,
-                        'jenis_dokumen_id' => $jenisDokumen->id,
-                        'kelompok_anggota_id' => $kelompokAnggotaId,
-                    ],
-                    [
-                        'path' => $newPath,
-                        'nama_asli' => $file->getClientOriginalName(),
-                        'mime' => $realMime,
-                        'ukuran' => $file->getSize(),
-                        'hash' => $hashSha256,
-                    ]
-                );
+            [$dokumen, $dokumenLamaPath] = DB::transaction(function () use ($pendaftaran, $jenisDokumen, $kelompokAnggotaId, $newPath, $file, $realMime, $hashSha256, $user) {
+                $lockedPendaftaran = Pendaftaran::whereKey($pendaftaran->id)->lockForUpdate()->firstOrFail();
+                $lockedPendaftaran->lockKelompokMagang();
+                $this->authorizeSimpan($lockedPendaftaran, $user);
+
+                if ($kelompokAnggotaId !== null
+                    && ! $lockedPendaftaran->kelompokMagang?->anggota()->whereKey($kelompokAnggotaId)->lockForUpdate()->first(['id'])) {
+                    abort(403, 'Anggota tim tidak valid atau tidak terdaftar pada tim magang ini.');
+                }
+
+                $kunci = [
+                    'pendaftaran_id' => $lockedPendaftaran->id,
+                    'jenis_dokumen_id' => $jenisDokumen->id,
+                    'kelompok_anggota_id' => $kelompokAnggotaId,
+                ];
+                $dokumenLama = Dokumen::where($kunci)->first();
+                $atribut = [
+                    'nama_asli' => $file->getClientOriginalName(),
+                    'mime' => $realMime,
+                    'ukuran' => $file->getSize(),
+                    'hash' => $hashSha256,
+                ];
+                $dokumen = Dokumen::updateOrCreate($kunci, $atribut + ['path' => $newPath]);
+
+                if ($user) {
+                    $this->auditService->catat(
+                        tipe: TipeAuditEnum::Aksi,
+                        tabel: 'dokumen',
+                        idData: $dokumen->id,
+                        nilaiLama: $dokumenLama?->only(array_keys($atribut)),
+                        nilaiBaru: $kunci + $atribut,
+                        detail: ['aksi' => $dokumenLama ? 'Mengganti berkas persyaratan magang (replace)' : 'Mengunggah berkas persyaratan magang ke private disk'],
+                    );
+                }
+
+                return [$dokumen, $dokumenLama?->path];
             });
         } catch (\Throwable $e) {
             // Kompensasi: Rollback filesystem dengan menghapus berkas baru jika transaksi database gagal
@@ -165,7 +178,7 @@ class DocumentStorageService
             throw $e;
         }
 
-        // 8. HAPUS berkas lama HANYA SETELAH berkas baru diverifikasi dan transaksi database berhasil
+        // 6. Hapus berkas lama setelah transaksi berhasil.
         if ($dokumenLamaPath && $dokumenLamaPath !== $newPath && Storage::disk('private')->exists($dokumenLamaPath)) {
             Storage::disk('private')->delete($dokumenLamaPath);
         }
@@ -174,6 +187,15 @@ class DocumentStorageService
         Storage::disk('private')->delete($quarantinePath);
 
         return $dokumen;
+    }
+
+    private function authorizeSimpan(Pendaftaran $pendaftaran, ?User $user): void
+    {
+        if ($user) {
+            Gate::forUser($user)->authorize('update', $pendaftaran);
+        } elseif ($pendaftaran->isKelompok()) {
+            throw new AuthorizationException;
+        }
     }
 
     /**

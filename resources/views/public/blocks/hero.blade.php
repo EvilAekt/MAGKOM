@@ -173,19 +173,17 @@
                     @php
                         $sType = $slide['type'] ?? 'photo_text';
                         $slideTitle = !empty($slide['title']) ? $slide['title'] : 'Dokumentasi Kegiatan';
-                        $slideLoading = $sIdx === 0 ? 'eager' : 'lazy';
-                        $slidePriority = $sIdx === 0 ? 'high' : 'low';
-                        $isDefaultHeroImg = str_contains((string) ($slide['image_url'] ?? ''), 'hero_dokumentasi_diskominfo.png');
+                        $imageData = ['url' => $slide['image_url'], 'alt' => $slideTitle, 'class' => 'hero-full-img', 'mobile' => false];
                     @endphp
                     <div class="hero-slide-item hero-slide-desktop" data-slide-role="banner" data-slide-id="{{ $slide['id'] ?? 'slide-'.($sIdx+1) }}" data-slide-type="{{ $sType }}">
                         @if($sType === 'banner')
                             <div class="hero-full-image-slide hero-slide-pure-banner" id="heroFullImageSlide{{ $sIdx === 0 ? '' : '_'.$sIdx }}">
                                 @if(!empty($slide['cta_url']))
                                     <a href="{{ $slide['cta_url'] }}" class="hero-banner-link" aria-label="{{ $slideTitle }}">
-                                        <img src="{{ $slide['image_url'] }}" alt="{{ $slideTitle }}" class="hero-full-img" loading="{{ $slideLoading }}" fetchpriority="{{ $slidePriority }}" decoding="async">
+                                        @include('public.partials.hero-image', $imageData)
                                     </a>
                                 @else
-                                    <img src="{{ $slide['image_url'] }}" alt="{{ $slideTitle }}" class="hero-full-img" loading="{{ $slideLoading }}" fetchpriority="{{ $slidePriority }}" decoding="async">
+                                    @include('public.partials.hero-image', $imageData)
                                 @endif
                             </div>
                         @elseif($sType === 'announcement')
@@ -209,14 +207,7 @@
                             </div>
                         @else
                             <div class="hero-full-image-slide" id="heroFullImageSlide{{ $sIdx === 0 ? '' : '_'.$sIdx }}">
-                                @if($isDefaultHeroImg)
-                                    <picture style="display: contents;">
-                                        <source type="image/webp" srcset="{{ asset('images/hero_dokumentasi_diskominfo-mobile.webp') }} 480w, {{ asset('images/hero_dokumentasi_diskominfo.webp') }} 785w" sizes="(max-width: 768px) 100vw, 785px">
-                                        <img src="{{ $slide['image_url'] }}" alt="{{ $slideTitle }}" class="hero-full-img" id="{{ $sIdx === 0 ? 'heroFullImg' : 'heroFullImg_'.$sIdx }}" width="785" height="453" loading="{{ $slideLoading }}" fetchpriority="{{ $slidePriority }}" decoding="async">
-                                    </picture>
-                                @else
-                                    <img src="{{ $slide['image_url'] }}" alt="{{ $slideTitle }}" class="hero-full-img" id="{{ $sIdx === 0 ? 'heroFullImg' : 'heroFullImg_'.$sIdx }}" loading="{{ $slideLoading }}" fetchpriority="{{ $slidePriority }}" decoding="async">
-                                @endif
+                                @include('public.partials.hero-image', $imageData + ['reserveSize' => true, 'imageId' => $sIdx === 0 ? 'heroFullImg' : 'heroFullImg_'.$sIdx])
                                 <div class="hero-slide-scrim" aria-hidden="true"></div>
                                 <div class="hero-slide-caption-desktop">
                                     @if(!empty($slide['badge']))
@@ -315,20 +306,18 @@
                     @php
                         $sType = $slide['type'] ?? 'photo_text';
                         $slideTitle = !empty($slide['title']) ? $slide['title'] : 'Dokumentasi Kegiatan';
-                        $slideLoading = $sIdx === 0 ? 'eager' : 'lazy';
-                        $slidePriority = $sIdx === 0 ? 'high' : 'low';
-                        $isDefaultHeroImg = str_contains((string) ($slide['image_url'] ?? ''), 'hero_dokumentasi_diskominfo.png');
+                        $imageData = ['url' => $slide['image_url'], 'alt' => $slideTitle, 'class' => 'hero-mobile-img', 'mobile' => true];
                     @endphp
                     <div class="hero-slide-item hero-slide-mobile" data-slide-role="banner" data-slide-id="{{ $slide['id'] ?? 'slide-'.($sIdx+1) }}" data-slide-type="{{ $sType }}">
                         @if($sType === 'banner')
                             <div class="hero-mobile-card hero-mobile-card-photo hero-mobile-card-pure-banner">
                                 @if(!empty($slide['cta_url']))
                                     <a href="{{ $slide['cta_url'] }}" class="hero-mobile-photo-container hero-mobile-banner-link" aria-label="{{ $slideTitle }}">
-                                        <img src="{{ $slide['image_url'] }}" alt="{{ $slideTitle }}" class="hero-mobile-img" loading="{{ $slideLoading }}" fetchpriority="{{ $slidePriority }}" decoding="async">
+                                        @include('public.partials.hero-image', $imageData)
                                     </a>
                                 @else
                                     <div class="hero-mobile-photo-container">
-                                        <img src="{{ $slide['image_url'] }}" alt="{{ $slideTitle }}" class="hero-mobile-img" loading="{{ $slideLoading }}" fetchpriority="{{ $slidePriority }}" decoding="async">
+                                        @include('public.partials.hero-image', $imageData)
                                     </div>
                                 @endif
                             </div>
@@ -354,14 +343,7 @@
                         @else
                             <div class="hero-mobile-card hero-mobile-card-photo">
                                 <div class="hero-mobile-photo-container">
-                                    @if($isDefaultHeroImg)
-                                        <picture style="display: contents;">
-                                            <source type="image/webp" srcset="{{ asset('images/hero_dokumentasi_diskominfo-mobile.webp') }} 480w, {{ asset('images/hero_dokumentasi_diskominfo.webp') }} 785w" sizes="(max-width: 768px) 100vw, 785px">
-                                            <img src="{{ $slide['image_url'] }}" alt="{{ $slideTitle }}" class="hero-mobile-img" width="785" height="453" loading="{{ $slideLoading }}" fetchpriority="{{ $slidePriority }}" decoding="async">
-                                        </picture>
-                                    @else
-                                        <img src="{{ $slide['image_url'] }}" alt="{{ $slideTitle }}" class="hero-mobile-img" loading="{{ $slideLoading }}" fetchpriority="{{ $slidePriority }}" decoding="async">
-                                    @endif
+                                    @include('public.partials.hero-image', $imageData + ['reserveSize' => true])
                                 </div>
                                 <div class="hero-mobile-photo-caption">
                                     @if(!empty($slide['badge']))

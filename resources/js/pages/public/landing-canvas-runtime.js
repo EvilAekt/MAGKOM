@@ -260,6 +260,7 @@
             if (data.type === 'WP_UPDATE_HERO_IMAGE' && data.url) {
                 const heroImgs = document.querySelectorAll('#heroFullImg, .hero-mobile-img, #beranda img');
                 heroImgs.forEach(img => {
+                    img.closest('picture')?.querySelectorAll('source').forEach(source => source.remove());
                     img.src = data.url;
                 });
                 const dotDesktop2 = document.querySelector('#heroSliderDotsDesktop [data-slide-index="1"]');

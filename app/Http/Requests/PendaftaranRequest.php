@@ -7,6 +7,7 @@ namespace App\Http\Requests;
 use App\Enums\StatusKetersediaanEnum;
 use App\Models\BulanMagang;
 use App\Models\Kuota;
+use App\Models\Pendaftaran;
 use App\Services\BulanStatusService;
 use App\Services\QuotaAllocationService;
 use App\Support\Pengaturan;
@@ -17,7 +18,7 @@ class PendaftaranRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->isPeserta() ?? false;
+        return $this->user()?->can('create', Pendaftaran::class) ?? false;
     }
 
     public function rules(): array
